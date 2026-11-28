@@ -191,6 +191,38 @@ details summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;
 .foot{text-align:right;margin-top:18px}
 footer{font-size:.78rem;color:var(--mute);padding:14px 28px 30px;max-width:1180px;margin:auto}
 
+/* ---------- explore ---------- */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.ctrl label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);flex:1 1 180px;min-width:0}
+.ctrl select,.ctrl input{display:block;width:100%;margin-top:6px;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;min-height:44px;text-transform:none;letter-spacing:0}
+.ctrl select:focus,.ctrl input:focus{outline:none;border-color:var(--s1);box-shadow:0 0 0 4px color-mix(in srgb,var(--s1) 18%,transparent)}
+.ctrl .btn{flex:none}
+.rlist{max-height:560px;overflow:auto;margin:0 -6px;padding:0 6px}
+.rrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px minmax(90px,150px) minmax(0,1fr) 64px;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:10px;font-size:.86rem;cursor:pointer}
+.rrow:hover{background:var(--track)}
+.rrow:focus-visible{outline:3px solid var(--focus);outline-offset:-2px}
+.rrow[aria-current=true]{background:var(--soft)}
+.rrow .n{color:var(--mute);font-size:.74rem;text-align:right;font-variant-numeric:tabular-nums}
+.rrow .tk{height:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.rrow .tk span{display:block;height:100%;background:var(--other);border-radius:99px;transform-origin:left;animation:growX .6s cubic-bezier(.2,.8,.2,1) both}
+.rrow[aria-current=true] .tk span{background:var(--s1)}
+.rrow.cmp .tk span{background:var(--s2)}
+.rrow b{text-align:right;font-variant-numeric:tabular-nums}
+.rstat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.corr{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.corr .r{flex:none;white-space:nowrap;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:99px;padding:4px 6px 4px 12px;font-size:.84rem;font-weight:700}
+.cchip i{width:10px;height:10px;border-radius:50%}
+.cchip button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.cchip button:hover{background:var(--track);color:var(--ink)}
+.cchip button:focus-visible{outline:3px solid var(--focus)}
+.ctab th:not(:first-child),.ctab td{white-space:nowrap;overflow-wrap:normal}
+.ctab tbody th{min-width:170px}
+.ctab td.mute{font-size:inherit}
+.scatter .pt{cursor:pointer}
+.scatter .pt.cmp{fill:var(--s2)}
+
 /* ---------- responsive ---------- */
 @media(max-width:1040px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 @media(max-width:860px){
@@ -218,8 +250,9 @@ nav button[aria-selected=true]{background:transparent}
 .status3{grid-template-columns:minmax(0,1fr)}
 .rank{height:160px}
 footer{padding:14px}
+.ctab{font-size:.78rem;min-width:0}.ctab th,.ctab td{padding:8px 5px}.ctab tbody th{min-width:118px}.swipe{display:block!important}
 }
-@media(max-width:420px){.c3{grid-column:span 12}.hb{grid-template-columns:88px minmax(0,1fr) 50px;gap:8px}}
+@media(max-width:420px){.rrow{grid-template-columns:22px 86px minmax(0,1fr) 56px;gap:6px}.c3{grid-column:span 12}.hb{grid-template-columns:88px minmax(0,1fr) 50px;gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -232,6 +265,7 @@ footer{padding:14px}
 <button role="tab" id="tab-use" aria-controls="p-use" aria-selected="false" tabindex="-1"><span class="ic" data-icon="wallet"></span><span>Use<small>Step 2 · account pilot</small></span></button>
 <button role="tab" id="tab-upgrade" aria-controls="p-upgrade" aria-selected="false" tabindex="-1"><span class="ic" data-icon="bolt"></span><span>Upgrade<small>Step 3 · affordability</small></span></button>
 <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1"><span class="ic" data-icon="gauge"></span><span>Verify<small>Step 4 · measure impact</small></span></button>
+<button role="tab" id="tab-explore" aria-controls="p-explore" aria-selected="false" tabindex="-1"><span class="ic" data-icon="chart"></span><span>Explore<small>Compare 40 countries</small></span></button>
 <button role="tab" id="tab-trust" aria-controls="p-trust" aria-selected="false" tabindex="-1"><span class="ic" data-icon="shield"></span><span>Trust<small>Models · sources</small></span></button>
 </nav>
 <div class="sidefoot">10Alytics Global Hackathon 2026 · Finance track · SDG 12.2 &amp; 8.10<br>Built with AI assistance. Nothing you enter leaves this page.</div>
@@ -362,6 +396,37 @@ footer{padding:14px}
 <li>Safe disposal of replaced equipment</li>
 </ul>
 <p class="mute small">Targets are to be agreed with a licensed partner before launch. Report measured results separately from estimates.</p></section>
+</div>
+<div class="foot"><button class="btn next" data-go="explore">Next: explore all countries →</button></div>
+</div>
+
+<!-- ================= EXPLORE ================= -->
+<div role="tabpanel" id="p-explore" class="panel" aria-labelledby="tab-explore" tabindex="0" hidden>
+<div class="grid">
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Ranking</div><h2>Rank countries by any metric</h2></div><span class="chip" id="exCount"></span></div>
+<div class="ctrl">
+<label for="exMetric">Metric<select id="exMetric"></select></label>
+<label for="exSearch">Find a country<input id="exSearch" type="search" placeholder="Type a name" autocomplete="off"></label>
+<button class="btn" id="exSort" type="button" aria-pressed="false">Sort: highest first</button>
+</div>
+<div class="rstat" id="exStats"></div>
+<div class="rlist" id="exList" aria-label="Country ranking"></div>
+<p class="mute small" id="exNote"></p></section>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Relationships</div><h2>How two metrics move together</h2></div></div>
+<div class="ctrl">
+<label for="exX">Across (x)<select id="exX"></select></label>
+<label for="exY">Up (y)<select id="exY"></select></label>
+</div>
+<div id="exChart"></div>
+<div class="legend"><span><i style="background:var(--s1)"></i>Active country</span><span><i style="background:var(--s2)"></i>Compared</span><span><i style="background:var(--other)"></i>Other countries</span></div>
+<div class="corr" id="exCorr" aria-live="polite"></div>
+<p class="mute small">Each dot is a country, not a person. A correlation describes an association, not a cause. Tap a dot to make it the active country.</p></section>
+<section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Compare</div><h2>Side by side</h2></div><span class="chip">Up to 3 more countries</span></div>
+<div class="ctrl" style="max-width:420px"><label for="exAdd">Add a country<select id="exAdd"></select></label></div>
+<div class="chips" id="exChips"></div>
+<div class="scroll" id="exTable"></div>
+<p class="mute small swipe" style="display:none">Swipe the table sideways when it holds more columns than fit.</p>
+<p class="mute small">Medians are across the countries with data for each metric. Barrier shares are among adults without an account who were asked; the basis (mobile money or bank) can differ by country. Firm figures cover formal firms and can come from a different survey year.</p></section>
 </div>
 <div class="foot"><button class="btn next" data-go="trust">Next: can the models be trusted? →</button></div>
 </div>
@@ -522,7 +587,29 @@ function impact(raw) {
     emissionsNote: emissions === null ? (factor === null ? "Enter an emission factor and its source to estimate emissions." : "Enter the source of the emission factor to estimate emissions.") : null};
 }
 
-if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml};
+// Explore tab: Pearson correlation over pairs where both values are finite numbers.
+// Returns r = null when fewer than 3 pairs or no variation.
+function pearson(xs, ys) {
+  const p = [];
+  for (let i = 0; i < Math.min(xs.length, ys.length); i++)
+    if (Number.isFinite(xs[i]) && Number.isFinite(ys[i])) p.push([xs[i], ys[i]]);
+  const n = p.length;
+  if (n < 3) return {r: null, n};
+  const mx = p.reduce((s, a) => s + a[0], 0) / n, my = p.reduce((s, a) => s + a[1], 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (const [x, y] of p) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; }
+  return {r: sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null, n};
+}
+
+// Plain-words description of a correlation coefficient.
+function describeR(r) {
+  if (r == null) return "Not enough data to measure";
+  const a = Math.abs(r), dir = r > 0 ? "positive" : "negative";
+  if (a < 0.2) return "Little or no linear association";
+  return (a < 0.5 ? "Weak " : a < 0.7 ? "Moderate " : "Strong ") + dir + " association";
+}
+
+if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR};
 
 </script>
 <script>
@@ -542,7 +629,7 @@ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',gauge:'<path d="M4 18a8 8 0 1 1 16
 shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
 phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',bank:'<path d="M3 10 12 4l9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/>',
 clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>'};
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 document.querySelectorAll("[data-icon]").forEach(e=>e.innerHTML=svg(e.dataset.icon));
 
@@ -558,8 +645,8 @@ addEventListener("scroll",()=>tip.classList.remove("on"),{passive:true});
 function countUp(el,to,fmt,ms=1100){if(reduce){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* ---------- tabs ---------- */
-const TABS=["include","use","upgrade","verify","trust"];
-const TITLES={include:["Step 1 of 4","Include · who is left out"],use:["Step 2 of 4","Use · plan an account pilot"],upgrade:["Step 3 of 4","Upgrade · can savings carry the cost?"],verify:["Step 4 of 4","Verify · measure a pilot"],trust:["Trust","Models, fairness and sources"]};
+const TABS=["include","use","upgrade","verify","explore","trust"];
+const TITLES={include:["Step 1 of 4","Include · who is left out"],use:["Step 2 of 4","Use · plan an account pilot"],upgrade:["Step 3 of 4","Upgrade · can savings carry the cost?"],verify:["Step 4 of 4","Verify · measure a pilot"],explore:["Explore","Compare all 40 countries"],trust:["Trust","Models, fairness and sources"]};
 function show(name,focus){
   TABS.forEach(t=>{const on=t===name,b=$("tab-"+t),p=$("p-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;
     if(on&&p.hidden){p.hidden=false;p.classList.remove("panel");void p.offsetWidth;p.classList.add("panel")}else if(!on)p.hidden=true});
@@ -567,6 +654,7 @@ function show(name,focus){
   if(focus)$("tab-"+name).focus({preventScroll:true});
   window.scrollTo({top:0});
   if(name==="upgrade")drawScatter();
+  if(name==="explore")renderExplore();
 }
 TABS.forEach((t,i)=>{const b=$("tab-"+t);b.onclick=()=>show(t);
   b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight"||e.key==="ArrowDown")j=(i+1)%TABS.length;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")j=(i+TABS.length-1)%TABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=TABS.length-1;if(j!=null){e.preventDefault();show(TABS[j],true)}}});
@@ -671,7 +759,7 @@ function drawScatter(){
   if(sel){const sx=X(sel.energy_measures_pct),sy=Y(sel.bank_loan_pct),right=sx>W*.65;s+=`<circle class="pt on" cx="${sx}" cy="${sy}" r="9" data-tip="<b>${escapeHtml(sel.name)}</b> (${sel.year})<br>${sel.energy_measures_pct}% energy measures · ${sel.bank_loan_pct}% bank credit"/><text x="${right?sx-14:sx+14}" y="${sy-12}" text-anchor="${right?"end":"start"}" style="fill:var(--ink);font-weight:800;font-size:12.5px">${escapeHtml(sel.name)}</text>`}
   box.innerHTML=s+"</svg>";
 }
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawScatter,120)});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScatter();drawExplore()},120)});
 
 function renderModels(c){
   $("modelText").innerHTML=`<p class="mute">Each country was scored by a model trained without it.</p><div class="minis"><div class="mini"><b>${q2(c.auc_account)}</b><span>account model AUC</span></div><div class="mini"><b>${q2(c.auc_loan)}</b><span>borrowing model AUC</span></div></div><p class="mute small" style="margin-top:12px">Across all 40 countries: ${q2(M.account.boosting.pooled_auc)} and ${q2(M.formal_loan.boosting.pooled_auc)} (gradient boosting); simple logistic regression ${q2(M.account.logistic.pooled_auc)} and ${q2(M.formal_loan.logistic.pooled_auc)}. Phone and internet use are the strongest predictors of having an account.`+(c.auc_loan!=null&&c.auc_loan<.6?` <b>The borrowing model is not useful in ${escapeHtml(c.name)}.</b>`:"")+`</p>`;
@@ -740,7 +828,89 @@ $("vForm").addEventListener("input",()=>{vExample=false;calcV()});
 $("vExample").onclick=()=>{const ex={vBase:2,vNew:1.6,vOut:1500,vUnit:"kWh",vFactor:"",vSource:"",vMoney:"",vDue:12,vOnTime:11};for(const[k,v]of Object.entries(ex))$(k).value=v;vExample=true;calcV()};
 $("vClear").onclick=()=>{for(const k of Object.keys(VF))$(k).value="";vExample=false;calcV();$("vBase").focus()};
 
-$("country").addEventListener("change",renderCountry);
-renderCountry();calcPilot();calcUp();calcV();countChecks();
+
+/* ---------- explore ---------- */
+const BIZ=Object.fromEntries(D.business.map(b=>[b.name,b]));
+const barOf=(c,n)=>{const b=c.barriers.find(x=>x.name===n);return b?b.pct:null};
+const imfV=(c,k)=>c.imf[k]?c.imf[k].v:null;
+const METRICS=[
+ {k:"account",l:"Adults with an account",u:"%",g:c=>c.account},
+ {k:"loan",l:"Borrowed from a bank or mobile money",u:"%",g:c=>c.loan},
+ {k:"phonePct",l:"Phone but no account (% of adults)",u:"%",g:c=>c.phone_no_acc_pct},
+ {k:"phoneM",l:"Phone but no account (millions)",u:" m",d:2,g:c=>c.phone_no_acc_m},
+ {k:"gGap",l:"Gender gap in accounts (men − women)",u:" pts",g:c=>c.men!=null&&c.women!=null?c.men-c.women:null},
+ {k:"iGap",l:"Income gap (richest − poorest fifth)",u:" pts",g:c=>c.rich!=null&&c.poor!=null?c.rich-c.poor:null},
+ {k:"docs",l:"Barrier: lacks documents (% of asked)",u:"%",g:c=>barOf(c,"Lacks documents")},
+ {k:"money",l:"Barrier: not enough money (% of asked)",u:"%",g:c=>barOf(c,"Not enough money")},
+ {k:"agents",l:"Active mobile money agents per 100k adults",u:"",d:0,g:c=>imfV(c,"agents")},
+ {k:"atms",l:"ATMs per 100k adults",u:"",g:c=>imfV(c,"atms")},
+ {k:"branches",l:"Bank branches per 100k adults",u:"",g:c=>imfV(c,"branches")},
+ {k:"sme",l:"SME loans, % of GDP",u:"%",d:2,g:c=>imfV(c,"sme")},
+ {k:"energy",l:"Formal firms with energy measures",u:"%",g:c=>BIZ[c.name]?BIZ[c.name].energy_measures_pct:null},
+ {k:"credit",l:"Formal firms with bank credit",u:"%",g:c=>BIZ[c.name]?BIZ[c.name].bank_loan_pct:null}];
+const MK=Object.fromEntries(METRICS.map(m=>[m.k,m]));
+const fm=(m,v)=>v==null?"n/a":num(v,m.d??1)+m.u;
+let exDesc=true,compare=[];
+for(const id of ["exMetric","exX","exY"])METRICS.forEach(m=>$(id).add(new Option(m.l,m.k)));
+$("exMetric").value="account";$("exX").value="account";$("exY").value="loan";
+D.countries.forEach(c=>$("exAdd").add(new Option(c.name,c.name)));
+function setCountry(name){$("country").value=name;renderCountry();renderExplore()}
+function renderExplore(){
+  const m=MK[$("exMetric").value],act=$("country").value,qs=$("exSearch").value.trim().toLowerCase();
+  const rows=D.countries.map(c=>({c,v:m.g(c)})),have=rows.filter(r=>r.v!=null),miss=rows.filter(r=>r.v==null);
+  have.sort((a,b)=>exDesc?b.v-a.v:a.v-b.v);
+  const vals=have.map(r=>r.v),lo=Math.min(0,...vals),hi=Math.max(...vals),span=hi-lo||1;
+  $("exCount").textContent=`${have.length} of ${D.countries.length} with data`;
+  $("exSort").textContent=exDesc?"Sort: highest first":"Sort: lowest first";$("exSort").setAttribute("aria-pressed",!exDesc);
+  $("exStats").innerHTML=have.length?[["Median",fm(m,med(vals))],["Highest",`${fm(m,Math.max(...vals))}`],["Lowest",`${fm(m,Math.min(...vals))}`]].map(([a,b])=>`<span class="chip" style="margin:0">${a}: ${b}</span>`).join(""):"";
+  const shown=[...have.map((r,i)=>({...r,rank:i+1})),...miss.map(r=>({...r,rank:null}))].filter(r=>!qs||r.c.name.toLowerCase().includes(qs));
+  $("exList").innerHTML=shown.map(r=>`<button class="rrow${compare.includes(r.c.name)?" cmp":""}" type="button" data-country="${escapeHtml(r.c.name)}" aria-current="${r.c.name===act}" aria-label="${escapeHtml(r.c.name)}, ${r.rank?"rank "+r.rank+", "+fm(m,r.v):"no data"}. Make active country."><span class="n">${r.rank??"–"}</span><span>${escapeHtml(r.c.name)}</span><span class="tk">${r.v==null?"":`<span style="width:${Math.max(1,(r.v-lo)/span*100)}%"></span>`}</span><b${r.v==null?' class="mute" style="font-weight:500;font-size:.78rem"':""}>${r.v==null?"No data":fm(m,r.v)}</b></button>`).join("")||`<p class="mute">No country matches "${escapeHtml(qs)}".</p>`;
+  $("exNote").textContent=(miss.length?`No data: ${miss.map(r=>r.c.name).join(", ")}. "No data" means not published, not zero. `:"")+"Select a country to make it active across every step.";
+  drawExplore();renderCompare();
+}
+function drawExplore(){
+  const box=$("exChart");if(!box.offsetParent)return;
+  const mx=MK[$("exX").value],my=MK[$("exY").value],act=$("country").value;
+  const pts=D.countries.map(c=>({c,x:mx.g(c),y:my.g(c)})).filter(p=>p.x!=null&&p.y!=null);
+  const r=pearson(D.countries.map(mx.g).map(v=>v??NaN),D.countries.map(my.g).map(v=>v??NaN));
+  $("exCorr").innerHTML=`<span class="r">${r.r==null?"n/a":(r.r>0?"+":"")+r.r.toFixed(2)}</span><div><b>${describeR(r.r)}</b><div class="mute small">Pearson correlation across ${r.n} countries with both values</div></div>`;
+  if(pts.length<2){box.innerHTML=`<div class="note">${svg("info")}<div>Not enough countries have both values.</div></div>`;return}
+  const W=Math.max(260,box.clientWidth),H=Math.round(Math.min(400,Math.max(250,W*.66))),L=46,R=14,T=16,B=40;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),pad=(a,b)=>{const d=(b-a)||1;return[a-d*.06,b+d*.06]};
+  let [x0,x1]=pad(Math.min(...xs),Math.max(...xs)),[y0,y1]=pad(Math.min(...ys),Math.max(...ys));
+  if(Math.min(...xs)>=0)x0=Math.max(0,x0);if(Math.min(...ys)>=0)y0=Math.max(0,y0);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-B-T);
+  const ticks=(a,b)=>{const st=Math.pow(10,Math.floor(Math.log10((b-a)/4||1))),c=[1,2,2.5,5,10].map(k=>k*st).find(k=>(b-a)/k<=5)||st*10,o=[];for(let t=Math.ceil(a/c)*c;t<=b+1e-9;t+=c)o.push(+t.toFixed(6));return o};
+  const tl=v=>Math.abs(v)>=1000?num(v/1000,1)+"k":num(v,2);
+  let s=`<svg class="scatter" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of ${pts.length} countries: ${escapeHtml(mx.l)} across, ${escapeHtml(my.l)} up. ${describeR(r.r)}.">`;
+  s+=ticks(x0,x1).map(t=>`<line class="gridl" x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}"/><text x="${X(t)}" y="${H-B+16}" text-anchor="middle">${tl(t)}</text>`).join("");
+  s+=ticks(y0,y1).map(t=>`<line class="gridl" y1="${Y(t)}" y2="${Y(t)}" x1="${L}" x2="${W-R}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${tl(t)}</text>`).join("");
+  s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${escapeHtml(mx.l)} →</text>`;
+  const order=p=>p.c.name===act?2:compare.includes(p.c.name)?1:0;
+  s+=[...pts].sort((a,b)=>order(a)-order(b)).map(p=>{const o=order(p),cls=o===2?"pt on":o===1?"pt cmp":"pt";return `<circle class="${cls}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${o?8:6}" data-country="${escapeHtml(p.c.name)}" data-tip="<b>${escapeHtml(p.c.name)}</b><br>${escapeHtml(mx.l)}: ${fm(mx,p.x)}<br>${escapeHtml(my.l)}: ${fm(my,p.y)}"/>`}).join("");
+  pts.filter(p=>order(p)).forEach(p=>{const sx=X(p.x),right=sx>W*.65;s+=`<text x="${right?sx-12:sx+12}" y="${Y(p.y)-10}" text-anchor="${right?"end":"start"}" style="fill:var(--ink);font-weight:800;font-size:12px">${escapeHtml(p.c.name)}</text>`});
+  box.innerHTML=s+`</svg><div class="mute small" style="margin-top:-2px">↑ ${escapeHtml(my.l)}</div>`;
+}
+function renderCompare(){
+  const act=$("country").value,list=[act,...compare.filter(n=>n!==act)];
+  $("exChips").innerHTML=list.map((n,i)=>`<span class="cchip"><i style="background:${i?"var(--s2)":"var(--s1)"}"></i>${escapeHtml(n)}${i?`<button type="button" data-remove="${escapeHtml(n)}" aria-label="Remove ${escapeHtml(n)}">✕</button>`:" <span class=\"mute small\">active</span>"}</span>`).join("");
+  const cs=list.map(n=>D.countries.find(c=>c.name===n));
+  $("exTable").innerHTML=`<table class="ctab"><caption class="sr">Country comparison</caption><thead><tr><th scope="col">Metric</th>${cs.map(c=>`<th scope="col">${escapeHtml(c.name)}</th>`).join("")}<th scope="col">Median</th></tr></thead><tbody>`+
+    METRICS.map(m=>{const all=D.countries.map(m.g).filter(v=>v!=null);return `<tr><th scope="row" style="font-weight:500">${m.l}</th>${cs.map(c=>`<td>${fm(m,m.g(c))}</td>`).join("")}<td class="mute">${all.length?fm(m,med(all)):"n/a"}</td></tr>`}).join("")+`</tbody></table>`;
+  [...$("exAdd").options].forEach(o=>o.disabled=list.includes(o.value));
+  $("exAdd").disabled=compare.length>=3;
+  $("exAdd").value="";
+}
+$("exAdd").insertBefore(new Option("Choose a country",""),$("exAdd").firstChild);$("exAdd").value="";
+$("exAdd").addEventListener("change",()=>{const v=$("exAdd").value;if(v&&compare.length<3&&!compare.includes(v)&&v!==$("country").value){compare.push(v);renderExplore()}});
+$("exChips").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){compare=compare.filter(n=>n!==b.dataset.remove);renderExplore()}});
+$("exList").addEventListener("click",e=>{const b=e.target.closest("[data-country]");if(b)setCountry(b.dataset.country)});
+$("exChart").addEventListener("click",e=>{const b=e.target.closest("[data-country]");if(b)setCountry(b.dataset.country)});
+$("exMetric").addEventListener("change",renderExplore);$("exSearch").addEventListener("input",renderExplore);
+$("exX").addEventListener("change",drawExplore);$("exY").addEventListener("change",drawExplore);
+$("exSort").onclick=()=>{exDesc=!exDesc;renderExplore()};
+
+$("country").addEventListener("change",()=>{renderCountry();renderExplore()});
+renderCountry();renderExplore();calcPilot();calcUp();calcV();countChecks();
 </script>
 </body></html>

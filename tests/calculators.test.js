@@ -67,3 +67,25 @@ test("impact: required fields empty or invalid are errors", () => {
 test("escapeHtml neutralises markup in user text", () => {
   assert.equal(escapeHtml(`<img src=x onerror="a('b')">&`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;&amp;");
 });
+
+const {pearson, describeR} = require("../src/js/calculators.js");
+
+test("pearson: perfect, inverse and no relationship", () => {
+  near(pearson([1, 2, 3, 4], [2, 4, 6, 8]).r, 1);
+  near(pearson([1, 2, 3, 4], [8, 6, 4, 2]).r, -1);
+  near(pearson([1, 2, 3, 4, 5], [2, 1, 3, 1, 2]).r, 0, 0.3);
+});
+
+test("pearson: skips missing values and needs three pairs", () => {
+  const r = pearson([1, null, 3, 4, NaN], [2, 5, 6, 8, 1]);
+  assert.equal(r.n, 3);
+  assert.equal(pearson([1, 2], [3, 4]).r, null);
+  assert.equal(pearson([1, 1, 1], [1, 2, 3]).r, null);
+});
+
+test("describeR gives words, not just a number", () => {
+  assert.equal(describeR(null), "Not enough data to measure");
+  assert.equal(describeR(0.1), "Little or no linear association");
+  assert.equal(describeR(-0.6), "Moderate negative association");
+  assert.equal(describeR(0.8), "Strong positive association");
+});

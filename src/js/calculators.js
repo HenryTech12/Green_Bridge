@@ -60,4 +60,26 @@ function impact(raw) {
     emissionsNote: emissions === null ? (factor === null ? "Enter an emission factor and its source to estimate emissions." : "Enter the source of the emission factor to estimate emissions.") : null};
 }
 
-if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml};
+// Explore tab: Pearson correlation over pairs where both values are finite numbers.
+// Returns r = null when fewer than 3 pairs or no variation.
+function pearson(xs, ys) {
+  const p = [];
+  for (let i = 0; i < Math.min(xs.length, ys.length); i++)
+    if (Number.isFinite(xs[i]) && Number.isFinite(ys[i])) p.push([xs[i], ys[i]]);
+  const n = p.length;
+  if (n < 3) return {r: null, n};
+  const mx = p.reduce((s, a) => s + a[0], 0) / n, my = p.reduce((s, a) => s + a[1], 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (const [x, y] of p) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; }
+  return {r: sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null, n};
+}
+
+// Plain-words description of a correlation coefficient.
+function describeR(r) {
+  if (r == null) return "Not enough data to measure";
+  const a = Math.abs(r), dir = r > 0 ? "positive" : "negative";
+  if (a < 0.2) return "Little or no linear association";
+  return (a < 0.5 ? "Weak " : a < 0.7 ? "Moderate " : "Strong ") + dir + " association";
+}
+
+if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR};

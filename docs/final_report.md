@@ -7,11 +7,16 @@
 - **Step 2 Use:** the pilot calculator. Defaults give 500 sign-ups, 250 active, $11,500 and $46. The limit starts empty ("Enter a limit to assess"). Results are "Worth testing", "Revise" or "Cannot assess".
 - **Step 3 Upgrade:** the country screen comes first, with the "formal firms only" label. The affordability checker uses the shared `src/js/affordability.js`, with result words, an icon, a one-sentence reason, a comparison bar, and the pre-pilot checklist (which never changes the result). The old energy-lending calculator has been removed.
 - **Step 4 Verify:** the impact calculator. No default emission factor; emissions only appear when a factor and its source are entered. Negative savings are shown as they are. Results are labelled "Calculated from entered values; not verified". There is a marked "made-up example" button.
+- **Explore:**
+  - Ranking of the 40 countries by any of 14 metrics, with search and sort. Countries without data stay listed, marked "No data" (not zero).
+  - A scatter of any two metrics, with a Pearson correlation described in words (countries, not people; association, not cause).
+  - A comparison of up to 4 countries against the median.
+  - Clicking a country makes it active everywhere.
 - **Trust:** model results, the fairness table, the never-approve warning, a built / assumed / untested list, sources with dates, limits, and AI disclosure.
-- **Tests:** `npm test` runs 34 `node --test` tests: every brief case, plus negative, empty and non-numeric input, both other calculators, the data regression checks, and checks that the page uses the current JS with no old names and no network code. All pass.
+- **Tests:** `npm test` runs 37 `node --test` tests: every brief case, plus negative, empty and non-numeric input, both other calculators, the data regression checks, and checks that the page uses the current JS with no old names and no network code, and the correlation helper. All pass.
 - **Browser checks (Playwright, Chromium):**
-  - All 40 countries × 5 tabs at 360 px, 390 px and 1280 px, in light and dark mode: 0 console errors, 0 network requests, no page-level sideways scrolling, and no NaN, undefined or null shown.
-  - `tests/ui/check_ui.js` drives the acceptance cases through the real forms: escaping of user text, keyboard tabs, and the IMF and phone notes. All pass.
+  - All 40 countries × 6 tabs at 360 px, 390 px and 1280 px, in light and dark mode: 0 console errors, 0 network requests, no page-level sideways scrolling, and no NaN, undefined or null shown.
+  - `tests/ui/check_ui.js` drives the acceptance cases through the real forms: escaping of user text, keyboard tabs, the IMF and phone notes, and every Explore control (ranking, search, sort, axes, click-to-activate, compare). All pass.
 
 ## What was not done or not tested
 - **The pipeline was not re-run.** The Findex CSV and WBES xlsx are not in this environment, and World Bank hosts are blocked here. The page is built from the committed `outputs/dashboard_data.json`. The data regression checks pass against that file.

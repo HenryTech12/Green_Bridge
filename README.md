@@ -27,7 +27,16 @@ Green Bridge is a decision-support tool for a **fintech or lender product manage
 3. **Upgrade:** whether a piece of efficient equipment is affordable. It is only worth considering when a cautious estimate of the savings covers the repayment and maintenance.
 4. **Verify:** how to calculate energy, emissions and repayment results from real pilot measurements.
 
+An **Explore** tab supports open-ended analysis across all 40 countries:
+- rank countries by any of 14 metrics, with search and sort
+- plot any two metrics against each other, with a plain-words correlation
+- compare up to four countries side by side against the 40-country median
+
+Clicking a country there makes it the active country in every step.
+
 A **Trust** tab shows the model results, a fairness table, sources, limits and AI disclosure.
+
+![Explore: ranking, relationship explorer and comparison](docs/screenshots/desktop-explore.png)
 
 ## SDG link
 
@@ -40,7 +49,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 
 | Status | Items |
 |---|---|
-| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; 34 automated tests plus browser checks |
+| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); 37 automated tests plus browser checks |
 | **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier |
 | **Untested** | No interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured |
 
@@ -91,7 +100,7 @@ The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv
 
     npm test
 
-This runs `node --test`: affordability cases, both other calculators, input validation, regression checks on the committed data, and a check that the page carries the current calculator code.
+This runs `node --test`: affordability cases, both other calculators, the correlation helper, input validation, regression checks on the committed data, and a check that the page carries the current calculator code.
 
 Optional browser check (needs Playwright and Chromium):
 
@@ -118,7 +127,7 @@ On GitHub: Settings → Pages → deploy from the `main` branch, root folder. `i
 | `index.html` | The built page (generated; do not edit by hand) |
 | `src/template.html` | Page layout, styles and interface code |
 | `src/js/affordability.js` | Affordability rule and input parsing, shared by the page and the tests |
-| `src/js/calculators.js` | Account pilot (Step 2) and impact (Step 4) calculators, HTML escaping |
+| `src/js/calculators.js` | Account pilot (Step 2) and impact (Step 4) calculators, correlation helper for Explore, HTML escaping |
 | `src/render.py` | Inlines the data and JS into the template |
 | `src/analysis.py`, `build_data.py`, `firms.py`, `imf.py`, `train_final.py` | Analysis pipeline |
 | `outputs/` | Country-level results, dashboard data and chart |

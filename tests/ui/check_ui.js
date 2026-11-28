@@ -75,6 +75,33 @@ const url = "file://" + path.resolve(__dirname, "../../index.html");
   await page.selectOption("#country", "Algeria");
   assert.match(await page.innerText("#phoneNote"), /phone interview/);
 
+  // Explore: ranking, search, sort, scatter axes, click-to-activate, compare
+  await page.click("#tab-explore");
+  assert.equal(await page.locator("#exList .rrow").count(), 40);
+  assert.match(await page.innerText("#exCount"), /40 of 40/);
+  let first = await page.locator("#exList .rrow").first().innerText();
+  await page.click("#exSort");
+  assert.notEqual(await page.locator("#exList .rrow").first().innerText(), first);
+  await page.selectOption("#exMetric", "sme");
+  assert.match(await page.innerText("#exNote"), /No data:/);
+  assert.equal(await page.locator("#exList .rrow").count(), 40); // countries without data stay listed, marked "No data"
+  await page.fill("#exSearch", "ken");
+  assert.equal(await page.locator("#exList .rrow").count(), 1);
+  await page.fill("#exSearch", "");
+  await page.selectOption("#exX", "phonePct"); await page.selectOption("#exY", "docs");
+  assert.match(await page.innerText("#exCorr"), /association|Not enough data/);
+  assert.ok(await page.locator("#exChart circle").count() > 10);
+  await page.click('#exList .rrow[data-country="Kenya"]');
+  assert.equal(await page.inputValue("#country"), "Kenya");
+  assert.equal(await page.getAttribute('#exList .rrow[data-country="Kenya"]', "aria-current"), "true");
+  await page.selectOption("#exAdd", "Ghana"); await page.selectOption("#exAdd", "Nigeria");
+  const head = await page.innerText("#exTable thead");
+  assert.match(head, /Kenya/i); assert.match(head, /Ghana/i); assert.match(head, /Nigeria/i);
+  assert.equal(await page.locator("#exTable tbody tr").count(), 14);
+  await page.click('#exChips [data-remove="Ghana"]');
+  assert.ok(!/Ghana/i.test(await page.innerText("#exTable thead")));
+  assert.match(await page.innerText("#exTable"), /n\/a/); // Kenya and Nigeria lack some IMF values
+
   assert.deepEqual(errors, []);
   console.log("UI checks passed");
   await browser.close();
