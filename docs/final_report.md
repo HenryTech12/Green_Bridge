@@ -1,7 +1,7 @@
 # Final report: PHANTOM Green Bridge build (28 November 2026)
 
 ## What works (tested)
-- **Single page** `index.html` (about 80 KB): plain HTML, CSS and JS with inline SVG. No framework, CDN, network call, login, storage or analytics. Orange-and-white design, with light and dark mode.
+- **Single page** `index.html` (about 80 KB): plain HTML, CSS and JS with inline SVG. No framework, CDN, network call, login, storage or analytics. Dashboard layout (dark sidebar on desktop, bottom tab bar on phones), a hero card with headline figures, KPI tiles, and charts with hover or tap tooltips: a 40-country ranking, gap dumbbells, barrier bars, IMF bullets against the median, an energy and credit scatter, and fairness bars. Orange and white, with light and dark mode; motion is turned off for users who ask for reduced motion. The two chart colours (orange and indigo) passed a colour-blind and contrast check in both modes.
 - **Four steps plus Trust**, behind keyboard-accessible tabs (arrow keys, Home and End). A global country picker defaults to Tanzania.
 - **Step 1 Include:** accounts, borrowing, phone without account, sample size and margins of error; gender and income gaps; barriers with basis and n, marked "Proposal to test"; IMF access points ("Not available" for missing values, never zero); the Nigeria agent note; the phone-survey warning (Algeria, Libya, Mauritius).
 - **Step 2 Use:** the pilot calculator. Defaults give 500 sign-ups, 250 active, $11,500 and $46. The limit starts empty ("Enter a limit to assess"). Results are "Worth testing", "Revise" or "Cannot assess".
@@ -26,6 +26,6 @@
    - Before publishing, confirm the Findex 2025 microdata terms for derived country aggregates and the two `.joblib` models (they hold no records), and the Enterprise Surveys terms for the derived country CSVs.
 2. **`data/IMF_README.md`** still describes `raw/`, `download_log.csv`, the coverage CSV, the build script and the terms snapshot. You said you would send these files. Until they're added, the README overstates what is in the repo.
 3. **Caution-study links.** The two studies cited in Step 3 have no links, because I would not guess URLs. Add them from the case study.
-4. **Design change from the brief.** The brief asked for a "calm green identity". At Henry's later request, the page now uses orange and white. Green, amber and red appear only in result verdicts, always with words.
+4. **Design change from the brief.** The brief asked for a "calm green identity". At Henry's later request, the page now uses orange and white in a modern dashboard layout. Green, amber and red appear only in result verdicts, always with words.
 5. **Enterprise Surveys is not on the organisers' suggested list.** This is stated openly in the README and on the page.
 6. **Deadline.** Submission closes when the portal locks. Leave time for GitHub Pages and the under-10 MB video.

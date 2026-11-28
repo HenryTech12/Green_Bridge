@@ -8,6 +8,8 @@
 
 **Live page:** `index.html`, a single self-contained file. The GitHub Pages link will go here once the team publishes it.
 
+![Desktop dashboard: Step 1, Include](docs/screenshots/desktop-include.png)
+
 | Phone: Step 1, Include | Phone: Step 3, Upgrade | Desktop: Trust |
 |---|---|---|
 | ![Include step on a phone](docs/screenshots/phone-include.png) | ![Upgrade step on a phone](docs/screenshots/phone-upgrade.png) | ![Trust and method on desktop](docs/screenshots/desktop-trust.png) |

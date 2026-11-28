@@ -1,144 +1,309 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PHANTOM Green Bridge</title>
 <meta name="description" content="Find excluded adults, plan account access and use, and consider efficient equipment only when cautious savings cover its costs.">
+<meta name="theme-color" content="#0c0c0f">
 <style>
-:root{--bg:#f6f6f7;--card:#fff;--ink:#16161a;--mute:#5d5d66;--line:#ebebef;--acc:#c2410c;--acc-ink:#fff;--brand:#f26419;--soft:#fff4ec;--track:#f1f1f4;--warn:#b4470d;--warnbg:#fff4ec;--bad:#b42318;--badbg:#fef3f2;--good:#067647;--goodbg:#ecfdf3;--mid:#93370d;--midbg:#fffaeb;--focus:#1d4ed8;--hero:#141416;--hero-ink:#fff;--shadow:0 1px 2px rgba(16,16,20,.04),0 4px 14px rgba(16,16,20,.05)}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0e10;--card:#18181b;--ink:#f2f2f4;--mute:#a5a5ae;--line:#2a2a30;--acc:#ff8a4c;--acc-ink:#16161a;--brand:#ff8a4c;--soft:#2a1d15;--track:#26262b;--warn:#ffab7a;--warnbg:#2a1d15;--bad:#ff9a8f;--badbg:#3a1f1c;--good:#6ce9a6;--goodbg:#10291d;--mid:#fdd57e;--midbg:#33270f;--focus:#93b4ff;--hero:#1f1f23;--hero-ink:#f2f2f4;--shadow:none}}
+:root{color-scheme:light;
+--bg:#f4f4f6;--card:#fff;--ink:#111114;--ink2:#3f3f46;--mute:#62626d;--line:#ebebef;--line2:#dcdce2;--track:#f0f0f3;
+--acc:#c2410c;--acc-ink:#fff;--s1:#e8590c;--s2:#4f46e5;--other:#d4d4da;--soft:#fff3eb;
+--good:#067647;--goodbg:#ecfdf3;--mid:#93370d;--midbg:#fffaeb;--bad:#b42318;--badbg:#fef3f2;--focus:#2563eb;
+--side:#0c0c0f;--side2:#18181c;--side-ink:#ededf2;--side-mute:#9a9aa6;
+--shadow:0 1px 2px rgba(17,17,20,.04),0 8px 24px -12px rgba(17,17,20,.12);--r:20px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#09090b;--card:#131316;--ink:#f4f4f5;--ink2:#d4d4d8;--mute:#a1a1aa;--line:#232329;--line2:#33333b;--track:#1e1e23;
+--acc:#ff8a4c;--acc-ink:#111114;--s1:#f2702a;--s2:#8b8cf8;--other:#3a3a42;--soft:#2a1a10;
+--good:#6ce9a6;--goodbg:#0f2a1d;--mid:#fdd57e;--midbg:#2e2410;--bad:#ff9a8f;--badbg:#341a18;--focus:#93b4ff;
+--side:#060608;--side2:#141418;--shadow:0 0 0 1px rgba(255,255,255,.02)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wrap{max-width:820px;margin:auto;padding:0 16px}
-header.top{padding:16px 0 4px}
-.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
-.logo svg{width:22px;height:22px}
-.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;line-height:1.1}.brand small{display:block;font-weight:500;font-size:.78rem;color:var(--mute);letter-spacing:0}
-.hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:20px 18px;box-shadow:var(--shadow)}
-.hero .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb48a}
-h1{font-size:1.35rem;line-height:1.3;margin:.3em 0 .5em;font-weight:700}
-h1 b{color:#ff9a5c}
-.tag{font-weight:700;margin:0;color:#fff;opacity:.95}
-.hero .meta{font-size:.82rem;color:#c9c9d1;margin:.5em 0 0}
-h2{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.01em}h3{font-size:.78rem;margin:20px 0 8px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
-.mute{color:var(--mute);font-size:.88rem}
-.bar-sticky{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-.picker{display:flex;gap:10px;align-items:center}
-.picker label{font-weight:700;white-space:nowrap;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
-select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid #d6d6dc;border-radius:12px;padding:10px 12px;min-height:46px;width:100%;transition:border-color .15s,box-shadow .15s}
-@media(prefers-color-scheme:dark){select,input{border-color:#3a3a42}}
-input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);outline:none}
-input[type=checkbox]{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--acc)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-.tabs button{font:inherit;font-size:.78rem;font-weight:600;line-height:1.15;min-height:52px;padding:5px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:background .15s,color .15s}
-.tabs button b{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 3px;border-radius:50%;background:var(--track);font-size:.78rem}
-.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.tabs button[aria-selected=true] b{background:rgba(255,255,255,.25)}
-section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:var(--shadow)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:1.35rem;line-height:1.3;color:var(--acc);letter-spacing:-.01em}.stat span{font-size:.84rem;color:var(--mute)}
-.hbar{display:grid;grid-template-columns:minmax(90px,120px) 1fr 54px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}.hbar>span:last-child{text-align:right;font-weight:600}
-.track{height:10px;background:var(--track);border-radius:99px;overflow:hidden}.fill{display:block;height:100%;background:var(--brand);border-radius:99px}
-.action{border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
-.pill{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;border-radius:99px;padding:2px 9px;margin:0 0 6px;color:var(--acc)}
-.note{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,var(--line));border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.92rem}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px;margin-top:12px}
-.form label{display:block;font-size:.86rem;font-weight:600}
-.form .hint{display:block;font-weight:400;color:var(--mute);font-size:.78rem}
-.form input{margin-top:4px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-button.b{font:inherit;min-height:46px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;box-shadow:var(--shadow)}
-button.b:hover{border-color:var(--brand)}
-button.b.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-button.b.primary:hover{filter:brightness(1.08)}
-.result{border-radius:14px;padding:14px 16px;margin-top:12px;border:1px solid var(--line)}
-.result .verdict{font-size:1.12rem;font-weight:700;display:flex;gap:8px;align-items:center}
-.result.good{background:var(--goodbg);border-color:color-mix(in srgb,var(--good) 40%,transparent)}.result.good .verdict{color:var(--good)}
-.result.mid{background:var(--midbg);border-color:color-mix(in srgb,var(--mid) 35%,transparent)}.result.mid .verdict{color:var(--mid)}
-.result.bad{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}.result.bad .verdict{color:var(--bad)}
-.result.none{background:var(--track)}
-.cmp{margin-top:12px}.cmp .row{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:10px;align-items:center;font-size:.85rem;margin:8px 0}
-.cmp .t{height:14px;background:var(--track);border-radius:99px;overflow:hidden}.cmp .t span{display:block;height:100%;border-radius:99px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
-.check label{font-size:.95rem}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:430px}td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}td:first-child,th:first-child{text-align:left}thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-ul.tight{padding-left:20px;margin:6px 0}ul.tight li{margin:4px 0}ul.tight li::marker{color:var(--brand)}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--acc)}
-svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font-size:17px}
-.next{margin-top:16px;text-align:right}
-footer{padding:22px 0 40px;font-size:.82rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
+
+/* ---------- shell ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:22px 16px;z-index:20}
+.logo{display:flex;align-items:center;gap:11px;padding:0 6px 22px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#ff8a3d,#e8590c 55%,#b8430a);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px -6px rgba(232,89,12,.7)}
+.mark svg{width:22px;height:22px}
+.logo b{display:block;font-size:.98rem;letter-spacing:-.01em;line-height:1.15}.logo small{color:var(--side-mute);font-size:.74rem}
+.navlabel{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--side-mute);padding:6px 10px 8px}
+nav[role=tablist]{display:flex;flex-direction:column;gap:4px}
+nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--side-mute);cursor:pointer;font-weight:600;font-size:.92rem;min-height:46px;transition:background .2s,color .2s}
+nav button .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--side2);flex:none;transition:background .2s}
+nav button .ic svg{width:17px;height:17px}
+nav button small{display:block;font-weight:500;font-size:.72rem;opacity:.8}
+nav button:hover{color:var(--side-ink);background:rgba(255,255,255,.04)}
+nav button[aria-selected=true]{color:#fff;background:linear-gradient(90deg,rgba(232,89,12,.22),rgba(232,89,12,.04))}
+nav button[aria-selected=true] .ic{background:#e8590c;color:#fff;box-shadow:0 6px 16px -6px rgba(232,89,12,.9)}
+nav button:focus-visible{outline:3px solid #93b4ff;outline-offset:-3px}
+.sidefoot{margin-top:auto;font-size:.74rem;color:var(--side-mute);padding:14px 8px 0;border-top:1px solid #1f1f25}
+.main{margin-left:248px;min-width:0}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:auto;padding:14px 28px;display:flex;align-items:center;gap:16px}
+.crumb{min-width:0}
+.crumb small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.crumb b{font-size:1.12rem;letter-spacing:-.015em}
+.mlogo{display:none}
+.picker{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px;box-shadow:var(--shadow)}
+.picker label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.picker select{border:0;background:transparent;font:inherit;font-weight:700;color:var(--ink);min-height:40px;padding:0 6px;min-width:150px;cursor:pointer}
+.content{max-width:1180px;margin:auto;padding:22px 28px 60px}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
+.ch{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ch .t{min-width:0}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:1.06rem;margin:2px 0 0;letter-spacing:-.015em;line-height:1.3}
+h3{font-size:.7rem;margin:18px 0 10px;text-transform:uppercase;letter-spacing:.11em;color:var(--mute)}
+.chip{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:var(--mute);background:var(--track);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.mute{color:var(--mute);font-size:.86rem}
+.small{font-size:.8rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px;color:#fff;background:#0c0c0f;isolation:isolate}
+.hero:before{content:"";position:absolute;right:-12%;top:-55%;width:560px;height:560px;background:radial-gradient(circle,rgba(242,112,42,.55),rgba(232,89,12,.12) 45%,transparent 70%);z-index:-1;animation:glow 9s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent,#000 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000);z-index:-1}
+@keyframes glow{to{transform:translate(-60px,40px) scale(1.12)}}
+.hero .eyebrow{color:#ffb185}
+.hero h1{font-size:clamp(1.5rem,3.6vw,2.35rem);line-height:1.12;letter-spacing:-.03em;margin:10px 0 10px;max-width:780px;font-weight:800}
+.hero h1 .big{color:#ff9a5c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero p{margin:0;color:#c9c9d3;max-width:680px}
+.hero .tag{color:#fff;font-weight:700;margin-top:14px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.hstats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px}
+.hstats b{display:block;font-size:1.3rem;letter-spacing:-.02em}.hstats span{font-size:.76rem;color:#b9b9c4}
+
+/* ---------- KPI ---------- */
+.kpi .kh{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.8rem;font-weight:600}
+.kpi .ico{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.kpi .ico svg{width:18px;height:18px}
+.kpi b{display:block;font-size:1.9rem;line-height:1.15;letter-spacing:-.03em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:.8rem;color:var(--mute)}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--track);color:var(--ink2);margin-top:8px}
+
+/* ---------- charts ---------- */
+.rank{position:relative;height:190px;margin:26px 0 6px 34px}
+.rank .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.rank .bars span{flex:1;min-width:0;background:var(--other);border-radius:4px 4px 0 0;transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.8,.2,1) both}
+.rank .bars span.on{background:var(--s1)}
+.rank .gl{position:absolute;left:-34px;right:0;border-top:1px dashed var(--line2);font-size:.7rem;color:var(--mute)}
+.rank .gl i{position:absolute;left:0;top:-9px;font-style:normal;width:30px;text-align:right}
+.rank .avg{position:absolute;left:0;right:0;border-top:2px solid var(--ink2);opacity:.75;pointer-events:none}
+.rank .avg em{position:absolute;right:0;top:-20px;font-style:normal;font-size:.72rem;font-weight:700;color:var(--ink2);background:var(--card);padding:0 4px}
+.rank .flag{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:var(--card);font-size:.74rem;font-weight:700;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;margin-top:-8px}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.db{margin:14px 0 18px}
+.db .row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:8px;gap:10px}
+.db .gap{font-size:.74rem;font-weight:700;background:var(--track);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.db .tr{position:relative;height:16px;margin:0 8px}
+.db .tr:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--track);border-radius:2px}
+.db .ln{position:absolute;top:6px;height:4px;background:var(--line2);border-radius:2px;transform-origin:left;animation:growX .7s cubic-bezier(.2,.8,.2,1) both}
+.db .dot{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line2)}
+.db .ax{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mute);margin-top:4px}
+.hb{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 54px;gap:12px;align-items:center;margin:9px 0;font-size:.86rem}
+.hb .tk{height:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.hb .tk span{display:block;height:100%;background:var(--s1);border-radius:99px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.8,.2,1) both}
+.hb>b{text-align:right;font-weight:700}
+.bullet{margin:14px 0 18px}
+.bullet .hd{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}
+.bullet .hd b{white-space:nowrap;flex:none}
+.bullet .tk{position:relative;height:8px;background:var(--track);border-radius:99px;margin-top:8px}
+.bullet .tk span{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:99px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.8,.2,1) both}
+.bullet .tk i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.bullet .lb{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:6px}
+.scatter{width:100%;height:auto;display:block}
+.scatter text{fill:var(--mute);font-size:11px}
+.scatter .gridl{stroke:var(--line);stroke-width:1}
+.scatter .med{stroke:var(--ink2);stroke-dasharray:4 4;stroke-width:1.2;opacity:.6}
+.scatter .pt{fill:var(--other);stroke:var(--card);stroke-width:2}
+.scatter .pt.on{fill:var(--s1)}
+.scatter .q{font-size:10px;font-weight:700;letter-spacing:.06em;fill:var(--acc)}
+.bars2 .st{margin:12px 0}
+.bars2 .lb{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:6px;gap:10px}
+.bars2 .lb b{letter-spacing:-.01em}
+.bars2 .tk{height:14px;background:var(--track);border-radius:99px;overflow:hidden}
+.bars2 .tk span{display:block;height:100%;min-width:4px;background:var(--s1);border-radius:99px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.8,.2,1) both}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#tip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:#111114;color:#fff;font-size:.78rem;padding:7px 10px;border-radius:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+@media(prefers-color-scheme:dark){#tip{background:#f4f4f5;color:#111114}}
+
+/* ---------- notes, proposals, forms, results ---------- */
+.prop{border:1px solid color-mix(in srgb,var(--s1) 30%,var(--line));background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:12px}
+.prop .txt{color:var(--ink2);font-size:.9rem;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.pill svg{width:12px;height:12px}
+.note{display:flex;gap:10px;background:var(--track);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.88rem;color:var(--ink2)}
+.note.warn{background:var(--soft);color:var(--ink)}
+.note svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--acc)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label{display:block;font-size:.8rem;font-weight:700;color:var(--ink2)}
+.form .hint{display:block;font-weight:500;color:var(--mute);font-size:.74rem}
+.form input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;min-height:48px;transition:border-color .15s,box-shadow .15s,background .15s}
+.form input:focus{outline:none;border-color:var(--s1);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--s1) 18%,transparent)}
+.form input::placeholder{color:var(--mute);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{font:inherit;font-weight:700;font-size:.88rem;min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,transform .1s}
+.btn:hover{border-color:var(--s1)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn.next{background:linear-gradient(135deg,#ea580c,#b8430a);color:#fff;border:0;box-shadow:0 10px 24px -12px rgba(232,89,12,.9);padding:12px 20px}
+.result{border-radius:16px;padding:16px;border:1px solid var(--line);margin-top:14px}
+.result .verdict{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800;letter-spacing:-.015em}
+.result .vi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:1rem;flex:none;color:#fff}
+.result p{margin:8px 0 0;color:var(--ink2)}
+.result.good{background:var(--goodbg);border-color:color-mix(in srgb,var(--good) 35%,transparent)}.result.good .verdict{color:var(--good)}.result.good .vi{background:var(--good)}
+.result.mid{background:var(--midbg);border-color:color-mix(in srgb,var(--mid) 35%,transparent)}.result.mid .verdict{color:var(--mid)}.result.mid .vi{background:var(--mid)}
+.result.bad{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}.result.bad .verdict{color:var(--bad)}.result.bad .vi{background:var(--bad)}
+.result.none{background:var(--track)}.result.none .vi{background:var(--mute)}
+@media(prefers-color-scheme:dark){.result .vi{color:#111114}}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.mini{border:1px solid var(--line);border-radius:14px;padding:12px}
+.mini b{display:block;font-size:1.3rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mini span{font-size:.76rem;color:var(--mute)}
+.bigfig{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--s1);flex:none}
+.check label{font-size:.9rem;cursor:pointer}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+ul.clean li:last-child{border:0}
+ul.clean li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s1);margin-top:7px;flex:none}
+.status3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.status3>div{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.9rem}
+.status3 b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:460px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+details summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center;font-size:.88rem}
+.panel{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.foot{text-align:right;margin-top:18px}
+footer{font-size:.78rem;color:var(--mute);padding:14px 28px 30px;max-width:1180px;margin:auto}
+
+/* ---------- responsive ---------- */
+@media(max-width:1040px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+@media(max-width:860px){
+.side{inset:auto 0 0 0;width:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));flex-direction:row;border-top:1px solid #1f1f25}
+.side .logo,.side .navlabel,.side .sidefoot{display:none}
+nav[role=tablist]{flex-direction:row;width:100%;gap:2px}
+nav button{flex:1;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:.7rem;min-height:56px;text-align:center;justify-content:center}
+nav button small{display:none}
+nav button .ic{width:28px;height:28px}
+nav button[aria-selected=true]{background:transparent}
+.main{margin-left:0;padding-bottom:84px}
+.topin{padding:10px 14px;gap:10px;flex-wrap:wrap}
+.mlogo{display:grid;width:32px;height:32px;border-radius:9px}
+.crumb{flex:1}
+.crumb b{font-size:1rem}
+.picker{margin-left:0;width:100%}
+.picker select{flex:1;min-width:0}
+.content{padding:14px 14px 30px}
+.grid{gap:12px}
+.card{padding:16px;border-radius:18px}
+.hero{padding:22px 18px;border-radius:20px}
+.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi b{font-size:1.55rem}
+.form{grid-template-columns:minmax(0,1fr)}
+.status3{grid-template-columns:minmax(0,1fr)}
+.rank{height:160px}
+footer{padding:14px}
+}
+@media(max-width:420px){.c3{grid-column:span 12}.hb{grid-template-columns:88px minmax(0,1fr) 50px;gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="wrap">
-<header class="top">
-<div class="brandrow"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 17h20"/><path d="M4 17c2-6 5-9 8-9s6 3 8 9"/><path d="M8 17v-5M12 17V8M16 17v-5"/></svg></div>
-<div class="brand">PHANTOM Green Bridge<small>Team PHANTOM · Finance track</small></div></div>
-<div class="hero">
-<div class="eyebrow">10Alytics Global Hackathon 2026 · SDG 12.2 · SDG 8.10</div>
-<h1 id="headline">Find who is excluded, plan access and use, and finance efficient equipment only when savings can carry the cost.</h1>
-<p class="tag">Get included. Use finance well. Save energy. Grow.</p>
-<p class="meta">For fintech and lender product managers.</p>
-</div>
-</header>
-</div>
-<div class="bar-sticky"><div class="wrap">
+
+<aside class="side">
+<div class="logo"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 17h20"/><path d="M4 17c2-6 5-9 8-9s6 3 8 9"/><path d="M8 17v-5M12 17V8M16 17v-5"/></svg></div>
+<div><b>Green Bridge</b><small>Team PHANTOM</small></div></div>
+<div class="navlabel">Workflow</div>
+<nav role="tablist" aria-label="Steps">
+<button role="tab" id="tab-include" aria-controls="p-include" aria-selected="true"><span class="ic" data-icon="users"></span><span>Include<small>Step 1 · who is left out</small></span></button>
+<button role="tab" id="tab-use" aria-controls="p-use" aria-selected="false" tabindex="-1"><span class="ic" data-icon="wallet"></span><span>Use<small>Step 2 · account pilot</small></span></button>
+<button role="tab" id="tab-upgrade" aria-controls="p-upgrade" aria-selected="false" tabindex="-1"><span class="ic" data-icon="bolt"></span><span>Upgrade<small>Step 3 · affordability</small></span></button>
+<button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1"><span class="ic" data-icon="gauge"></span><span>Verify<small>Step 4 · measure impact</small></span></button>
+<button role="tab" id="tab-trust" aria-controls="p-trust" aria-selected="false" tabindex="-1"><span class="ic" data-icon="shield"></span><span>Trust<small>Models · sources</small></span></button>
+</nav>
+<div class="sidefoot">10Alytics Global Hackathon 2026 · Finance track · SDG 12.2 &amp; 8.10<br>Built with AI assistance. Nothing you enter leaves this page.</div>
+</aside>
+
+<div class="main">
+<header class="topbar"><div class="topin">
+<div class="mark mlogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 17h20"/><path d="M4 17c2-6 5-9 8-9s6 3 8 9"/><path d="M8 17v-5M12 17V8M16 17v-5"/></svg></div>
+<div class="crumb"><small id="crumbStep">Step 1 of 4</small><b id="crumbTitle">Include · who is left out</b></div>
 <div class="picker"><label for="country">Country</label><select id="country"></select></div>
-<div class="tabs" role="tablist" aria-label="Steps">
-<button role="tab" id="tab-include" aria-controls="p-include" aria-selected="true"><b>1</b>Include</button>
-<button role="tab" id="tab-use" aria-controls="p-use" aria-selected="false" tabindex="-1"><b>2</b>Use</button>
-<button role="tab" id="tab-upgrade" aria-controls="p-upgrade" aria-selected="false" tabindex="-1"><b>3</b>Upgrade</button>
-<button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1"><b>4</b>Verify</button>
-<button role="tab" id="tab-trust" aria-controls="p-trust" aria-selected="false" tabindex="-1"><b>✓</b>Trust</button>
-</div></div></div>
+</div></header>
 
-<main class="wrap">
+<main class="content">
 
-<!-- STEP 1: INCLUDE -->
-<div role="tabpanel" id="p-include" aria-labelledby="tab-include" tabindex="0">
-<section class="card"><h2>Step 1 · Include: who is left out in <span class="cname"></span>?</h2>
-<div id="phoneNote"></div>
-<div class="grid" id="stats"></div>
-<p class="mute">± is an approximate 95% margin of error from survey weights. Global Findex 2025, surveyed 2024, adults 15+.</p>
-<h3>Account ownership gaps</h3><div id="gaps"></div>
-<p class="mute">Group figures are less precise than the country total.</p></section>
-<section class="card"><h2>What stands in the way</h2><div id="barriers"></div></section>
-<section class="card"><h2>Access points and SME lending (IMF)</h2><div class="grid" id="imf"></div>
-<p class="mute">Latest value since 2021, with the median of the countries here that report it (years differ). "Not available" means no published value, not zero. National figures cannot show distance in a particular area.</p></section>
-<div class="next"><button class="b primary" data-go="use">Next: plan account use →</button></div>
+<!-- ================= STEP 1 INCLUDE ================= -->
+<div role="tabpanel" id="p-include" class="panel" aria-labelledby="tab-include" tabindex="0">
+<div class="grid">
+<section class="hero c12">
+<div class="eyebrow">PHANTOM Green Bridge · 40 African countries · Global Findex 2025</div>
+<h1>About <span class="big" id="heroBig">219 million adults</span> have a mobile phone but no financial account.</h1>
+<p>Who should a fintech include first, and when can efficient equipment pay for itself? Pick a country and follow the four steps.</p>
+<p class="tag">Get included. Use finance well. Save energy. Grow.</p>
+<div class="hstats" id="hstats"></div>
+</section>
+<div class="c12" id="phoneNote"></div>
+<div class="c3 card kpi" id="k1"></div><div class="c3 card kpi" id="k2"></div><div class="c3 card kpi" id="k3"></div><div class="c3 card kpi" id="k4"></div>
+<section class="card c8"><div class="ch"><div class="t"><div class="eyebrow">Benchmark</div><h2>Account ownership across 40 countries</h2></div><span class="chip">Findex 2025</span></div>
+<div class="rank" id="rank" role="img"></div>
+<p class="mute small" id="rankNote"></p></section>
+<section class="card c4"><div class="ch"><div class="t"><div class="eyebrow">Gaps</div><h2>Who has an account</h2></div></div>
+<div id="gaps"></div>
+<div class="legend"><span><i style="background:var(--s1)"></i>Women · poorest fifth</span><span><i style="background:var(--s2)"></i>Men · richest fifth</span></div>
+<p class="mute small">Group figures are less precise than the country total.</p></section>
+<section class="card c7"><div class="ch"><div class="t"><div class="eyebrow">Barriers</div><h2>What stands in the way</h2></div><span class="chip" id="barChip"></span></div>
+<div id="barriers"></div></section>
+<section class="card c5"><div class="ch"><div class="t"><div class="eyebrow">IMF Financial Access Survey</div><h2>Access points &amp; SME lending</h2></div></div>
+<div id="imf"></div>
+<p class="mute small">Latest value since 2021. The dark tick is the median of the countries here that report it (years differ). "Not available" means no published value, not zero.</p></section>
+</div>
+<div class="foot"><button class="btn next" data-go="use">Next: plan account use →</button></div>
 </div>
 
-<!-- STEP 2: USE -->
-<div role="tabpanel" id="p-use" aria-labelledby="tab-use" tabindex="0" hidden>
-<section class="card"><h2>Step 2 · Use: plan an account pilot</h2>
-<p>Count accounts still active after 90 days, not sign-ups alone.</p>
-<div class="note"><b>Placeholders.</b> The starting values are placeholders, not research findings. Replace them with your own quotes and observed rates.</div>
+<!-- ================= STEP 2 USE ================= -->
+<div role="tabpanel" id="p-use" class="panel" aria-labelledby="tab-use" tabindex="0" hidden>
+<div class="grid">
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Inputs</div><h2>Plan an account pilot</h2></div><span class="chip">Placeholders</span></div>
+<p class="mute">Count accounts still active after 90 days, not sign-ups alone. The starting values are placeholders, not research findings; replace them with your own quotes and observed rates.</p>
 <form class="form" id="pilotForm" novalidate onsubmit="return false">
 <label>People reached<span class="hint">placeholder</span><input inputmode="decimal" id="pReached" value="5000"></label>
 <label>Sign-up rate (%)<span class="hint">placeholder</span><input inputmode="decimal" id="pSignup" value="10"></label>
 <label>Active at 90 days (% of sign-ups)<span class="hint">placeholder</span><input inputmode="decimal" id="pActive" value="50"></label>
 <label>Cost per person reached (US$)<span class="hint">placeholder</span><input inputmode="decimal" id="pCostPerson" value="2"></label>
 <label>Cost per sign-up (US$)<span class="hint">placeholder</span><input inputmode="decimal" id="pCostSignup" value="3"></label>
-<label>Maximum cost per active user (US$)<span class="hint">your limit; required for a result</span><input inputmode="decimal" id="pLimit" value="" placeholder="Enter your limit"></label>
-</form>
+<label>Max cost per active user (US$)<span class="hint">your limit; needed for a result</span><input inputmode="decimal" id="pLimit" value="" placeholder="Enter your limit"></label>
+</form></section>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Output</div><h2>Pilot funnel</h2></div></div>
 <div id="pilotOut" aria-live="polite"></div>
-<div class="note"><b>Before scaling:</b> compare with a similar group that gets no new offer. Measure 90-day active use by gender and income. Stop if complaints, fraud or cost per active user pass limits agreed before launch. "Scale" or "Stop" needs measured results; this calculator only says whether a pilot is worth testing.</div>
-</section>
-<div class="next"><button class="b primary" data-go="upgrade">Next: check an equipment upgrade →</button></div>
+<div class="note"><span data-icon="info"></span><div>Before scaling, compare with a similar group that gets no new offer, and measure 90-day active use by gender and income. Stop if complaints, fraud or cost per active user pass limits agreed before launch. This calculator only says whether a pilot is worth testing.</div></div></section>
+</div>
+<div class="foot"><button class="btn next" data-go="upgrade">Next: check an equipment upgrade →</button></div>
 </div>
 
-<!-- STEP 3: UPGRADE -->
-<div role="tabpanel" id="p-upgrade" aria-labelledby="tab-upgrade" tabindex="0" hidden>
-<section class="card"><h2>Step 3 · Upgrade: <span class="cname"></span> energy and credit screen</h2>
-<p class="pill">Formal firms only; does not show that the same firms need loans</p>
-<div id="biz"></div>
-<details><summary>Compare all countries</summary><div id="chart"></div>
-<p class="mute">World Bank Enterprise Surveys, latest survey per country from 2018. Dashed lines are medians.</p></details>
-</section>
-<section class="card"><h2>Is this equipment affordable from its savings?</h2>
+<!-- ================= STEP 3 UPGRADE ================= -->
+<div role="tabpanel" id="p-upgrade" class="panel" aria-labelledby="tab-upgrade" tabindex="0" hidden>
+<div class="grid">
+<section class="card c5"><div class="ch"><div class="t"><div class="eyebrow">Country screen</div><h2><span class="cname"></span>: energy action vs bank credit</h2></div></div>
+<span class="pill">Formal firms only; does not show that the same firms need loans</span>
+<div id="biz"></div></section>
+<section class="card c7"><div class="ch"><div class="t"><div class="eyebrow">Enterprise Surveys</div><h2>Where green-active firms may lack credit</h2></div><span class="chip" id="bizChip"></span></div>
+<div id="chart"></div>
+<p class="mute small">Each dot is a country (latest survey from 2018). Dashed lines are medians. Hover or tap a dot for figures.</p></section>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Affordability check</div><h2>Can the savings carry the cost?</h2></div></div>
 <p class="mute">Business owners who already have an account can start here.</p>
 <form class="form" id="upForm" novalidate onsubmit="return false">
 <label>Equipment price (US$)<input inputmode="decimal" id="uPrice"></label>
@@ -150,39 +315,44 @@ footer{padding:22px 0 40px;font-size:.82rem}
 <label>Added monthly maintenance (US$)<input inputmode="decimal" id="uMaint"></label>
 <label>Savings stress cut (%)<span class="hint">team assumption, not a research finding</span><input inputmode="decimal" id="uCut" value="50"></label>
 </form>
-<div class="btns"><button class="b" id="upExample" type="button">Fill illustrative example</button><button class="b" id="upClear" type="button">Clear</button></div>
-<div id="upOut" aria-live="polite"></div>
-<h3>Before a real pilot</h3>
+<div class="btns"><button class="btn primary" id="upExample" type="button">Fill illustrative example</button><button class="btn" id="upClear" type="button">Clear</button></div></section>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Result</div><h2>Screening result</h2></div><span class="chip">Not a credit decision</span></div>
+<div id="upOut" aria-live="polite"></div></section>
+<section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Before a real pilot</div><h2>Pre-pilot checklist</h2></div></div>
 <p class="mute"><b>This is not a credit decision.</b> Ticking these boxes never turns a result into an approval.</p>
-<div class="check"><input type="checkbox" id="c1"><label for="c1">At least two weeks of energy or fuel records (may miss seasonal change)</label></div>
-<div class="check"><input type="checkbox" id="c2"><label for="c2">Equipment trialled in the owner's real use</label></div>
-<div class="check"><input type="checkbox" id="c3"><label for="c3">Repayment checked against a weak trading week</label></div>
-<div class="check"><input type="checkbox" id="c4"><label for="c4">Normal credit review completed by a licensed lender</label></div>
-<p class="mute" id="checkCount" aria-live="polite"></p>
-<p class="mute">Why so cautious: in a Mexican household appliance programme, savings were about a quarter of predictions. In an off-grid refrigerator study, 48% of consumers called repayments a burden. Neither study tested this product, and a 50% cut may still be too optimistic.</p>
-</section>
-<div class="next"><button class="b primary" data-go="verify">Next: measure a pilot →</button></div>
+<div class="grid">
+<div class="c6 check"><input type="checkbox" id="c1"><label for="c1">At least two weeks of energy or fuel records (may miss seasonal change)</label></div>
+<div class="c6 check"><input type="checkbox" id="c2"><label for="c2">Equipment trialled in the owner's real use</label></div>
+<div class="c6 check"><input type="checkbox" id="c3"><label for="c3">Repayment checked against a weak trading week</label></div>
+<div class="c6 check"><input type="checkbox" id="c4"><label for="c4">Normal credit review completed by a licensed lender</label></div>
+</div>
+<p class="mute small" id="checkCount" aria-live="polite"></p>
+<p class="mute small">Why so cautious: in a Mexican household appliance programme, savings were about a quarter of predictions. In an off-grid refrigerator study, 48% of consumers called repayments a burden. Neither study tested this product, and a 50% cut may still be too optimistic.</p></section>
+</div>
+<div class="foot"><button class="btn next" data-go="verify">Next: measure a pilot →</button></div>
 </div>
 
-<!-- STEP 4: VERIFY -->
-<div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" tabindex="0" hidden>
-<section class="card"><h2>Step 4 · Verify: impact from pilot measurements</h2>
-<p>Enter what a pilot actually measured. No environmental impact has been measured for Green Bridge yet.</p>
+<!-- ================= STEP 4 VERIFY ================= -->
+<div role="tabpanel" id="p-verify" class="panel" aria-labelledby="tab-verify" tabindex="0" hidden>
+<div class="grid">
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Pilot measurements</div><h2>Enter what a pilot measured</h2></div></div>
+<p class="mute">No environmental impact has been measured for Green Bridge yet.</p>
 <form class="form" id="vForm" novalidate onsubmit="return false">
 <label>Baseline energy per unit of output<input inputmode="decimal" id="vBase"></label>
 <label>New energy per unit of output<input inputmode="decimal" id="vNew"></label>
 <label>New output (units in the period)<input inputmode="decimal" id="vOut"></label>
 <label>Energy unit<span class="hint">e.g. kWh or litres of diesel</span><input id="vUnit" maxlength="40"></label>
-<label>Emission factor (kg CO₂e per energy unit)<span class="hint">no default; enter with its source</span><input inputmode="decimal" id="vFactor"></label>
+<label>Emission factor (kg CO₂e per unit)<span class="hint">no default; enter with its source</span><input inputmode="decimal" id="vFactor"></label>
 <label>Source of emission factor<input id="vSource" maxlength="160"></label>
 <label>Money saved in the period (US$)<span class="hint">optional</span><input inputmode="decimal" id="vMoney"></label>
 <label>Loan repayments due<span class="hint">optional</span><input inputmode="numeric" id="vDue"></label>
 <label>Repayments paid on time<span class="hint">optional</span><input inputmode="numeric" id="vOnTime"></label>
 </form>
-<div class="btns"><button class="b" id="vExample" type="button">Fill made-up example</button><button class="b" id="vClear" type="button">Clear</button></div>
+<div class="btns"><button class="btn primary" id="vExample" type="button">Fill made-up example</button><button class="btn" id="vClear" type="button">Clear</button></div></section>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Impact</div><h2>Calculated impact</h2></div></div>
 <div id="vOutBox" aria-live="polite"></div>
 <h3>What a pilot should measure</h3>
-<ul class="tight">
+<ul class="clean">
 <li>Accounts active after 90 days, by gender and income</li>
 <li>Cost per active user</li>
 <li>On-time repayment</li>
@@ -191,36 +361,43 @@ footer{padding:22px 0 40px;font-size:.82rem}
 <li>Hardship cases</li>
 <li>Safe disposal of replaced equipment</li>
 </ul>
-<p class="mute">Targets are to be agreed with a licensed partner before launch. Report measured results separately from estimates.</p>
-</section>
-<div class="next"><button class="b primary" data-go="trust">Next: can the models be trusted? →</button></div>
+<p class="mute small">Targets are to be agreed with a licensed partner before launch. Report measured results separately from estimates.</p></section>
+</div>
+<div class="foot"><button class="btn next" data-go="trust">Next: can the models be trusted? →</button></div>
 </div>
 
-<!-- TRUST AND METHOD -->
-<div role="tabpanel" id="p-trust" aria-labelledby="tab-trust" tabindex="0" hidden>
-<section class="card"><h2>Can the models be trusted?</h2>
-<div class="note"><b>Scores must never approve, reject or exclude anyone.</b> The models predict who uses accounts and borrowing, not who is creditworthy. At the top-10% cut, the borrowing model misses 99% of actual borrowers in the poorest fifth.</div>
-<p id="modelText"></p>
-<h3>Fairness check, all 40 countries</h3><div class="scroll" id="fair"></div>
-<p class="mute">Account: "selected" means the top-scored half. Borrowing: the top-scored tenth. "Missed" is the share of actual holders or borrowers not selected. AUC: 0.5 is guessing, 1 is perfect. Relationships are associations, not causes.</p></section>
-<section class="card"><h2>What is built, assumed and untested</h2>
-<ul class="tight">
-<li><b>Built:</b> country analysis, two models tested on unseen countries, barrier view, IMF access points, firm energy and credit screen, and the three calculators.</li>
-<li><b>Assumed:</b> pilot placeholders, the 50% savings stress cut, and the proposed actions.</li>
-<li><b>Untested:</b> no interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured.</li>
-</ul></section>
-<section class="card"><h2>Sources and limits</h2>
-<ul class="tight">
-<li><b>Individuals:</b> World Bank, Global Findex Database 2025, microdata WLD_2024_FINDEX_v02_M, surveyed 2024, adults 15+, downloaded 28 November 2026. 40 African countries, 40,115 adults. Regional totals weight each country by adult population. "Borrowed" means from a bank or similar institution or a mobile money account in the past year; credit cards are excluded. Barrier shares are among adults without an account who were asked.</li>
-<li><b>Access points:</b> International Monetary Fund, Financial Access Survey (accessed 28 November 2026). Selected indicators, latest year, rounded.</li>
-<li><b>Businesses:</b> World Bank Enterprise Surveys indicators (custom query, 28 November 2026), latest survey per country from 2018. Formal firms only. Country averages cannot show whether the same firms take energy measures and lack credit. There is no firm-level model.</li>
-<li>Countries marked as phone surveys used a shorter interview, so phone-related figures may not compare well.</li>
-<li>Account and lending actions need legal review, licensed partners and informed consent.</li>
+<!-- ================= TRUST ================= -->
+<div role="tabpanel" id="p-trust" class="panel" aria-labelledby="tab-trust" tabindex="0" hidden>
+<div class="grid">
+<div class="c12 note warn"><span data-icon="shield"></span><div><b>Scores must never approve, reject or exclude anyone.</b> The models predict who uses accounts and borrowing, not who is creditworthy. At the top-10% cut, the borrowing model misses 99% of actual borrowers in the poorest fifth.</div></div>
+<div class="c3 card kpi" id="m1"></div><div class="c3 card kpi" id="m2"></div><div class="c3 card kpi" id="m3"></div><div class="c3 card kpi" id="m4"></div>
+<section class="card c7"><div class="ch"><div class="t"><div class="eyebrow">Fairness</div><h2>Actual holders or borrowers the model misses</h2></div><span class="chip">All 40 countries</span></div>
+<div id="fairChart"></div>
+<details><summary>Show the full fairness table</summary><div class="scroll" id="fair"></div></details>
+<p class="mute small">Account: "selected" means the top-scored half. Borrowing: the top-scored tenth. "Missed" is the share of actual holders or borrowers not selected. AUC: 0.5 is guessing, 1 is perfect. Relationships are associations, not causes.</p></section>
+<section class="card c5"><div class="ch"><div class="t"><div class="eyebrow">Held-out test</div><h2>Model quality in <span class="cname"></span></h2></div></div>
+<div id="modelText"></div></section>
+<section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Status</div><h2>What is built, assumed and untested</h2></div></div>
+<div class="status3">
+<div><b style="color:var(--good)">Built</b>Country analysis, two models tested on unseen countries, barrier view, IMF access points, firm energy and credit screen, and three calculators.</div>
+<div><b style="color:var(--mid)">Assumed</b>Pilot placeholders, the 50% savings stress cut, and the proposed actions.</div>
+<div><b style="color:var(--bad)">Untested</b>No interviews, user tests, partners or pilots yet. No savings or environmental impact measured.</div>
+</div></section>
+<section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Method</div><h2>Sources and limits</h2></div></div>
+<ul class="clean">
+<li><span><b>Individuals:</b> World Bank, Global Findex Database 2025, microdata WLD_2024_FINDEX_v02_M, surveyed 2024, adults 15+, downloaded 28 November 2026. 40 African countries, 40,115 adults. Regional totals weight each country by adult population. "Borrowed" means from a bank or similar institution or a mobile money account in the past year; credit cards are excluded. Barrier shares are among adults without an account who were asked.</span></li>
+<li><span><b>Access points:</b> International Monetary Fund, Financial Access Survey (accessed 28 November 2026). Selected indicators, latest year, rounded.</span></li>
+<li><span><b>Businesses:</b> World Bank Enterprise Surveys indicators (custom query, 28 November 2026), latest survey per country from 2018. Formal firms only. Country averages cannot show whether the same firms take energy measures and lack credit. There is no firm-level model.</span></li>
+<li><span>Countries marked as phone surveys used a shorter interview, so phone-related figures may not compare well.</span></li>
+<li><span>Account and lending actions need legal review, licensed partners and informed consent.</span></li>
 </ul>
-<p class="mute"><b>AI assistance:</b> the analysis code, this page and the documentation were developed with AI assistance (Claude). Team PHANTOM (Fakorode Odunayo Henry, Oluwadamilare Isaiah) reviewed the work and is responsible for it. This page makes no network calls and stores nothing you enter.</p></section>
+<p class="mute small"><b>AI assistance:</b> the analysis code, this page and the documentation were developed with AI assistance (Claude). Team PHANTOM (Fakorode Odunayo Henry, Oluwadamilare Isaiah) reviewed the work and is responsible for it. This page makes no network calls and stores nothing you enter.</p></section>
+</div>
 </div>
 </main>
-<footer class="wrap mute">PHANTOM Green Bridge · Team PHANTOM · Figures are from public data; calculator results are calculated from entered values and are not verified.</footer>
+<footer>PHANTOM Green Bridge · Team PHANTOM · Figures are from public data; calculator results are calculated from entered values and are not verified.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
 
 <script>
 __JS__
@@ -233,8 +410,62 @@ const f=(v,d=1)=>v==null?"n/a":Number(v).toFixed(d);
 const usd=(x,d=2)=>(x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const num=(x,d=0)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d});
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
-const stat=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
-const hbar=(l,v,max=100)=>`<div class="hbar"><span>${l}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${v==null?0:Math.max(0,Math.min(100,v/max*100))}%"></span></span><span>${v==null?"n/a":f(v)+"%"}</span></div>`;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- icons ---------- */
+const I={users:'<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',
+shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',bank:'<path d="M3 10 12 4l9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/>',
+clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+document.querySelectorAll("[data-icon]").forEach(e=>e.innerHTML=svg(e.dataset.icon));
+
+/* ---------- tooltip ---------- */
+const tip=$("tip");
+function showTip(e,el){tip.innerHTML=el.dataset.tip;tip.classList.add("on");const x=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+"px";tip.style.top=y+"px"}
+const tipFor=e=>e.target.closest&&e.target.closest("[data-tip]");
+document.addEventListener("pointermove",e=>{const el=tipFor(e);el?showTip(e,el):tip.classList.remove("on")});
+document.addEventListener("pointerdown",e=>{const el=tipFor(e);el?showTip(e,el):tip.classList.remove("on")});
+addEventListener("scroll",()=>tip.classList.remove("on"),{passive:true});
+
+/* ---------- count-up ---------- */
+function countUp(el,to,fmt,ms=1100){if(reduce){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- tabs ---------- */
+const TABS=["include","use","upgrade","verify","trust"];
+const TITLES={include:["Step 1 of 4","Include · who is left out"],use:["Step 2 of 4","Use · plan an account pilot"],upgrade:["Step 3 of 4","Upgrade · can savings carry the cost?"],verify:["Step 4 of 4","Verify · measure a pilot"],trust:["Trust","Models, fairness and sources"]};
+function show(name,focus){
+  TABS.forEach(t=>{const on=t===name,b=$("tab-"+t),p=$("p-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;
+    if(on&&p.hidden){p.hidden=false;p.classList.remove("panel");void p.offsetWidth;p.classList.add("panel")}else if(!on)p.hidden=true});
+  $("crumbStep").textContent=TITLES[name][0];$("crumbTitle").textContent=TITLES[name][1];
+  if(focus)$("tab-"+name).focus({preventScroll:true});
+  window.scrollTo({top:0});
+  if(name==="upgrade")drawScatter();
+}
+TABS.forEach((t,i)=>{const b=$("tab-"+t);b.onclick=()=>show(t);
+  b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight"||e.key==="ArrowDown")j=(i+1)%TABS.length;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")j=(i+TABS.length-1)%TABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=TABS.length-1;if(j!=null){e.preventDefault();show(TABS[j],true)}}});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go,true));
+
+/* ---------- static: hero and models ---------- */
+const O=D.overall,M=D.models;
+$("hstats").innerHTML=[[D.countries.length,"countries"],[O.n.toLocaleString("en-US"),"adults surveyed (2024)"],[f(O.adults_m,0)+" m","adults represented"],[f(O.account)+"%","have an account"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+countUp($("heroBig"),O.phone_no_acc_m,v=>Math.round(v)+" million adults");
+const kpi=(icon,label,value,sub,delta)=>`<div class="kh"><span class="ico">${svg(icon)}</span>${label}</div><b>${value}</b><div class="sub">${sub}</div>${delta?`<span class="delta">${delta}</span>`:""}`;
+const q2=x=>x==null?"n/a":x.toFixed(2);
+$("m1").innerHTML=kpi("target","Account model AUC",q2(M.account.boosting.pooled_auc),"held-out countries · logistic "+q2(M.account.logistic.pooled_auc));
+$("m2").innerHTML=kpi("target","Borrowing model AUC",q2(M.formal_loan.boosting.pooled_auc),"held-out countries · logistic "+q2(M.formal_loan.logistic.pooled_auc));
+const fp=D.fairness.find(r=>r.target==="formal_loan"&&r.group==="Poorest fifth"),fr=D.fairness.find(r=>r.target==="formal_loan"&&r.group==="Richest fifth");
+$("m3").innerHTML=kpi("shield","Borrowers missed, poorest fifth",f(fp.missed_positives,0)+"%","at the top-10% cut");
+$("m4").innerHTML=kpi("shield","Borrowers missed, richest fifth",f(fr.missed_positives,0)+"%","at the top-10% cut");
+$("fairChart").innerHTML=["account","formal_loan"].map(t=>`<h3>${t==="account"?"Account model · top half selected":"Borrowing model · top tenth selected"}</h3>`+D.fairness.filter(r=>r.target===t).map(r=>`<div class="hb" data-tip="${r.group}: actual ${f(r.actual)}%, predicted ${f(r.predicted)}%, selected ${f(r.selected)}%, missed ${f(r.missed_positives)}%, AUC ${f(r.auc,2)}"><span>${r.group}</span><span class="tk"><span style="width:${r.missed_positives}%"></span></span><b>${f(r.missed_positives,0)}%</b></div>`).join("")).join("");
+$("fair").innerHTML=`<table><caption class="sr">Model fairness by group</caption><thead><tr><th scope="col">Group</th><th scope="col">Actual</th><th scope="col">Predicted</th><th scope="col">Selected</th><th scope="col">Missed</th><th scope="col">AUC</th></tr></thead><tbody>`+D.fairness.map(r=>`<tr><th scope="row" style="font-weight:500">${r.target==="account"?"Account":"Borrowing"}: ${r.group}</th><td>${f(r.actual)}%</td><td>${f(r.predicted)}%</td><td>${f(r.selected)}%</td><td>${f(r.missed_positives)}%</td><td>${f(r.auc,2)}</td></tr>`).join("")+"</tbody></table>";
+
+/* ---------- country ---------- */
+D.countries.forEach(c=>$("country").add(new Option(c.name,c.name)));
+$("country").value="Tanzania";
 const ACT={"Not enough money":"Test a no-minimum, no-monthly-fee wallet linked to money people already receive, such as wages or farm payments.",
 "Lacks documents":"Work with the regulator on tiered ID checks: low limits for basic accounts, higher limits after more verification.",
 "Agent too far":"Pilot extra mobile money agents in underserved areas, tracking cash availability and active use.",
@@ -243,102 +474,127 @@ const ACT={"Not enough money":"Test a no-minimum, no-monthly-fee wallet linked t
 "Fees too expensive":"Pilot lower, clearly displayed fees and measure whether people keep using the account.",
 "Safety worries":"Test PIN safety support, scam warnings and a fast complaints process.",
 "Lack of trust":"Test transparent terms, a fast complaints process and trusted community partners."};
-const proposal=(title,text)=>`<div class="action"><span class="pill">Proposal to test</span><br><b>${title}</b><br>${text}</div>`;
-
-/* ---------- tabs ---------- */
-const TABS=["include","use","upgrade","verify","trust"];
-function show(name,focus){
-  TABS.forEach(t=>{const on=t===name,b=$("tab-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$("p-"+t).hidden=!on});
-  if(focus)$("tab-"+name).focus({preventScroll:true});
-  const y=document.querySelector(".bar-sticky").offsetTop;
-  if(window.scrollY>y)window.scrollTo({top:y});
-}
-TABS.forEach((t,i)=>{const b=$("tab-"+t);b.onclick=()=>show(t);
-  b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;else if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=TABS.length-1;if(j!=null){e.preventDefault();show(TABS[j],true)}}});
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go,true));
-
-/* ---------- country ---------- */
-D.countries.forEach(c=>$("country").add(new Option(c.name,c.name)));
-$("country").value="Tanzania";
-$("headline").innerHTML=`About <b>${f(D.overall.phone_no_acc_m,0)} million adults</b> in ${D.countries.length} African countries have a mobile phone but no financial account. Who should a fintech include first, and when can efficient equipment pay for itself?`;
+const proposal=(title,text)=>`<div class="prop"><span class="pill">${svg("clip")}Proposal to test</span><div><b>${title}</b></div><div class="txt">${text}</div></div>`;
+const pts=(a,b)=>{const d=a-b;return(d>=0?"+":"−")+Math.abs(d).toFixed(1)+" pts vs 40-country level"};
 
 function renderCountry(){
-  const c=D.countries.find(x=>x.name===$("country").value);
-  const name=escapeHtml(c.name);
+  const c=D.countries.find(x=>x.name===$("country").value),name=escapeHtml(c.name);
   document.querySelectorAll(".cname").forEach(e=>e.textContent=c.name);
-  $("phoneNote").innerHTML=c.phone_survey?`<div class="note"><b>Phone survey.</b> ${name} used a shorter phone interview, so phone ownership and related figures may not compare well with other countries.</div>`:"";
-  $("stats").innerHTML=stat(f(c.account)+"%",`have an account (±${f(c.account_moe)})`)+stat(f(c.loan)+"%",`borrowed from a bank or mobile money (±${f(c.loan_moe)})`)+stat(f(c.phone_no_acc_m,2)+" m",`have a phone but no account (${f(c.phone_no_acc_pct)}% of adults)`)+stat(c.n.toLocaleString("en-US"),"adults surveyed");
-  $("gaps").innerHTML=hbar("Women",c.women)+hbar("Men",c.men)+hbar("Poorest fifth",c.poor)+hbar("Richest fifth",c.rich);
+  $("phoneNote").innerHTML=c.phone_survey?`<div class="note warn">${svg("phone")}<div><b>Phone survey.</b> ${name} used a shorter phone interview, so phone ownership and related figures may not compare well with other countries.</div></div>`:"";
+  $("k1").innerHTML=kpi("wallet","Have an account",f(c.account)+"%",`± ${f(c.account_moe)} pts margin of error`,pts(c.account,O.account));
+  $("k2").innerHTML=kpi("bank","Borrowed, bank or mobile money",f(c.loan)+"%",`± ${f(c.loan_moe)} pts margin of error`,pts(c.loan,O.formal_loan));
+  $("k3").innerHTML=kpi("phone","Phone, but no account",f(c.phone_no_acc_m,2)+" m",`${f(c.phone_no_acc_pct)}% of adults`);
+  $("k4").innerHTML=kpi("users","Adults surveyed",c.n.toLocaleString("en-US"),"Global Findex 2025, surveyed 2024");
+  // rank chart
+  const sorted=[...D.countries].sort((a,b)=>b.account-a.account),pos=sorted.findIndex(x=>x.name===c.name);
+  const fx=(pos+.5)/sorted.length*100;
+  $("rank").innerHTML=[0,25,50,75,100].map(t=>`<div class="gl" style="top:${100-t}%"><i>${t}%</i></div>`).join("")+
+    `<div class="bars">${sorted.map((x,i)=>`<span class="${x.name===c.name?"on":""}" style="height:${x.account}%;animation-delay:${reduce?0:i*12}ms" data-tip="<b>${escapeHtml(x.name)}</b><br>${f(x.account)}% have an account (±${f(x.account_moe)})"></span>`).join("")}</div>`+
+    `<div class="avg" style="top:${100-O.account}%"><em>40-country level ${f(O.account)}%</em></div>`+
+    `<div class="flag" style="left:${fx}%;top:${100-c.account}%;transform:translate(-${fx}%,-100%)">${name} ${f(c.account)}%</div>`;
+  $("rank").setAttribute("aria-label",`${c.name} ranks ${pos+1} of ${sorted.length} countries on account ownership, at ${f(c.account)}%. Range ${f(sorted[sorted.length-1].account)}% to ${f(sorted[0].account)}%.`);
+  $("rankNote").textContent=`${c.name} ranks ${pos+1} of ${sorted.length}. Bars are countries sorted by the share of adults with an account; hover or tap for figures.`;
+  // gaps
+  const db=(t,a,al,b,bl)=>{if(a==null||b==null)return `<div class="db"><div class="row"><b>${t}</b><span class="mute">not available</span></div></div>`;const lo=Math.min(a,b),hi=Math.max(a,b);
+    return `<div class="db"><div class="row"><b>${t}</b><span class="gap">${f(Math.abs(b-a))} pt gap</span></div><div class="tr"><span class="ln" style="left:${lo}%;width:${hi-lo}%"></span><span class="dot" style="left:${a}%;background:var(--s1)" data-tip="${al}: ${f(a)}%"></span><span class="dot" style="left:${b}%;background:var(--s2)" data-tip="${bl}: ${f(b)}%"></span></div><div class="row" style="margin:8px 0 0;font-size:.8rem"><span>${al} <b>${f(a)}%</b></span><span>${bl} <b>${f(b)}%</b></span></div></div>`};
+  $("gaps").innerHTML=db("Gender",c.women,"Women",c.men,"Men")+db("Income",c.poor,"Poorest fifth",c.rich,"Richest fifth")+`<div class="db" style="margin:0"><div class="ax"><span>0%</span><span>50%</span><span>100%</span></div></div>`;
+  // barriers
   if(c.barriers.length){
     const peers=D.countries.filter(x=>x.basis&&x.basis.type===c.basis.type);
     const rel=c.barriers.filter(b=>b.name!=="Not enough money").map(b=>({...b,diff:b.pct-med(peers.map(p=>p.barriers.find(q=>q.name===b.name).pct))})).sort((a,b)=>b.diff-a.diff)[0];
     const top=c.barriers[0];
-    $("barriers").innerHTML=`<p class="mute">Reasons for having no ${c.basis.type} account, among <b>${c.basis.n}</b> surveyed adults without an account who were asked (several answers allowed). These are shares of that group, not of all adults.</p>`+c.barriers.map(b=>hbar(b.name,b.pct)).join("")+
+    $("barChip").textContent=`n = ${c.basis.n}`;
+    $("barriers").innerHTML=`<p class="mute">Reasons for having no ${c.basis.type} account, among <b>${c.basis.n}</b> surveyed adults without an account who were asked (several answers allowed). Shares of that group, not of all adults.</p>`+
+      c.barriers.map((b,i)=>`<div class="hb"><span>${b.name}</span><span class="tk"><span style="width:${b.pct}%;animation-delay:${i*60}ms"></span></span><b>${f(b.pct)}%</b></div>`).join("")+
       proposal(`Most common: ${top.name.toLowerCase()} (${f(top.pct)}%)`,ACT[top.name])+
-      (rel&&rel.diff>0&&rel.name!==top.name?proposal(`Stands out locally: ${rel.name.toLowerCase()} (${f(rel.diff)} points above the median of ${peers.length} comparable countries)`,ACT[rel.name]):"")+
-      `<p class="mute">Proposals are ours. The survey does not show that they work. "Documents" may include more than identity papers.</p>`;
-  }else $("barriers").innerHTML=`<div class="note">Not enough barrier responses for ${name}. Interview people locally before choosing an action.</div>`;
-  $("imf").innerHTML=Object.entries(D.imf_labels).map(([k,l])=>{const v=c.imf[k],all=D.countries.map(x=>x.imf[k]).filter(Boolean).map(x=>x.v);return stat(v?num(v.v,2):'<span style="color:var(--mute);font-size:1.05rem">Not available</span>',`${l}${v?" ("+v.year+")":""}; median ${num(med(all),2)} across ${all.length} countries`)}).join("")+(c.imf_note?`<div class="note" style="grid-column:1/-1">${escapeHtml(c.imf_note)}</div>`:"");
+      (rel&&rel.diff>0&&rel.name!==top.name?proposal(`Stands out locally: ${rel.name.toLowerCase()}, ${f(rel.diff)} points above the median of ${peers.length} comparable countries`,ACT[rel.name]):"")+
+      `<p class="mute small">Proposals are ours; the survey does not show that they work. "Documents" may include more than identity papers.</p>`;
+  }else{$("barChip").textContent="";$("barriers").innerHTML=`<div class="note">${svg("info")}<div>Not enough barrier responses for ${name}. Interview people locally before choosing an action.</div></div>`}
+  // imf
+  $("imf").innerHTML=Object.entries(D.imf_labels).map(([k,l])=>{const v=c.imf[k],all=D.countries.map(x=>x.imf[k]).filter(Boolean).map(x=>x.v),m=med(all);
+    if(!v)return `<div class="bullet"><div class="hd"><span>${l}</span><b style="color:var(--mute)">Not available</b></div><div class="lb"><span></span><span>median ${num(m,2)} · ${all.length} countries</span></div></div>`;
+    const max=Math.max(v.v,m)*1.25;
+    return `<div class="bullet" data-tip="${escapeHtml(l)}: ${num(v.v,2)} (${v.year}); median ${num(m,2)}"><div class="hd"><span>${l}</span><b>${num(v.v,2)}</b></div><div class="tk"><span style="width:${v.v/max*100}%"></span><i style="left:${m/max*100}%"></i></div><div class="lb"><span>${v.year}</span><span>median ${num(m,2)} · ${all.length} countries</span></div></div>`}).join("")+(c.imf_note?`<div class="note warn">${svg("info")}<div>${escapeHtml(c.imf_note)}</div></div>`:"");
   renderBiz(c);renderModels(c);
 }
 
 function renderBiz(c){
   const b=D.business.find(x=>x.name===c.name),mx=med(D.business.map(x=>x.energy_measures_pct)),my=med(D.business.map(x=>x.bank_loan_pct));
+  $("bizChip").textContent=`${D.business.length} countries`;
   if(b){
     const e=1.96*b.energy_measures_pct_se,l=1.96*b.bank_loan_pct_se,gap=b.energy_measures_pct>mx&&b.bank_loan_pct<my,firm=b.energy_measures_pct-e>mx&&b.bank_loan_pct+l<my;
-    const msg=firm?"<b>Candidate for an energy-finance study.</b> Energy action is above, and bank credit below, the median even allowing for sampling error. This is a reason to research demand, not proof of it.":gap?"<b>Possible candidate, uncertain.</b> The pattern is there, but sampling error could change it.":"<b>Not flagged</b> by this country-level screen. Individual firms may still need finance.";
-    $("biz").innerHTML=`<div class="grid">${stat(f(b.energy_measures_pct)+"%",`of formal firms adopted energy management measures (±${f(e)}); median ${f(mx)}%`)}${stat(f(b.bank_loan_pct)+"%",`of formal firms have a bank loan or credit line (±${f(l)}); median ${f(my)}%`)}</div><div class="${firm?"action":"note"}">${msg}</div><p class="mute">Survey year ${b.year}; ${D.business.length}-country comparison.</p>`;
-  }else $("biz").innerHTML=`<div class="note">No Enterprise Survey since 2018 for ${escapeHtml(c.name)}, so there is no country screen. The affordability check below still works.</div>`;
-  const W=600,H=380,xm=Math.max(...D.business.map(x=>x.energy_measures_pct))*1.05,ym=Math.max(...D.business.map(x=>x.bank_loan_pct))*1.05,X=v=>48+v/xm*(W-63),Y=v=>H-40-v/ym*(H-58);
-  const sel=D.business.find(p=>p.name===c.name);
-  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of ${D.business.length} countries: firms with energy measures against firms with bank credit${sel?". "+escapeHtml(c.name)+" highlighted":""}"><line x1="${X(mx)}" x2="${X(mx)}" y1="18" y2="${H-40}" stroke="var(--mute)" stroke-dasharray="4" opacity=".6"/><line y1="${Y(my)}" y2="${Y(my)}" x1="48" x2="${W-15}" stroke="var(--mute)" stroke-dasharray="4" opacity=".6"/><line x1="48" x2="${W-15}" y1="${H-40}" y2="${H-40}" stroke="var(--mute)"/><line x1="48" x2="48" y1="18" y2="${H-40}" stroke="var(--mute)"/>`+
-    [0,20,40].map(t=>`<text x="${X(t)-8}" y="${H-22}">${t}%</text>`).join("")+[20,40,60].map(t=>`<text x="2" y="${Y(t)+5}">${t}%</text>`).join("")+
-    D.business.filter(p=>p.name!==c.name).map(p=>`<circle cx="${X(p.energy_measures_pct)}" cy="${Y(p.bank_loan_pct)}" r="5" fill="var(--mute)" opacity=".35"><title>${escapeHtml(p.name)}: ${p.energy_measures_pct}% energy measures, ${p.bank_loan_pct}% bank credit</title></circle>`).join("")+
-    (sel?`<circle cx="${X(sel.energy_measures_pct)}" cy="${Y(sel.bank_loan_pct)}" r="9" fill="var(--brand)" stroke="var(--card)" stroke-width="2"/><text x="${Math.min(X(sel.energy_measures_pct)+12,W-150)}" y="${Y(sel.bank_loan_pct)-12}" style="fill:var(--ink);font-weight:700">${escapeHtml(sel.name)}</text>`:"")+
-    `<text x="${W/2-120}" y="${H-3}">Firms with energy measures →</text><text x="54" y="14">↑ Firms with bank credit</text></svg>`;
+    const msg=firm?"<b>Candidate for an energy-finance study.</b> Energy action is above, and bank credit below, the median even allowing for sampling error. A reason to research demand, not proof of it.":gap?"<b>Possible candidate, uncertain.</b> The pattern is there, but sampling error could change it.":"<b>Not flagged</b> by this country-level screen. Individual firms may still need finance.";
+    const bl=(lab,v,se,m)=>`<div class="bullet"><div class="hd"><span>${lab}</span><b style="font-size:1.25rem">${f(v)}%</b></div><div class="tk"><span style="width:${v}%"></span><i style="left:${m}%"></i></div><div class="lb"><span>± ${f(se)} pts</span><span>median ${f(m)}%</span></div></div>`;
+    $("biz").innerHTML=bl("Firms adopting energy management measures",b.energy_measures_pct,e,mx)+bl("Firms with a bank loan or credit line",b.bank_loan_pct,l,my)+(firm?`<div class="prop">${msg}</div>`:`<div class="note">${svg("info")}<div>${msg}</div></div>`)+`<p class="mute small">Survey year ${b.year}.</p>`;
+  }else $("biz").innerHTML=`<div class="note">${svg("info")}<div>No Enterprise Survey since 2018 for ${escapeHtml(c.name)}, so there is no country screen. The affordability check still works.</div></div>`;
+  drawScatter();
 }
 
-function renderModels(c){
-  const q=x=>x==null?"n/a":x.toFixed(2),m=D.models;
-  $("modelText").innerHTML=`Each country was scored by a model trained without it. <b>${escapeHtml(c.name)}</b>: account model AUC <b>${q(c.auc_account)}</b>, borrowing model AUC <b>${q(c.auc_loan)}</b>. Across all 40 countries: <b>${q(m.account.boosting.pooled_auc)}</b> and <b>${q(m.formal_loan.boosting.pooled_auc)}</b> (gradient boosting); simple logistic regression scored ${q(m.account.logistic.pooled_auc)} and ${q(m.formal_loan.logistic.pooled_auc)}. Phone and internet use are the strongest predictors of having an account.`+(c.auc_loan!=null&&c.auc_loan<.6?` <b>The borrowing model is not useful in ${escapeHtml(c.name)}.</b>`:"");
+function drawScatter(){
+  const box=$("chart");if(!box.offsetParent)return;
+  const c=D.countries.find(x=>x.name===$("country").value),W=Math.max(260,box.clientWidth),H=Math.round(Math.min(380,Math.max(240,W*.62))),L=40,R=12,T=18,B=38;
+  const xm=Math.ceil(Math.max(...D.business.map(x=>x.energy_measures_pct))/10)*10+5,ym=Math.ceil(Math.max(...D.business.map(x=>x.bank_loan_pct))/10)*10+5;
+  const X=v=>L+v/xm*(W-L-R),Y=v=>H-B-v/ym*(H-B-T);
+  const mx=med(D.business.map(x=>x.energy_measures_pct)),my=med(D.business.map(x=>x.bank_loan_pct));
+  const xt=[0,20,40,60].filter(t=>t<=xm),yt=[0,20,40,60].filter(t=>t<=ym),sel=D.business.find(p=>p.name===c.name);
+  let s=`<svg class="scatter" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of ${D.business.length} countries: share of firms with energy measures against share with bank credit${sel?". "+escapeHtml(c.name)+": "+sel.energy_measures_pct+"% and "+sel.bank_loan_pct+"%":""}">`;
+  s+=`<rect x="${X(mx)}" y="${Y(my)}" width="${X(xm)-X(mx)}" height="${Y(0)-Y(my)}" fill="var(--s1)" opacity=".07"/>`;
+  s+=xt.map(t=>`<line class="gridl" x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}"/><text x="${X(t)}" y="${H-B+16}" text-anchor="middle">${t}%</text>`).join("");
+  s+=yt.map(t=>`<line class="gridl" y1="${Y(t)}" y2="${Y(t)}" x1="${L}" x2="${W-R}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t}%</text>`).join("");
+  s+=`<line class="med" x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${H-B}"/><line class="med" y1="${Y(my)}" y2="${Y(my)}" x1="${L}" x2="${W-R}"/>`;
+  s+=`<text class="q" x="${W-R-4}" y="${H-B-8}" text-anchor="end">MORE ENERGY ACTION, LESS CREDIT</text>`;
+  s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Firms with energy measures →</text><text x="${L}" y="${T-6}" text-anchor="start" style="font-weight:600">↑ Firms with bank credit</text>`;
+  s+=D.business.filter(p=>p!==sel).map(p=>`<circle class="pt" cx="${X(p.energy_measures_pct)}" cy="${Y(p.bank_loan_pct)}" r="6" data-tip="<b>${escapeHtml(p.name)}</b> (${p.year})<br>${p.energy_measures_pct}% energy measures · ${p.bank_loan_pct}% bank credit"/>`).join("");
+  if(sel){const sx=X(sel.energy_measures_pct),sy=Y(sel.bank_loan_pct),right=sx>W*.65;s+=`<circle class="pt on" cx="${sx}" cy="${sy}" r="9" data-tip="<b>${escapeHtml(sel.name)}</b> (${sel.year})<br>${sel.energy_measures_pct}% energy measures · ${sel.bank_loan_pct}% bank credit"/><text x="${right?sx-14:sx+14}" y="${sy-12}" text-anchor="${right?"end":"start"}" style="fill:var(--ink);font-weight:800;font-size:12.5px">${escapeHtml(sel.name)}</text>`}
+  box.innerHTML=s+"</svg>";
 }
-$("fair").innerHTML=`<table><caption class="sr">Model fairness by group</caption><thead><tr><th scope="col">Group</th><th scope="col">Actual</th><th scope="col">Predicted</th><th scope="col">Selected</th><th scope="col">Missed</th><th scope="col">AUC</th></tr></thead><tbody>`+D.fairness.map(r=>`<tr><th scope="row" style="font-weight:400;text-align:left">${r.target==="account"?"Account":"Borrowing"}: ${r.group}</th><td>${f(r.actual)}%</td><td>${f(r.predicted)}%</td><td>${f(r.selected)}%</td><td>${f(r.missed_positives)}%</td><td>${f(r.auc,2)}</td></tr>`).join("")+"</tbody></table>";
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawScatter,120)});
+
+function renderModels(c){
+  $("modelText").innerHTML=`<p class="mute">Each country was scored by a model trained without it.</p><div class="minis"><div class="mini"><b>${q2(c.auc_account)}</b><span>account model AUC</span></div><div class="mini"><b>${q2(c.auc_loan)}</b><span>borrowing model AUC</span></div></div><p class="mute small" style="margin-top:12px">Across all 40 countries: ${q2(M.account.boosting.pooled_auc)} and ${q2(M.formal_loan.boosting.pooled_auc)} (gradient boosting); simple logistic regression ${q2(M.account.logistic.pooled_auc)} and ${q2(M.formal_loan.logistic.pooled_auc)}. Phone and internet use are the strongest predictors of having an account.`+(c.auc_loan!=null&&c.auc_loan<.6?` <b>The borrowing model is not useful in ${escapeHtml(c.name)}.</b>`:"")+`</p>`;
+}
+
+/* ---------- result box ---------- */
+const VI={good:"✓",mid:"!",bad:"✕",none:"…"};
+const resultBox=(cls,verdict,text)=>`<div class="result ${cls}" role="status"><div class="verdict"><span class="vi" aria-hidden="true">${VI[cls]}</span>${verdict}</div>${text?`<p>${text}</p>`:""}</div>`;
+const bar=(label,value,pct,color)=>`<div class="st"><div class="lb"><span>${color?`<i class="key" style="background:${color}"></i>`:""}${label}</span><b>${value}</b></div><div class="tk"><span style="width:${Math.max(0,Math.min(100,pct))}%${color?";background:"+color:""}"></span></div></div>`;
 
 /* ---------- step 2: pilot ---------- */
 function calcPilot(){
   const r=pilot({reached:$("pReached").value,signupPct:$("pSignup").value,activePct:$("pActive").value,costPerPerson:$("pCostPerson").value,costPerSignup:$("pCostSignup").value,limit:$("pLimit").value});
-  if(r.error){$("pilotOut").innerHTML=`<div class="result bad" role="status"><div class="verdict">⚠ ${escapeHtml(r.error)}</div></div>`;return}
+  if(r.error){$("pilotOut").innerHTML=resultBox("bad",escapeHtml(r.error));return}
   const cls=r.result==="Worth testing"?"good":r.result==="Revise"?"bad":r.result==="Cannot assess"?"mid":"none";
-  const icon={good:"✓",bad:"✗",mid:"?",none:"…"}[cls];
   const why=r.result==="Worth testing"?`Cost per active user (${usd(r.perActive)}) is within your limit of ${usd(r.limit)}.`
     :r.result==="Revise"?`Cost per active user (${usd(r.perActive)}) is above your limit of ${usd(r.limit)}. Lower the costs or raise active use.`
     :r.result==="Cannot assess"?"No users are active at 90 days, so cost per active user cannot be calculated."
     :"Enter your maximum cost per active user to get a result.";
-  $("pilotOut").innerHTML=`<div class="grid" style="margin-top:12px">${stat(num(r.signups,1),"sign-ups")}${stat(num(r.active,1),"active at 90 days")}${stat(usd(r.cost,0),"total cost")}${stat(r.perActive==null?"n/a":usd(r.perActive),"cost per active user")}</div><div class="result ${cls}" role="status"><div class="verdict"><span aria-hidden="true">${icon}</span> ${r.result||"Enter a limit to assess"}</div><div>${why}</div></div>`;
+  const reached=toNumber($("pReached").value),w=v=>reached>0?v/reached*100:0;
+  $("pilotOut").innerHTML=resultBox(cls,r.result||"Enter a limit to assess",why)+
+    `<div class="minis"><div class="mini"><b>${r.perActive==null?"n/a":usd(r.perActive)}</b><span>cost per active user</span></div><div class="mini"><b>${usd(r.cost,0)}</b><span>total cost</span></div></div>`+
+    `<div class="bars2">${bar("People reached",num(reached),100)}${bar(`${num(r.signups,1)} sign-ups`,f(w(r.signups))+"%",w(r.signups))}${bar(`${num(r.active,1)} active at 90 days`,f(w(r.active))+"%",w(r.active))}</div>`;
 }
 $("pilotForm").addEventListener("input",calcPilot);
 
 /* ---------- step 3: affordability ---------- */
 const UP={uPrice:"price",uDeposit:"deposit",uRate:"ratePct",uMonths:"months",uCurrent:"currentCost",uNew:"newCost",uMaint:"maintenance",uCut:"cutPct"};
+let upExample=false;
 function calcUp(){
   const raw={};for(const[id,k]of Object.entries(UP))raw[k]=$(id).value;
-  if(Object.entries(raw).every(([k,v])=>k==="cutPct"||String(v).trim()==="")){$("upOut").innerHTML=`<div class="result none" role="status"><div class="verdict">Enter the equipment figures</div><div>Fill in every field, or use the illustrative example.</div></div>`;return}
+  if(Object.entries(raw).every(([k,v])=>k==="cutPct"||String(v).trim()==="")){$("upOut").innerHTML=resultBox("none","Enter the equipment figures","Fill in every field, or use the illustrative example.");return}
   const r=assessForm(raw);
-  if(r.error){$("upOut").innerHTML=`<div class="result bad" role="status"><div class="verdict"><span aria-hidden="true">⚠</span> No result</div><div>${escapeHtml(r.error)}.</div></div>`;return}
+  if(r.error){$("upOut").innerHTML=resultBox("bad","No result",escapeHtml(r.error)+".");return}
   const cls=r.result==="Eligible for pilot review"?"good":r.result==="Revise or test further"?"mid":"bad";
-  const icon={good:"✓",mid:"!",bad:"✗"}[cls];
-  const costs=r.repayment+r.maintenance,ss=r.saving*(1-r.cutPct/100),mx=Math.max(costs,ss,r.saving,1e-9);
-  const w=v=>Math.max(0,v)/mx*100;
-  $("upOut").innerHTML=`<div class="grid" style="margin-top:12px">${stat(usd(r.repayment),"monthly repayment")}${stat(usd(r.saving),"expected monthly saving")}${stat(usd(r.margin),"monthly margin")}${stat(usd(r.stressed),`margin after ${num(r.cutPct,1)}% cut`)}</div>
-  <div class="result ${cls}" role="status"><div class="verdict"><span aria-hidden="true">${icon}</span> ${r.result}</div><div>${escapeHtml(r.why)}</div></div>
-  <div class="cmp" aria-hidden="true"><div class="row"><span>Saving after cut: ${usd(ss)}</span><span class="t"><span style="width:${w(ss)}%;background:var(--brand)"></span></span></div><div class="row"><span>Repayment + maintenance: ${usd(costs)}</span><span class="t"><span style="width:${w(costs)}%;background:var(--ink);opacity:.75"></span></span></div></div>
-  <p class="mute">Calculated from the values entered. This is not a credit decision.</p>`;
+  const costs=r.repayment+r.maintenance,ss=r.saving*(1-r.cutPct/100),mx=Math.max(costs,ss,r.saving,1e-9),w=v=>Math.max(0,v)/mx*100;
+  $("upOut").innerHTML=(upExample?`<span class="pill">Illustrative example, not real data</span>`:"")+resultBox(cls,r.result,escapeHtml(r.why))+
+  `<div class="minis"><div class="mini"><b>${usd(r.repayment)}</b><span>monthly repayment</span></div><div class="mini"><b>${usd(r.saving)}</b><span>expected monthly saving</span></div><div class="mini"><b>${usd(r.margin)}</b><span>monthly margin</span></div><div class="mini"><b>${usd(r.stressed)}</b><span>margin after ${num(r.cutPct,1)}% cut</span></div></div>`+
+  `<div class="bars2" aria-hidden="true">${bar("Saving after cut",usd(ss),w(ss),"var(--s1)")}${bar("Repayment + maintenance",usd(costs),w(costs),"var(--s2)")}</div>`+
+  `<p class="mute small">Calculated from the values entered. This is not a credit decision.</p>`;
 }
-$("upForm").addEventListener("input",calcUp);
-$("upExample").onclick=()=>{const ex={uPrice:480,uDeposit:0,uRate:0,uMonths:12,uCurrent:100,uNew:40,uMaint:10,uCut:50};for(const[k,v]of Object.entries(ex))$(k).value=v;calcUp();$("upOut").insertAdjacentHTML("afterbegin",`<p class="pill">Illustrative example, not real data</p>`)};
-$("upClear").onclick=()=>{for(const k of Object.keys(UP))$(k).value=k==="uCut"?50:"";calcUp();$("uPrice").focus()};
+$("upForm").addEventListener("input",()=>{upExample=false;calcUp()});
+$("upExample").onclick=()=>{const ex={uPrice:480,uDeposit:0,uRate:0,uMonths:12,uCurrent:100,uNew:40,uMaint:10,uCut:50};for(const[k,v]of Object.entries(ex))$(k).value=v;upExample=true;calcUp()};
+$("upClear").onclick=()=>{for(const k of Object.keys(UP))$(k).value=k==="uCut"?50:"";upExample=false;calcUp();$("uPrice").focus()};
 const checks=["c1","c2","c3","c4"];
-function countChecks(){const n=checks.filter(id=>$(id).checked).length;$("checkCount").textContent=`${n} of 4 checks recorded. The result above is unchanged: checks never turn it into an approval.`}
+function countChecks(){const n=checks.filter(id=>$(id).checked).length;$("checkCount").textContent=`${n} of 4 checks recorded. The result is unchanged: checks never turn it into an approval.`}
 checks.forEach(id=>$(id).addEventListener("change",countChecks));
 
 /* ---------- step 4: verify ---------- */
@@ -346,15 +602,16 @@ const VF={vBase:"baseline",vNew:"newIntensity",vOut:"output",vUnit:"unit",vFacto
 let vExample=false;
 function calcV(){
   const raw={};for(const[id,k]of Object.entries(VF))raw[k]=$(id).value;
-  if(["baseline","newIntensity","output"].every(k=>String(raw[k]).trim()==="")){$("vOutBox").innerHTML=`<div class="result none" role="status"><div class="verdict">Enter pilot measurements</div><div>Baseline and new energy per unit, and new output, are required.</div></div>`;return}
+  if(["baseline","newIntensity","output"].every(k=>String(raw[k]).trim()==="")){$("vOutBox").innerHTML=resultBox("none","Enter pilot measurements","Baseline and new energy per unit, and new output, are required.");return}
   const r=impact(raw);
-  if(r.error){$("vOutBox").innerHTML=`<div class="result bad" role="status"><div class="verdict"><span aria-hidden="true">⚠</span> No result</div><div>${escapeHtml(r.error)}.</div></div>`;return}
+  if(r.error){$("vOutBox").innerHTML=resultBox("bad","No result",escapeHtml(r.error)+".");return}
   const unit=escapeHtml(r.unit);
-  const items=[stat(`${num(r.energySaved,2)} ${unit}`,r.energySaved<0?"energy saved (negative: the new equipment used more per unit)":"energy saved")];
-  if(r.emissions!=null)items.push(stat(`${num(r.emissions,2)} kg CO₂e`,`emissions avoided (factor ${num(r.factor,4)} from: ${escapeHtml(r.source)})`));
-  if(r.moneySaved!=null)items.push(stat(usd(r.moneySaved),"money saved, as entered"));
-  if(r.onTimePct!=null)items.push(stat(f(r.onTimePct)+"%","of repayments paid on time"));
-  $("vOutBox").innerHTML=(vExample?`<p class="pill">Made-up example, not real data</p>`:"")+`<div class="grid" style="margin-top:12px">${items.join("")}</div>`+(r.emissionsNote?`<p class="mute">${r.emissionsNote}</p>`:"")+`<div class="result none" role="status"><div class="verdict">Calculated from entered values; not verified</div><div>Compare with a similar group that did not get the equipment before claiming any saving.</div></div>`;
+  let h=(vExample?`<span class="pill">Made-up example, not real data</span>`:"")+`<div class="bigfig">${num(r.energySaved,2)} ${unit}</div><div class="mute">${r.energySaved<0?"energy saved (negative: the new equipment used more per unit)":"energy saved in the period"}</div><div class="minis">`;
+  if(r.emissions!=null)h+=`<div class="mini"><b>${num(r.emissions,2)} kg CO₂e</b><span>emissions avoided · factor ${num(r.factor,4)} from: ${escapeHtml(r.source)}</span></div>`;
+  if(r.moneySaved!=null)h+=`<div class="mini"><b>${usd(r.moneySaved)}</b><span>money saved, as entered</span></div>`;
+  if(r.onTimePct!=null)h+=`<div class="mini"><b>${f(r.onTimePct)}%</b><span>of repayments paid on time</span></div>`;
+  h+=`</div>`+(r.emissionsNote?`<p class="mute small">${r.emissionsNote}</p>`:"")+resultBox("none","Calculated from entered values; not verified","Compare with a similar group that did not get the equipment before claiming any saving.");
+  $("vOutBox").innerHTML=h;
 }
 $("vForm").addEventListener("input",()=>{vExample=false;calcV()});
 $("vExample").onclick=()=>{const ex={vBase:2,vNew:1.6,vOut:1500,vUnit:"kWh",vFactor:"",vSource:"",vMoney:"",vDue:12,vOnTime:11};for(const[k,v]of Object.entries(ex))$(k).value=v;vExample=true;calcV()};
