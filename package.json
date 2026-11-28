@@ -1,0 +1,9 @@
+{
+  "name": "phantom-green-bridge",
+  "private": true,
+  "description": "PHANTOM Green Bridge: tests for the calculators and committed data",
+  "scripts": {
+    "test": "node --test",
+    "build": "python3 src/render.py src/template.html outputs/dashboard_data.json index.html"
+  }
+}

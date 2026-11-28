@@ -1,0 +1,8 @@
+outputs/heldout_predictions.csv
+outputs/log.txt
+data/findex*
+*.zip
+*.xlsx
+__pycache__/
+node_modules/
+.DS_Store

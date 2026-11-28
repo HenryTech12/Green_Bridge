@@ -1,0 +1,140 @@
+# PHANTOM Green Bridge
+
+**Get included. Use finance well. Save energy. Grow.**
+
+10Alytics Global Hackathon 2026 · Finance track · SDG 12 (responsible consumption and production)
+
+**Team PHANTOM:** Fakorode Odunayo Henry (software engineer) · Oluwadamilare Isaiah (project manager)
+
+**Live page:** `index.html`, a single self-contained file. The GitHub Pages link will go here once the team publishes it.
+
+| Phone: Step 1, Include | Phone: Step 3, Upgrade | Desktop: Trust |
+|---|---|---|
+| ![Include step on a phone](docs/screenshots/phone-include.png) | ![Upgrade step on a phone](docs/screenshots/phone-upgrade.png) | ![Trust and method on desktop](docs/screenshots/desktop-trust.png) |
+
+## Problem
+
+> How can financial technology providers expand access to financial services and support business growth while encouraging responsible consumption, resource-efficient production and environmentally sustainable investment? (Organisers' Finance track problem statement)
+
+In the 40 African countries we analysed, about **219 million adults have a mobile phone but no financial account**. A fintech that wants to reach them has to decide where to act and which barrier to test. Green finance carries its own risk. A business that buys efficient equipment on credit can end up worse off when the repayment costs more each month than the energy it saves.
+
+Green Bridge is a decision-support tool for a **fintech or lender product manager**, often working on a phone. In four steps it shows:
+
+1. **Include:** who is excluded in a country, the gaps by gender and income, and which reported barrier to test.
+2. **Use:** whether an account pilot is worth testing, measured as cost per account still active after 90 days rather than per sign-up.
+3. **Upgrade:** whether a piece of efficient equipment is affordable. It is only worth considering when a cautious estimate of the savings covers the repayment and maintenance.
+4. **Verify:** how to calculate energy, emissions and repayment results from real pilot measurements.
+
+A **Trust** tab shows the model results, a fairness table, sources, limits and AI disclosure.
+
+## SDG link
+
+| Goal | How Green Bridge contributes | Pilot measure |
+|---|---|---|
+| SDG 12, target 12.2 (primary): efficient use of natural resources | Screens finance for efficient equipment, so it goes ahead only when savings carry the cost | Energy or fuel per unit of output, against a comparison group |
+| SDG 8, target 8.10 (supporting): access to financial services | Finds excluded adults and the barriers to test | Accounts still active after 90 days, by gender and income |
+
+## What is built, assumed and untested
+
+| Status | Items |
+|---|---|
+| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; 34 automated tests plus browser checks |
+| **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier |
+| **Untested** | No interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured |
+
+## Data
+
+| Source | Used for | In this repository? |
+|---|---|---|
+| World Bank, Global Findex 2025 microdata, WLD_2024_FINDEX_v02_M, https://doi.org/10.48529/bk9n-8r43 (downloaded 28 Nov 2026). On the organisers' suggested list | Individual analysis and models | **No.** Only country-level aggregates and the trained models are committed. Download the microdata from the World Bank Microdata Library under its terms |
+| IMF Financial Access Survey, https://data.imf.org/en/datasets/IMF.STA:FAS (accessed 28 Nov 2026). On the organisers' suggested list | Access points, SME lending | Subset of selected indicators, reshaped; see `data/IMF_README.md` |
+| World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query, 28 Nov 2026). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
+
+The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv` (individual-level predictions) are excluded by `.gitignore` and must never be committed.
+
+## Method
+
+- **Population:** 40 African countries in Findex 2025, 40,115 adults surveyed in 2024. Regional totals weight each country by its adult population, about 804 million adults in total.
+- **Targets:** account ownership; and borrowing from a bank, similar institution or mobile money account in the past year (credit cards excluded).
+- **Features:** gender, age, education, income group, workforce status, urban or rural, phone ownership, internet use.
+- **Models:** gradient boosting (HistGradientBoosting) with a logistic regression baseline. Validation uses five folds grouped by country, so each country is scored by a model that never saw it. The saved models are retrained on all 40 countries.
+- **Barriers:** shares are among adults without an account who were asked. Mobile money codes `fin14a`–`fin14e` were checked against the Findex 2025 report's Sub-Saharan figures.
+- **Uncertainty:** approximate 95% margins of error from survey weights, shown as ± values.
+- **Firm screen:** for each country, the latest Enterprise Survey since 2018. Countries are flagged when energy action is above the median and bank credit below it, after allowing for sampling error.
+- **Affordability rule** (`src/js/affordability.js`):
+  - Repayment R = (P − D)·r / (1 − (1 + r)^−n), or (P − D) / n when r = 0.
+  - Saving S = current monthly energy cost − expected new cost.
+  - Margin = S − R − M; stressed margin = S·(1 − cut) − R − M.
+  - Result: **Do not finance** if the margin is below zero. **Revise or test further** if the margin is zero or more but the stressed margin is below zero. **Eligible for pilot review** if the stressed margin is zero or more. This is never a credit decision.
+
+## Key results
+
+| Measure | Value |
+|---|---|
+| Adults with an account / borrowed (bank or mobile money) | 54.9% / 10.2% |
+| Women vs men with an account | 48.8% vs 61.4% |
+| Poorest vs richest fifth with an account | 39.8% vs 68.8% |
+| Adults with a phone but no account | about 219 million |
+| Held-out-country AUC: account / borrowing | 0.75 / 0.68 (logistic: 0.75 / 0.68) |
+| Tanzania: "lacks documents" as a mobile money barrier | 50.0% of 288 adults without an account who were asked; 19 points above the median of 32 comparable countries |
+| Tanzania formal firms: energy measures / bank credit (2023) | 57.2% / 16.7% (45-country medians 23.1% / 21.9%) |
+
+**Fairness:** at the top-10% cut, the borrowing model misses 99% of actual borrowers in the poorest fifth, against 68% in the richest fifth. **Scores must never approve, reject or exclude anyone.**
+
+## Setup
+
+**View:** open `index.html` in any modern browser. It needs no server, build step, network or login.
+
+**Run the tests** (Node 18 or later):
+
+    npm test
+
+This runs `node --test`: affordability cases, both other calculators, input validation, regression checks on the committed data, and a check that the page carries the current calculator code.
+
+Optional browser check (needs Playwright and Chromium):
+
+    node tests/ui/check_ui.js
+
+**Rebuild the page** after editing `src/template.html` or `src/js/*.js`:
+
+    npm run build        # = python3 src/render.py src/template.html outputs/dashboard_data.json index.html
+
+**Re-run the full analysis** (Python 3, `pip install -r requirements.txt`). Download the Findex CSV and an Enterprise Surveys custom query (all indicators, all economies, Excel), then:
+
+    sh run_all.sh path/to/findex.csv path/to/wbes_query.xlsx
+
+Set `PY=python3` if needed. The script writes `outputs/` and `index.html`, and retrains `models/`.
+
+## Deploy
+
+On GitHub: Settings → Pages → deploy from the `main` branch, root folder. `index.html` is the whole site.
+
+## Structure
+
+| Path | Contents |
+|---|---|
+| `index.html` | The built page (generated; do not edit by hand) |
+| `src/template.html` | Page layout, styles and interface code |
+| `src/js/affordability.js` | Affordability rule and input parsing, shared by the page and the tests |
+| `src/js/calculators.js` | Account pilot (Step 2) and impact (Step 4) calculators, HTML escaping |
+| `src/render.py` | Inlines the data and JS into the template |
+| `src/analysis.py`, `build_data.py`, `firms.py`, `imf.py`, `train_final.py` | Analysis pipeline |
+| `outputs/` | Country-level results, dashboard data and chart |
+| `models/` | Trained gradient boosting models (joblib) |
+| `data/` | IMF subset and its documentation |
+| `tests/` | `node --test` suites; `tests/ui/check_ui.js` browser check |
+| `docs/` | Demo script, judge Q&A, submission text, final report, screenshots |
+
+## Limits and responsible use
+
+- **Do not use the scores to approve, reject or exclude anyone.** The models predict use of accounts and borrowing, not creditworthiness, and they miss poorer and female borrowers far more often.
+- Relationships are associations, not causes.
+- The firm screen is country-level and covers formal firms only. It does not show that energy-active firms are the ones lacking credit, and there is no firm-level model.
+- Adults without accounts may not own energy-using businesses. The link between the Include and Upgrade steps is a hypothesis to test.
+- Savings may fall well short of estimates. A 50% stress cut may still be optimistic.
+- Account and lending actions need legal review, licensed partners and informed consent. Green Bridge does not open accounts, move money, check IDs or collect personal data.
+- The page stores nothing that you enter and makes no network calls.
+
+## AI assistance
+
+The analysis code, this page and the documentation were developed with AI assistance (Claude). Team PHANTOM reviewed the work and is responsible for explaining and defending it.

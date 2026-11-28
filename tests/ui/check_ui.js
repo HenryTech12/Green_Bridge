@@ -1,0 +1,81 @@
+// Optional browser check (needs Playwright + Chromium): node tests/ui/check_ui.js
+// Drives the real page: acceptance cases through the forms, keyboard tabs, all countries at phone width.
+const {chromium} = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("path");
+const url = "file://" + path.resolve(__dirname, "../../index.html");
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  page.on("console", m => m.type() === "error" && errors.push(m.text()));
+  page.on("request", r => { if (!r.url().startsWith("file:")) errors.push("network: " + r.url()); });
+  await page.goto(url);
+  const verdict = async box => (await page.locator(`#${box} .verdict`).first().innerText()).replace(/^[^A-Za-z]+/, "");
+  const fill = async vals => { for (const [id, v] of Object.entries(vals)) await page.fill("#" + id, String(v)); };
+
+  // Keyboard: arrow keys move between step tabs
+  await page.focus("#tab-include"); await page.keyboard.press("ArrowRight");
+  assert.equal(await page.getAttribute("#tab-use", "aria-selected"), "true");
+  assert.ok(await page.isVisible("#p-use"));
+
+  // Step 2 defaults
+  const pilotTxt = await page.innerText("#pilotOut");
+  assert.match(pilotTxt, /500\s+sign-ups/); assert.match(pilotTxt, /250\s+active/);
+  assert.match(pilotTxt, /\$11,500/); assert.match(pilotTxt, /\$46\.00/);
+  assert.equal(await verdict("pilotOut"), "Enter a limit to assess");
+  await fill({pLimit: 50}); assert.equal(await verdict("pilotOut"), "Worth testing");
+  await fill({pLimit: 40}); assert.equal(await verdict("pilotOut"), "Revise");
+  await fill({pActive: 0}); assert.equal(await verdict("pilotOut"), "Cannot assess");
+  await fill({pActive: ""}); assert.match(await verdict("pilotOut"), /Fill in every field/);
+
+  // Step 3 cases from the brief
+  await page.click("#tab-upgrade");
+  const base = {uDeposit: 0, uRate: 0, uMonths: 12, uNew: 40};
+  const cases = [
+    [{uPrice: 480, uCurrent: 100, uMaint: 10, uCut: 50}, "Revise or test further", /-\$20\.00/],
+    [{uPrice: 480, uCurrent: 100, uMaint: 10, uCut: 0}, "Eligible for pilot review"],
+    [{uPrice: 480, uCurrent: 85, uMaint: 10, uCut: 50}, "Do not finance", /-\$5\.00/],
+    [{uPrice: 240, uCurrent: 100, uMaint: 5, uCut: 50}, "Eligible for pilot review", /\$5\.00/],
+    [{uPrice: 240, uCurrent: 100, uMaint: 10, uCut: 50}, "Eligible for pilot review"],
+    [{uPrice: 500, uDeposit: 50, uRate: 3, uCurrent: 100, uMaint: 0, uCut: 50}, null, /\$45\.21/],
+    [{uPrice: 480, uMonths: 0, uCurrent: 100, uMaint: 10, uCut: 50}, "No result"],
+    [{uPrice: 480, uDeposit: 500, uCurrent: 100, uMaint: 10, uCut: 50}, "No result"],
+    [{uPrice: "", uCurrent: 100, uMaint: 10, uCut: 50}, "No result"],
+    [{uPrice: "abc", uCurrent: 100, uMaint: 10, uCut: 50}, "No result"],
+    [{uPrice: -5, uCurrent: 100, uMaint: 10, uCut: 50}, "No result"],
+  ];
+  for (const [vals, want, re] of cases) {
+    await fill({...base, ...vals});
+    if (want) assert.equal(await verdict("upOut"), want, JSON.stringify(vals));
+    if (re) assert.match(await page.innerText("#upOut"), re, JSON.stringify(vals));
+  }
+  // Ticking every check never changes the result
+  await fill({...base, uPrice: 480, uCurrent: 85, uMaint: 10, uCut: 50});
+  for (const c of ["c1", "c2", "c3", "c4"]) await page.check("#" + c);
+  assert.equal(await verdict("upOut"), "Do not finance");
+
+  // Step 4: no default factor; user text is escaped
+  await page.click("#tab-verify");
+  await page.click("#vExample");
+  let v = await page.innerText("#vOutBox");
+  assert.match(v, /600 kWh/); assert.ok(!/CO₂e/.test(v)); assert.match(v, /not verified/);
+  await fill({vUnit: "<img src=x onerror=alert(1)>", vFactor: 0.5, vSource: "<b>x</b>"});
+  assert.equal(await page.locator("#vOutBox img").count(), 0);
+  assert.ok((await page.innerText("#vOutBox")).includes("<img src=x onerror=alert(1)>"));
+  assert.ok((await page.innerText("#vOutBox")).includes("from: <b>x</b>"));
+  assert.match(await page.innerText("#vOutBox"), /kg CO₂e/);
+  await fill({vNew: 2.5}); assert.match(await page.innerText("#vOutBox"), /-750/);
+
+  // Missing IMF values read "Not available", never 0
+  await page.click("#tab-include"); await page.selectOption("#country", "Nigeria");
+  assert.match(await page.innerText("#imf"), /Not available/);
+  assert.match(await page.innerText("#imf"), /withheld/);
+  await page.selectOption("#country", "Algeria");
+  assert.match(await page.innerText("#phoneNote"), /phone interview/);
+
+  assert.deepEqual(errors, []);
+  console.log("UI checks passed");
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });
