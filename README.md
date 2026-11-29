@@ -27,7 +27,7 @@
 | [Deployment](docs/deployment.md) | GitHub Pages step by step, local use, updating, troubleshooting |
 | [Data folder](data/README.md) | What's in `data/`, what is deliberately absent, licences |
 | [IMF data](data/IMF_README.md) · [Findex report table](data/FINDEX_REPORT_README.md) | Source details for each dataset |
-| [Judge Q&A](docs/judge_qa.md) · [Demo script](docs/demo_script.md) · [Submission text](docs/submission.md) · [Final report](docs/final_report.md) | Pitch and submission materials |
+| [Portal submission text](docs/portal_submission.md) · [Judge Q&A](docs/judge_qa.md) · [Demo script](docs/demo_script.md) · [Submission text](docs/submission.md) · [Final report](docs/final_report.md) | Pitch and submission materials |
 
 ## Problem
 
