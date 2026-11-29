@@ -50,19 +50,17 @@ Making the numbers trustworthy. Findex microdata cannot be republished, so we bu
 ```
 
 ## What inspired this problem choice?
-*497 characters of 500 max*
+*468 characters of 500 max*
 
-Structure: real cases → the problems they show → why we built Green Bridge → what it is → close.
+Structure: one real case of financial exclusion → the problem it shows → why we built Green Bridge → what Green Bridge does.
 
 ```text
-Damy Idowu, a Lagos hairdresser, and Ogunrinde, a printer, closed their shops as diesel costs soared. After a fire, Rukayat Kolawole-Bello's mother was refused a $100 loan. In Uganda, Harima's solar lights were cut off after one missed payment. The problems: crushing energy costs, no credit, and green loans that trap. So we built Green Bridge: it helps fintechs reach the excluded and fund efficient equipment only when savings cover repayment. Get included. Use finance well. Save energy. Grow.
+When fire destroyed the small Lagos shop of Rukayat Kolawole-Bello's mother, her business was gone. She needed $100 to restart, but lenders refused: no collateral, no records, no banking history. She was financially excluded. She is not alone: 219 million adults in 40 African countries have a phone but no account. So we built Green Bridge. It shows fintechs who is excluded and why, how to include them, and when a loan for efficient equipment truly pays for itself.
 ```
 
-Sources (open each before submitting; checked through search results only):
-- Damy Idowu: AFP via African Insider, https://www.africaninsider.com/business/power-blackouts-soaring-fuel-prices-shut-nigerian-businesses/
-- Ogunrinde: Campus Reporter, https://campusreporter.africa/nigerias-fuel-subsidy-removal-may-kill-small-businesses/
-- Rukayat Kolawole-Bello's mother: Africa Growth Fund, https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/ (TechCabal reports ₦100,000 rather than $100)
-- Harima: CGAP, https://www.cgap.org/blog/remote-lockouts-dark-side-of-pay-you-go-solar
+Sources (open before submitting; checked through search results only):
+- Rukayat Kolawole-Bello's mother: Africa Growth Fund, https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/ (TechCabal, 22 Nov 2025, reports the amount as ₦100,000: https://techcabal.com/2025/11/22/regxta-day-1-1000/)
+- 219 million adults with a phone but no account: our analysis of World Bank Global Findex 2025 (see README)
 
 ## Team Bio
 *220 characters of 250 max*
@@ -89,7 +87,7 @@ LinkedIn links are optional. Add your real profile URLs, or leave them blank.
 
 - [ ] Hackathon track: **Finance Track** (it can't be changed after you submit)
 - [ ] Rewrite "What winning means to the team?" in your own words
-- [ ] Open the four sources under "What inspired this problem choice?" and confirm the details
+- [ ] Open the Africa Growth Fund source under "What inspired this problem choice?" and confirm the details
 - [ ] Video: 2 minutes or less, 10 MB or less, uploaded
 - [ ] Slides: PDF, 12 slides or fewer, under 5 MB, team name and both members on slide 1
 - [ ] Demo and GitHub links open in a private browser window
