@@ -50,12 +50,12 @@ Making the numbers trustworthy. Findex microdata cannot be republished, so we bu
 ```
 
 ## What inspired this problem choice?
-*468 characters of 500 max*
+*502 characters of 500 max*
 
 Structure: one real case of financial exclusion → the problem it shows → why we built Green Bridge → what Green Bridge does.
 
 ```text
-When fire destroyed the small Lagos shop of Rukayat Kolawole-Bello's mother, her business was gone. She needed $100 to restart, but lenders refused: no collateral, no records, no banking history. She was financially excluded. She is not alone: 219 million adults in 40 African countries have a phone but no account. So we built Green Bridge. It shows fintechs who is excluded and why, how to include them, and when a loan for efficient equipment truly pays for itself.
+We were inspired by the story of Rukayat Kolawole-Bello's mother. When fire destroyed her small shop in Lagos, her business was gone. She needed $100 to restart, but lenders refused: no collateral, no records, no banking history. She was financially excluded. She is not alone: 219 million adults in 40 African countries have a phone but no account. So we built Green Bridge. It shows fintechs who is excluded and why, how to include them, and when a loan for efficient equipment truly pays for itself.
 ```
 
 Sources (open before submitting; checked through search results only):
