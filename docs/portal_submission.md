@@ -50,16 +50,16 @@ Making the numbers trustworthy. Findex microdata cannot be republished, so we bu
 ```
 
 ## What inspired this problem choice?
-*496 characters of 500 max*
+*500 characters of 500 max*
 
 Structure: one real case of financial exclusion → the problem it shows → why we built Green Bridge → what Green Bridge does.
 
 ```text
-We were inspired by the story of Rukayat Kolawole-Bello's mother. When fire destroyed her shop in Lagos, her business was gone. She needed $100 to restart, but lenders refused: no collateral, no records, no banking history. She was financially excluded. She is not alone: 219 million adults in 40 African countries have a phone but no account. So we built Green Bridge. It shows fintechs who is excluded and why, how to include them, and when a loan for efficient equipment truly pays for itself.
+We were inspired by the story of Rukayat Kolawole-Bello's mother. When fire destroyed her shop in Lagos, her business was gone. She needed ₦100,000 to restart, but lenders refused: no collateral, no records, no banking history. She was financially excluded. She is not alone: 219 million adults in 40 African countries have a phone but no account. So we built Green Bridge. It shows fintechs who is excluded and why, how to include them, and when a loan for efficient equipment truly pays for itself.
 ```
 
 Sources (open before submitting; checked through search results only):
-- Rukayat Kolawole-Bello's mother: Africa Growth Fund, https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/ (TechCabal, 22 Nov 2025, reports the amount as ₦100,000: https://techcabal.com/2025/11/22/regxta-day-1-1000/)
+- Rukayat Kolawole-Bello's mother, and the ₦100,000 figure: TechCabal, "Day 1-1000 of Regxta: The daughter who rebuilt her mother's kolo digitally" (22 Nov 2025), https://techcabal.com/2025/11/22/regxta-day-1-1000/ . Also told by Africa Growth Fund, which gives the amount as $100: https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/
 - 219 million adults with a phone but no account: our analysis of World Bank Global Findex 2025 (see README)
 
 ## Team Bio
@@ -87,7 +87,7 @@ LinkedIn links are optional. Add your real profile URLs, or leave them blank.
 
 - [ ] Hackathon track: **Finance Track** (it can't be changed after you submit)
 - [ ] Rewrite "What winning means to the team?" in your own words
-- [ ] Open the Africa Growth Fund source under "What inspired this problem choice?" and confirm the details
+- [ ] Open the TechCabal source under "What inspired this problem choice?" and confirm the ₦100,000 figure and the Lagos location
 - [ ] Video: 2 minutes or less, 10 MB or less, uploaded
 - [ ] Slides: PDF, 12 slides or fewer, under 5 MB, team name and both members on slide 1
 - [ ] Demo and GitHub links open in a private browser window
