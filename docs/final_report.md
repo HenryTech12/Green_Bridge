@@ -18,6 +18,9 @@
   - All 40 countries × 6 tabs at 360 px, 390 px and 1280 px, in light and dark mode: 0 console errors, 0 network requests, no page-level sideways scrolling, and no NaN, undefined or null shown.
   - `tests/ui/check_ui.js` drives the acceptance cases through the real forms: escaping of user text, keyboard tabs, the IMF and phone notes, and every Explore control (ranking, search, sort, axes, click-to-activate, compare). All pass.
 
+## Documentation
+- `README.md` links to the full documentation set in `docs/` and `data/`: user guide, methodology, data dictionary, architecture (with a pipeline diagram), validation, testing, deployment, a data-folder guide with licences, a 16-question judge Q&A, the demo script and the submission text.
+
 ## Validation against published figures
 - Account and phone ownership match the World Bank's published *Global Findex 2025* Table B.1 for all 40 countries. The Sub-Saharan account rate is 58.2%, against the published 58%. Borrowing differs only by the credit-card definition. See `docs/validation.md`; the checks run in `npm test`.
 

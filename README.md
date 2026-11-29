@@ -14,6 +14,21 @@
 |---|---|---|
 | ![Include step on a phone](docs/screenshots/phone-include.png) | ![Upgrade step on a phone](docs/screenshots/phone-upgrade.png) | ![Trust and method on desktop](docs/screenshots/desktop-trust.png) |
 
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [User guide](docs/user_guide.md) | How a product manager uses each tab, and how to read every result |
+| [Methodology](docs/methodology.md) | Population, weights, definitions, barrier rules, models, fairness, IMF and firm screens, calculator formulas |
+| [Data dictionary](docs/data_dictionary.md) | Every field in `outputs/` and `data/` |
+| [Architecture](docs/architecture.md) | Pipeline diagram, scripts, how the page is built, design choices |
+| [Validation](docs/validation.md) | Re-run from fresh official downloads; cross-check with the published Findex 2025 report |
+| [Testing](docs/testing.md) | What the 42 tests and the browser check cover |
+| [Deployment](docs/deployment.md) | GitHub Pages step by step, local use, updating, troubleshooting |
+| [Data folder](data/README.md) | What's in `data/`, what is deliberately absent, licences |
+| [IMF data](data/IMF_README.md) · [Findex report table](data/FINDEX_REPORT_README.md) | Source details for each dataset |
+| [Judge Q&A](docs/judge_qa.md) · [Demo script](docs/demo_script.md) · [Submission text](docs/submission.md) · [Final report](docs/final_report.md) | Pitch and submission materials |
+
 ## Problem
 
 > How can financial technology providers expand access to financial services and support business growth while encouraging responsible consumption, resource-efficient production and environmentally sustainable investment? (Organisers' Finance track problem statement)
@@ -49,7 +64,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 
 | Status | Items |
 |---|---|
-| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); 37 automated tests plus browser checks |
+| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); validation against fresh official downloads and the published Findex report; 42 automated tests plus browser checks |
 | **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier |
 | **Untested** | No interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured |
 
@@ -62,9 +77,11 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 | World Bank, *The Global Findex Database 2025* report, Table B.1 (doi:10.1596/978-1-4648-2204-9, CC BY 3.0 IGO) | Cross-check of published country figures | Yes: the 40 rows we use, `data/report_findex2025_tableB1.csv` |
 | World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query 28 Nov 2026; re-downloaded 29 Nov 2026 with `src/fetch_wbes.py`, byte-identical result). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
 
-The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv` (individual-level predictions) are excluded by `.gitignore` and must never be committed.
+The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv` (individual-level predictions) are excluded by `.gitignore` and must never be committed. Licences and download steps are in [`data/README.md`](data/README.md). Kaggle's "Finance" tag, also on the organisers' list, was not used: the official sources cover the question directly.
 
 ## Method
+
+In brief below; full detail in [`docs/methodology.md`](docs/methodology.md).
 
 - **Population:** 40 African countries in Findex 2025, 40,115 adults surveyed in 2024. Regional totals weight each country by its adult population, about 804 million adults in total.
 - **Targets:** account ownership; and borrowing from a bank, similar institution or mobile money account in the past year (credit cards excluded).
@@ -123,23 +140,37 @@ Set `PY=python3` if needed. The script writes `outputs/` and `index.html`, and r
 
 ## Deploy
 
-On GitHub: Settings → Pages → deploy from the `main` branch, root folder. `index.html` is the whole site.
+`index.html` is the whole site: no build step, server or external requests.
+
+1. Merge the working branch into `main` and make the repository public.
+2. Go to **Settings → Pages** and choose *Deploy from a branch*, **main**, **/ (root)**, then **Save**.
+3. After about a minute the site is live at `https://henrytech12.github.io/Green_Bridge/`.
+
+Local use, other hosts, updating and troubleshooting: [`docs/deployment.md`](docs/deployment.md).
 
 ## Structure
 
 | Path | Contents |
 |---|---|
-| `index.html` | The built page (generated; do not edit by hand) |
+| `index.html` | The built page (generated by `npm run build`; do not edit by hand) |
 | `src/template.html` | Page layout, styles and interface code |
 | `src/js/affordability.js` | Affordability rule and input parsing, shared by the page and the tests |
-| `src/js/calculators.js` | Account pilot (Step 2) and impact (Step 4) calculators, correlation helper for Explore, HTML escaping |
+| `src/js/calculators.js` | Pilot (Step 2) and impact (Step 4) calculators, correlation helper for Explore, HTML escaping |
 | `src/render.py` | Inlines the data and JS into the template |
-| `src/analysis.py`, `build_data.py`, `firms.py`, `imf.py`, `train_final.py` | Analysis pipeline |
+| `src/analysis.py` | Findex rates, segments and the two models (grouped by country) |
+| `src/firms.py` | Enterprise Surveys firm energy and credit screen |
+| `src/build_data.py` | Barriers, margins of error, fairness; writes `dashboard_data.json` |
+| `src/imf.py` | Adds the latest IMF access-point values |
+| `src/train_final.py` | Retrains and saves the models |
+| `src/fetch_wbes.py` | Downloads the Enterprise Surveys indicators from the public API |
+| `run_all.sh` | Runs the whole pipeline |
 | `outputs/` | Country-level results, dashboard data and chart |
 | `models/` | Trained gradient boosting models (joblib) |
-| `data/` | IMF subset and its documentation |
+| `data/` | IMF raw responses, logs, build script and tidy table; Findex report table; see `data/README.md` |
 | `tests/` | `node --test` suites; `tests/ui/check_ui.js` browser check |
-| `docs/` | Demo script, judge Q&A, submission text, final report, screenshots |
+| `docs/` | Documentation, pitch materials and screenshots |
+| `package.json` | `npm test` and `npm run build` |
+| `requirements.txt` | Pinned Python versions for the pipeline |
 
 ## Limits and responsible use
 

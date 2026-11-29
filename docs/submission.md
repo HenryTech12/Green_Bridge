@@ -12,9 +12,11 @@
 - **Upgrade:** a country energy and credit screen, then an affordability check that passes equipment only when savings cut by 50% still cover repayment and maintenance.
 - **Verify:** how to calculate impact from pilot measurements.
 
-A Trust tab shows model fairness, sources and limits.
+An Explore tab ranks, plots and compares all 40 countries on 14 measures. A Trust tab shows model fairness, sources and limits.
 
 **Methodology:** Population-weighted analysis of Global Findex 2025 (40,115 adults, surveyed 2024). Gradient boosting and logistic regression predict account ownership and borrowing, validated on held-out countries (AUC 0.75 and 0.68), with fairness checks by gender and income. IMF Financial Access Survey adds access points. World Bank Enterprise Surveys country indicators screen firm energy action against bank credit.
+
+**Validation:** All three datasets were re-downloaded from official sources on 29 November 2026 and the pipeline re-run: every displayed figure was reproduced. Account and phone ownership match the published Global Findex 2025 report for all 40 countries.
 
 **SDG link:** SDG 12.2 (primary): finance efficient equipment only when savings carry the cost, and measure energy per unit of output. SDG 8.10 (supporting): access to financial services.
 

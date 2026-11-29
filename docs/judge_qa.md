@@ -7,7 +7,7 @@ A product manager at a fintech or lender choosing a market and a first pilot. We
 The parts are not new. The link is: from who is excluded and why, to a cost per *active* account, to an equipment-finance check that passes only when cautiously stressed savings cover repayment and maintenance. That guards against green loans that leave a small business worse off.
 
 **3. Does the prototype work?**
-Yes, offline in any browser, on a phone. 34 automated tests cover every case in our brief, invalid input and the committed data figures. A browser check loads all 40 countries at 360 px, 390 px and desktop widths, in light and dark mode, with no errors.
+Yes, offline in any browser, on a phone. 42 automated tests cover every case in our brief, invalid input, the committed data figures and a cross-check with the World Bank's published report. A browser check loads all 40 countries on every tab at 360 px, 390 px and desktop widths, in light and dark mode, with no errors.
 
 **4. Why a 50% savings cut?**
 It is a cautious team assumption, not a research finding, and it is editable. In a Mexican appliance programme, savings were about a quarter of predictions. In an off-grid refrigerator study, 48% of users called the repayments a burden. 50% may still be too optimistic.
@@ -30,17 +30,20 @@ No. It is 50% of the 288 adults without an account who were asked about mobile m
 **10. Do the people without accounts actually run energy-using businesses?**
 We don't know. Findex covers individuals and Enterprise Surveys covers formal firms, so we treat the link as a hypothesis to test in interviews and a pilot.
 
-**11. Why Enterprise Surveys, which is not on the suggested data list?**
+**11. How do we know your numbers are right?**
+We re-downloaded all three datasets from the World Bank and IMF on 29 November and re-ran the pipeline. Every figure on the page came out the same, and the retrained models give identical predictions. Account and phone ownership also match the published *Global Findex 2025* report for all 40 countries; our tests check this on every run.
+
+**12. Why Enterprise Surveys, which is not on the suggested data list?**
 It is public World Bank data with firm energy and credit measures. The organisers' list are "suggested starting points". We cite it and label its limits: formal firms only, country level, survey years differ.
 
-**12. How would this scale, and who pays?**
+**13. How would this scale, and who pays?**
 One business type, one location and one licensed partner first, with agreed stop limits. Expand only if savings and repayment hold up, then go one country at a time. The business model to test is lenders paying a fee per assessment; the price and willingness to pay are unknown.
 
-**13. What about privacy and regulation?**
+**14. What about privacy and regulation?**
 The page collects no personal data and makes no network calls. Raw survey records are not in the repository. Any account or lending action needs legal review, a licensed partner and informed consent.
 
-**14. Why not ship a firm-level green-potential model?**
+**15. Why not ship a firm-level green-potential model?**
 It would need firm-level Enterprise Surveys microdata under its own licence, and it risks being misused as a credit score. It is our next step if time and data allow, used for targeting research and never for approvals.
 
-**15. What did AI do?**
+**16. What did AI do?**
 The analysis code, the page and the documentation were developed with AI assistance (Claude). We reviewed it, and we can explain and defend every figure. The page says so too.
