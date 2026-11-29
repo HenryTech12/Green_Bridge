@@ -22,7 +22,7 @@
 - Account and phone ownership match the World Bank's published *Global Findex 2025* Table B.1 for all 40 countries. The Sub-Saharan account rate is 58.2%, against the published 58%. Borrowing differs only by the credit-card definition. See `docs/validation.md`; the checks run in `npm test`.
 
 ## What was not done or not tested
-- **Findex pipeline re-run on 2026-11-29** from the official Microdata Library download. It reproduces all displayed figures, and the retrained models give identical predictions (`docs/validation.md`). **Enterprise Surveys was not re-downloaded**: its country table comes from the original run.
+- **Findex pipeline re-run on 2026-11-29** from the official Microdata Library download. It reproduces all displayed figures, and the retrained models give identical predictions (`docs/validation.md`). Enterprise Surveys was re-downloaded through its public API (`src/fetch_wbes.py`); the firm screen it produces is byte-identical.
 - **No screen-reader session** (VoiceOver or TalkBack) and no automated contrast audit. What is in place: labels on every input, `role=status` and `aria-live` on results, verdicts in words as well as colour, a visible focus ring, and the deeper orange `#c2410c` used for text and buttons (about 5:1 on white).
 - **No real-device test.** The phone checks used browser emulation.
 - **The 3-minute first-time-user target has not been tested with people.**
@@ -33,7 +33,7 @@
    - The IMF terms allow redistribution with attribution.
    - Before publishing, confirm the Findex 2025 microdata terms for derived country aggregates and the two `.joblib` models (they hold no records), and the Enterprise Surveys terms for the derived country CSVs.
 2. **IMF data: done.** I re-downloaded it on 2026-11-29 from the official IMF API: 54 countries plus the structure file, all 55 requests HTTP 200, logged in `data/download_log.csv`. `data/scripts/build_tidy.py` rebuilds the tidy CSV byte-identical to the committed one. The coverage table and the IMF terms snapshot are added too, so `data/IMF_README.md` now matches the repository.
-   **Findex: downloaded and re-run (see above). Enterprise Surveys: not yet downloaded.**
+   **Findex and Enterprise Surveys: downloaded on 2026-11-29 and the pipeline re-run (see above).**
 3. **Caution-study links.** The two studies cited in Step 3 have no links, because I would not guess URLs. Add them from the case study.
 4. **Design change from the brief.** The brief asked for a "calm green identity". At Henry's later request, the page now uses orange and white in a modern dashboard layout. Green, amber and red appear only in result verdicts, always with words.
 5. **Enterprise Surveys is not on the organisers' suggested list.** This is stated openly in the README and on the page.

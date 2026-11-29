@@ -60,7 +60,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 | World Bank, Global Findex 2025 microdata, WLD_2024_FINDEX_v02_M, https://doi.org/10.48529/bk9n-8r43 (downloaded 28 Nov 2026 and again 29 Nov 2026; the re-run reproduces every displayed figure, see `docs/validation.md`). On the organisers' suggested list | Individual analysis and models | **No.** Only country-level aggregates and the trained models are committed. Download the microdata from the World Bank Microdata Library under its terms |
 | IMF Financial Access Survey, https://data.imf.org/en/datasets/IMF.STA:FAS (accessed 28 Nov 2026). On the organisers' suggested list | Access points, SME lending | Yes: raw API responses (`data/raw/`), request log, build script and the tidy subset. Rebuilt from a 2026-11-29 download, byte-identical to the analysis input; see `data/IMF_README.md` |
 | World Bank, *The Global Findex Database 2025* report, Table B.1 (doi:10.1596/978-1-4648-2204-9, CC BY 3.0 IGO) | Cross-check of published country figures | Yes: the 40 rows we use, `data/report_findex2025_tableB1.csv` |
-| World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query, 28 Nov 2026). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
+| World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query 28 Nov 2026; re-downloaded 29 Nov 2026 with `src/fetch_wbes.py`, byte-identical result). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
 
 The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv` (individual-level predictions) are excluded by `.gitignore` and must never be committed.
 
@@ -81,7 +81,7 @@ The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv
 
 ## Validation
 
-We re-ran the Findex pipeline from a fresh official download on 29 Nov 2026: it reproduces every figure on the page, and the retrained models give identical predictions. We also checked the results against the World Bank's published *Global Findex Database 2025* report (doi:10.1596/978-1-4648-2204-9). Account ownership and mobile phone ownership match the published figures for **all 40 countries**. The Sub-Saharan account rate is 58.2%, against the report's 58%. Our borrowing figure excludes credit cards, so it is never higher than the report's "borrowed formally". `npm test` runs these checks. See [`docs/validation.md`](docs/validation.md).
+On 29 Nov 2026 we re-downloaded all three datasets from their official sources and re-ran the pipeline. It reproduces every figure on the page, the firm screen is byte-identical, and the retrained models give identical predictions. We also checked the results against the World Bank's published *Global Findex Database 2025* report (doi:10.1596/978-1-4648-2204-9). Account ownership and mobile phone ownership match the published figures for **all 40 countries**. The Sub-Saharan account rate is 58.2%, against the report's 58%. Our borrowing figure excludes credit cards, so it is never higher than the report's "borrowed formally". `npm test` runs these checks. See [`docs/validation.md`](docs/validation.md).
 
 ## Key results
 
@@ -115,7 +115,7 @@ Optional browser check (needs Playwright and Chromium):
 
     npm run build        # = python3 src/render.py src/template.html outputs/dashboard_data.json index.html
 
-**Re-run the full analysis** (Python 3, `pip install -r requirements.txt`). Download the Findex CSV and an Enterprise Surveys custom query (all indicators, all economies, Excel), then:
+**Re-run the full analysis** (Python 3, `pip install -r requirements.txt`). Download the Findex CSV from the World Bank Microdata Library (study WLD_2024_FINDEX_v02_M: accept the terms, then download "Data in CSV Format"). Fetch the Enterprise Surveys indicators with `python3 src/fetch_wbes.py wbes_query.xlsx`, or export the same from the site's Custom Query page. Then:
 
     sh run_all.sh path/to/findex.csv path/to/wbes_query.xlsx
 

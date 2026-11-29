@@ -14,7 +14,9 @@ We re-ran `analysis.py`, `build_data.py`, `imf.py` and `train_final.py` with the
 - `outputs/dashboard_data.json`: every country figure, barrier, fairness row, gradient-boosting AUC and IMF value is **identical**. Only the logistic-regression baseline differs, from the fifth decimal place onward (account AUC 0.74797 against 0.74794): solver noise that doesn't change any displayed value. The committed outputs are now those from the 2026-11-29 run.
 - `models/*.joblib`: retrained models give **identical predictions** for all 40,115 adults (maximum difference 0.0).
 
-Enterprise Surveys was not re-downloaded in this run; `firms.py` used the committed `outputs/africa_business_scorecard.csv`.
+### Enterprise Surveys (2026-11-29)
+
+`src/fetch_wbes.py` downloads the indicators from the public API behind the enterprisesurveys.org Custom Query page (`extdataportal.worldbank.org/api/esapi`): all 181 economies, the Finance and Infrastructure topics, every survey year (471 surveys, 45 indicators). It writes them in the custom-query Excel layout. Requests are logged in `data/wbes_download_log.csv`. Running `firms.py` on that file gives `outputs/africa_business_scorecard.csv` **byte-identical** to the committed one (Tanzania 2023: energy measures 57.2%, SE 3.4, n=595; bank credit 16.7%, SE 2.5, n=582).
 
 ## Published report cross-check
 
