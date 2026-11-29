@@ -132,12 +132,12 @@
   "models": {
     "account": {
       "logistic": {
-        "pooled_auc": 0.7479715252512422,
-        "median_within_country_auc": 0.7562189816527832,
-        "min_within_country_auc": 0.6220892362719284,
-        "avg_precision": 0.7623497346894348,
+        "pooled_auc": 0.7479363957548821,
+        "median_within_country_auc": 0.7562288912109698,
+        "min_within_country_auc": 0.6221127182746222,
+        "avg_precision": 0.762323888419481,
         "base_rate": 0.5350688744253712,
-        "top_decile_rate": 0.894633444551838
+        "top_decile_rate": 0.8949314539902581
       },
       "boosting": {
         "pooled_auc": 0.7530576675629965,
@@ -160,12 +160,12 @@
     },
     "formal_loan": {
       "logistic": {
-        "pooled_auc": 0.6782302716633279,
-        "median_within_country_auc": 0.674459008257627,
-        "min_within_country_auc": 0.450168773367694,
-        "avg_precision": 0.20471021831175895,
+        "pooled_auc": 0.6782416778597775,
+        "median_within_country_auc": 0.6746687173430164,
+        "min_within_country_auc": 0.45014732903195587,
+        "avg_precision": 0.2046607060082489,
         "base_rate": 0.11441101514340461,
-        "top_decile_rate": 0.2527235464824024
+        "top_decile_rate": 0.25314514588956427
       },
       "boosting": {
         "pooled_auc": 0.681962803667747,

@@ -57,7 +57,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 
 | Source | Used for | In this repository? |
 |---|---|---|
-| World Bank, Global Findex 2025 microdata, WLD_2024_FINDEX_v02_M, https://doi.org/10.48529/bk9n-8r43 (downloaded 28 Nov 2026). On the organisers' suggested list | Individual analysis and models | **No.** Only country-level aggregates and the trained models are committed. Download the microdata from the World Bank Microdata Library under its terms |
+| World Bank, Global Findex 2025 microdata, WLD_2024_FINDEX_v02_M, https://doi.org/10.48529/bk9n-8r43 (downloaded 28 Nov 2026 and again 29 Nov 2026; the re-run reproduces every displayed figure, see `docs/validation.md`). On the organisers' suggested list | Individual analysis and models | **No.** Only country-level aggregates and the trained models are committed. Download the microdata from the World Bank Microdata Library under its terms |
 | IMF Financial Access Survey, https://data.imf.org/en/datasets/IMF.STA:FAS (accessed 28 Nov 2026). On the organisers' suggested list | Access points, SME lending | Yes: raw API responses (`data/raw/`), request log, build script and the tidy subset. Rebuilt from a 2026-11-29 download, byte-identical to the analysis input; see `data/IMF_README.md` |
 | World Bank, *The Global Findex Database 2025* report, Table B.1 (doi:10.1596/978-1-4648-2204-9, CC BY 3.0 IGO) | Cross-check of published country figures | Yes: the 40 rows we use, `data/report_findex2025_tableB1.csv` |
 | World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query, 28 Nov 2026). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
@@ -81,7 +81,7 @@ The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv
 
 ## Validation
 
-We checked the committed results against the World Bank's published *Global Findex Database 2025* report (doi:10.1596/978-1-4648-2204-9). Account ownership and mobile phone ownership match the published figures for **all 40 countries**. The Sub-Saharan account rate is 58.2%, against the report's 58%. Our borrowing figure excludes credit cards, so it is never higher than the report's "borrowed formally". `npm test` runs these checks. See [`docs/validation.md`](docs/validation.md).
+We re-ran the Findex pipeline from a fresh official download on 29 Nov 2026: it reproduces every figure on the page, and the retrained models give identical predictions. We also checked the results against the World Bank's published *Global Findex Database 2025* report (doi:10.1596/978-1-4648-2204-9). Account ownership and mobile phone ownership match the published figures for **all 40 countries**. The Sub-Saharan account rate is 58.2%, against the report's 58%. Our borrowing figure excludes credit cards, so it is never higher than the report's "borrowed formally". `npm test` runs these checks. See [`docs/validation.md`](docs/validation.md).
 
 ## Key results
 

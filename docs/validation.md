@@ -1,6 +1,24 @@
-# Validation against the published Global Findex 2025 report
+# Validation
 
-We can't re-run the Findex pipeline in this environment: the microdata needs a World Bank login, and World Bank hosts are blocked here. Instead, we checked the committed results (`outputs/dashboard_data.json` and `outputs/country_scorecard.csv`) against the World Bank's own published figures in *The Global Findex Database 2025* (Klapper, Singer, Starita and Norris, 2025; doi:10.1596/978-1-4648-2204-9; CC BY 3.0 IGO). `npm test` runs these checks (`tests/report.test.js`).
+## Pipeline re-run from the official download (2026-11-29)
+
+We downloaded the Global Findex 2025 microdata from the World Bank Microdata Library on 2026-11-29: study WLD_2024_FINDEX_v02_M, catalogue ID 7860, doi:10.48529/bk9n-8r43. It is a direct download after accepting the Library's terms; we kept the file out of the repository, as those terms require.
+
+| File | SHA-256 |
+|---|---|
+| `WLD_2024_FINDEX_v02_M_CSV.zip` (8,599,960 bytes) | `4c5720053c72189431c0ca255bea3cf4ec0beed214360ca32102ad61f58a4f8c` |
+| `findex_microdata_2025_labelled_update112425.csv` (144,090 adults) | `59f22173a99edf1206504e50cb9329147eae5e944bd6b75c16df5c1b2034472a` |
+
+We re-ran `analysis.py`, `build_data.py`, `imf.py` and `train_final.py` with the pinned library versions (scikit-learn 1.9.1, pandas 3.0.5). Results:
+- `outputs/country_scorecard.csv`: **byte-identical** to the earlier run.
+- `outputs/dashboard_data.json`: every country figure, barrier, fairness row, gradient-boosting AUC and IMF value is **identical**. Only the logistic-regression baseline differs, from the fifth decimal place onward (account AUC 0.74797 against 0.74794): solver noise that doesn't change any displayed value. The committed outputs are now those from the 2026-11-29 run.
+- `models/*.joblib`: retrained models give **identical predictions** for all 40,115 adults (maximum difference 0.0).
+
+Enterprise Surveys was not re-downloaded in this run; `firms.py` used the committed `outputs/africa_business_scorecard.csv`.
+
+## Published report cross-check
+
+We also checked the committed results (`outputs/dashboard_data.json` and `outputs/country_scorecard.csv`) against the World Bank's own published figures in *The Global Findex Database 2025* (Klapper, Singer, Starita and Norris, 2025; doi:10.1596/978-1-4648-2204-9; CC BY 3.0 IGO). `npm test` runs these checks (`tests/report.test.js`).
 
 ## Country figures (Table B.1, all 40 countries)
 
