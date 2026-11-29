@@ -63,6 +63,7 @@ Helpers outside `run_all.sh`:
 | CSS | Design tokens on `:root`, with a dark-mode set under `prefers-color-scheme`. Orange `#e8590c` and indigo `#4f46e5` are the two chart colours (light mode), checked for colour-blind separation and contrast |
 | Shell | A sidebar on desktop that becomes a bottom tab bar under 860 px; a sticky top bar with the step title and the country picker |
 | Panels | Six `role="tabpanel"` sections: Include, Use, Upgrade, Verify, Explore, Trust |
+| Type | Inter (variable, weights 100–900, Latin subset, SIL Open Font License 1.1), embedded by `render.py` as a data URI from `src/fonts/`, so the page still makes no network requests. Minimum text size is 12 px; numbers use tabular figures |
 | Script | Render functions per panel (`renderCountry`, `renderBiz`, `drawScatter`, `renderExplore`, `drawExplore`, `renderCompare`, `calcPilot`, `calcUp`, `calcV`). The charts are hand-built HTML/CSS bars and inline SVG, with no chart library |
 
 **State.** The only state is the active country, the form inputs, the compared countries and the Explore choices. Nothing is stored or sent anywhere.

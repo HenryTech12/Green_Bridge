@@ -156,7 +156,8 @@ Local use, other hosts, updating and troubleshooting: [`docs/deployment.md`](doc
 | `src/template.html` | Page layout, styles and interface code |
 | `src/js/affordability.js` | Affordability rule and input parsing, shared by the page and the tests |
 | `src/js/calculators.js` | Pilot (Step 2) and impact (Step 4) calculators, correlation helper for Explore, HTML escaping |
-| `src/render.py` | Inlines the data and JS into the template |
+| `src/render.py` | Inlines the data, JS and font into the template |
+| `src/fonts/` | Inter variable font (Latin) and its licence, `OFL-Inter.txt` (SIL Open Font License 1.1) |
 | `src/analysis.py` | Findex rates, segments and the two models (grouped by country) |
 | `src/firms.py` | Enterprise Surveys firm energy and credit screen |
 | `src/build_data.py` | Barriers, margins of error, fairness; writes `dashboard_data.json` |
