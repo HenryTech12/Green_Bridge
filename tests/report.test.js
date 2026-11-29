@@ -20,7 +20,7 @@ function readCsv(path) {
   const head = split(lines.shift());
   return lines.map(l => Object.fromEntries(split(l).map((v, i) => [head[i], v])));
 }
-const R = Object.fromEntries(readCsv("data/findex2025_report_tableB1.csv").map(o => [o.economy, o]));
+const R = Object.fromEntries(readCsv("data/report_findex2025_tableB1.csv").map(o => [o.economy, o]));
 
 test("the report table covers all 40 countries", () => {
   assert.equal(Object.keys(R).length, 40);

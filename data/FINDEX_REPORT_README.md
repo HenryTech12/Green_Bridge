@@ -1,6 +1,6 @@
 # Published Global Findex 2025 figures used as a cross-check
 
-`findex2025_report_tableB1.csv` holds the published, rounded figures for our 40 countries from Table B.1, "Financial account and mobile phone ownership and use", in:
+`report_findex2025_tableB1.csv` holds the published, rounded figures for our 40 countries from Table B.1, "Financial account and mobile phone ownership and use", in:
 
 > Klapper, Leora, Dorothe Singer, Laura Starita, and Alexandra Norris. 2025. *The Global Findex Database 2025: Connectivity and Financial Inclusion in the Digital Economy*. Washington, DC: World Bank. doi:10.1596/978-1-4648-2204-9. License: Creative Commons Attribution CC BY 3.0 IGO.
 
