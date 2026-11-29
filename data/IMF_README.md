@@ -9,7 +9,8 @@ Branches, ATMs, mobile money agents and accounts, and SME loans for the 54 Afric
   - Structure: `https://api.imf.org/external/sdmx/2.1/dataflow/IMF.STA/FAS/9.0.0?references=all`
   - Data, one request per country: `https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FAS,9.0.0/{ISO3}......`
   - The exact URL, HTTP status and time of every request are in `download_log.csv`.
-- **Downloaded:** 2026-11-28 (UTC), between 01:54 and 01:56 UTC.
+- **Downloaded:** first on 2026-11-28 (01:54–01:56 UTC), when the tidy CSV was built. The raw files in this repository come from a fresh download on 2026-11-29 (01:50–01:51 UTC), with all 55 requests returning HTTP 200.
+- **Reproduction check:** running `scripts/build_tidy.py` on the 2026-11-29 files gives a tidy CSV that is **byte-identical** to the one built on 2026-11-28 (16,932 rows), and the coverage counts below match.
 
 ## Licence and citation
 These are the IMF Copyright and Usage terms, "Special Terms for Statistical Data" (https://www.imf.org/en/About/copyright-and-terms). A snapshot taken on the download date is in `docs/`.
@@ -29,7 +30,7 @@ These are the IMF Copyright and Usage terms, "Special Terms for Statistical Data
 | `imf_fas_africa_tidy.csv` | Tidy long table, 16,932 rows: one row per country × indicator × sector × counterparty sector × unit × year |
 | `coverage_latest_year_by_country.csv` | Latest year with a reported value, per country and indicator |
 | `download_log.csv` | Request log |
-| `scripts/build_tidy.py` | Script that builds the tidy CSV from `raw/` (run with `python3 build_tidy.py <this folder>`) |
+| `scripts/build_tidy.py` | Script that builds the tidy CSV and the coverage table from `raw/` (from the repository root: `python3 data/scripts/build_tidy.py data`) |
 | `docs/imf_copyright_and_terms_snapshot.html` | Snapshot of the IMF terms page |
 
 ### Tidy CSV columns

@@ -29,7 +29,8 @@
 1. **Licences.**
    - The IMF terms allow redistribution with attribution.
    - Before publishing, confirm the Findex 2025 microdata terms for derived country aggregates and the two `.joblib` models (they hold no records), and the Enterprise Surveys terms for the derived country CSVs.
-2. **`data/IMF_README.md`** still describes `raw/`, `download_log.csv`, the coverage CSV, the build script and the terms snapshot. You said you would send these files. Until they're added, the README overstates what is in the repo.
+2. **IMF data: done.** I re-downloaded it on 2026-11-29 from the official IMF API: 54 countries plus the structure file, all 55 requests HTTP 200, logged in `data/download_log.csv`. `data/scripts/build_tidy.py` rebuilds the tidy CSV byte-identical to the committed one. The coverage table and the IMF terms snapshot are added too, so `data/IMF_README.md` now matches the repository.
+   **Findex and Enterprise Surveys: not downloaded.** World Bank hosts are blocked in this environment, and the microdata needs a World Bank login.
 3. **Caution-study links.** The two studies cited in Step 3 have no links, because I would not guess URLs. Add them from the case study.
 4. **Design change from the brief.** The brief asked for a "calm green identity". At Henry's later request, the page now uses orange and white in a modern dashboard layout. Green, amber and red appear only in result verdicts, always with words.
 5. **Enterprise Surveys is not on the organisers' suggested list.** This is stated openly in the README and on the page.

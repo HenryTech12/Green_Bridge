@@ -58,7 +58,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 | Source | Used for | In this repository? |
 |---|---|---|
 | World Bank, Global Findex 2025 microdata, WLD_2024_FINDEX_v02_M, https://doi.org/10.48529/bk9n-8r43 (downloaded 28 Nov 2026). On the organisers' suggested list | Individual analysis and models | **No.** Only country-level aggregates and the trained models are committed. Download the microdata from the World Bank Microdata Library under its terms |
-| IMF Financial Access Survey, https://data.imf.org/en/datasets/IMF.STA:FAS (accessed 28 Nov 2026). On the organisers' suggested list | Access points, SME lending | Subset of selected indicators, reshaped; see `data/IMF_README.md` |
+| IMF Financial Access Survey, https://data.imf.org/en/datasets/IMF.STA:FAS (accessed 28 Nov 2026). On the organisers' suggested list | Access points, SME lending | Yes: raw API responses (`data/raw/`), request log, build script and the tidy subset. Rebuilt from a 2026-11-29 download, byte-identical to the analysis input; see `data/IMF_README.md` |
 | World Bank Enterprise Surveys indicators, https://www.enterprisesurveys.org (custom query, 28 Nov 2026). **Not on the organisers' suggested list** | Firm energy action and bank credit (country level) | Derived country table only |
 
 The raw Findex and Enterprise Surveys files and `outputs/heldout_predictions.csv` (individual-level predictions) are excluded by `.gitignore` and must never be committed.

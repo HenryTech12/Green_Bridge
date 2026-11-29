@@ -1,0 +1,415 @@
+country_code,country,indicator_code,indicator,latest_year
+AGO,Angola,FA18,Automated teller machines (ATMs),2025
+AGO,Angola,FA21,Borrowers,2025
+AGO,Angola,FA22,Branches excluding headquarters,2025
+AGO,Angola,FA38,Non-branch retail agent outlets,2025
+AGO,Angola,FA5,Active mobile money agent outlets,2025
+AGO,Angola,FA57,Registered mobile money agent outlets,2025
+AGO,Angola,FA63,Active mobile money accounts,2025
+AGO,Angola,FA67,Registered mobile money accounts,2025
+AGO,Angola,LOANACC,Loan accounts,2025
+AGO,Angola,OUTL,Outstanding loans,2024
+BDI,Burundi,FA18,Automated teller machines (ATMs),2025
+BDI,Burundi,FA21,Borrowers,2020
+BDI,Burundi,FA22,Branches excluding headquarters,2025
+BDI,Burundi,FA23,Branches,2022
+BDI,Burundi,FA38,Non-branch retail agent outlets,2024
+BDI,Burundi,LOANACC,Loan accounts,2020
+BDI,Burundi,OUTL,Outstanding loans,2024
+BEN,Benin,FA18,Automated teller machines (ATMs),2025
+BEN,Benin,FA21,Borrowers,2025
+BEN,Benin,FA22,Branches excluding headquarters,2025
+BEN,Benin,FA5,Active mobile money agent outlets,2025
+BEN,Benin,FA57,Registered mobile money agent outlets,2025
+BEN,Benin,FA63,Active mobile money accounts,2025
+BEN,Benin,FA67,Registered mobile money accounts,2025
+BEN,Benin,LOANACC,Loan accounts,2025
+BEN,Benin,OUTL,Outstanding loans,2025
+BFA,Burkina Faso,FA18,Automated teller machines (ATMs),2025
+BFA,Burkina Faso,FA22,Branches excluding headquarters,2025
+BFA,Burkina Faso,FA5,Active mobile money agent outlets,2025
+BFA,Burkina Faso,FA57,Registered mobile money agent outlets,2025
+BFA,Burkina Faso,FA63,Active mobile money accounts,2025
+BFA,Burkina Faso,FA67,Registered mobile money accounts,2025
+BWA,Botswana,FA18,Automated teller machines (ATMs),2025
+BWA,Botswana,FA21,Borrowers,2014
+BWA,Botswana,FA22,Branches excluding headquarters,2025
+BWA,Botswana,FA23,Branches,2025
+BWA,Botswana,FA38,Non-branch retail agent outlets,2025
+BWA,Botswana,FA5,Active mobile money agent outlets,2025
+BWA,Botswana,FA57,Registered mobile money agent outlets,2025
+BWA,Botswana,FA63,Active mobile money accounts,2025
+BWA,Botswana,FA67,Registered mobile money accounts,2025
+BWA,Botswana,LOANACC,Loan accounts,2014
+BWA,Botswana,OUTL,Outstanding loans,2025
+CAF,Central African Republic,FA18,Automated teller machines (ATMs),2017
+CAF,Central African Republic,FA21,Borrowers,2017
+CAF,Central African Republic,FA22,Branches excluding headquarters,2017
+CAF,Central African Republic,FA5,Active mobile money agent outlets,2017
+CAF,Central African Republic,FA57,Registered mobile money agent outlets,2017
+CAF,Central African Republic,FA63,Active mobile money accounts,2017
+CAF,Central African Republic,FA67,Registered mobile money accounts,2017
+CAF,Central African Republic,LOANACC,Loan accounts,2017
+CAF,Central African Republic,OUTL,Outstanding loans,2017
+CIV,Côte d'Ivoire,FA18,Automated teller machines (ATMs),2025
+CIV,Côte d'Ivoire,FA22,Branches excluding headquarters,2025
+CIV,Côte d'Ivoire,FA5,Active mobile money agent outlets,2024
+CIV,Côte d'Ivoire,FA57,Registered mobile money agent outlets,2024
+CIV,Côte d'Ivoire,FA63,Active mobile money accounts,2025
+CIV,Côte d'Ivoire,FA67,Registered mobile money accounts,2025
+CMR,Cameroon,FA18,Automated teller machines (ATMs),2020
+CMR,Cameroon,FA21,Borrowers,2020
+CMR,Cameroon,FA22,Branches excluding headquarters,2020
+CMR,Cameroon,FA23,Branches,2020
+CMR,Cameroon,FA38,Non-branch retail agent outlets,2020
+CMR,Cameroon,FA5,Active mobile money agent outlets,2020
+CMR,Cameroon,FA57,Registered mobile money agent outlets,2020
+CMR,Cameroon,FA63,Active mobile money accounts,2020
+CMR,Cameroon,FA67,Registered mobile money accounts,2020
+CMR,Cameroon,LOANACC,Loan accounts,2020
+CMR,Cameroon,OUTL,Outstanding loans,2020
+COD,"Congo, Democratic Republic of the",FA18,Automated teller machines (ATMs),2025
+COD,"Congo, Democratic Republic of the",FA21,Borrowers,2018
+COD,"Congo, Democratic Republic of the",FA22,Branches excluding headquarters,2025
+COD,"Congo, Democratic Republic of the",FA23,Branches,2019
+COD,"Congo, Democratic Republic of the",FA38,Non-branch retail agent outlets,2025
+COD,"Congo, Democratic Republic of the",FA63,Active mobile money accounts,2022
+COD,"Congo, Democratic Republic of the",FA67,Registered mobile money accounts,2022
+COD,"Congo, Democratic Republic of the",LOANACC,Loan accounts,2018
+COD,"Congo, Democratic Republic of the",OUTL,Outstanding loans,2025
+COG,"Congo, Republic of",FA18,Automated teller machines (ATMs),2022
+COG,"Congo, Republic of",FA21,Borrowers,2022
+COG,"Congo, Republic of",FA22,Branches excluding headquarters,2022
+COG,"Congo, Republic of",FA5,Active mobile money agent outlets,2022
+COG,"Congo, Republic of",FA57,Registered mobile money agent outlets,2022
+COG,"Congo, Republic of",FA63,Active mobile money accounts,2022
+COG,"Congo, Republic of",FA67,Registered mobile money accounts,2022
+COG,"Congo, Republic of",LOANACC,Loan accounts,2022
+COG,"Congo, Republic of",OUTL,Outstanding loans,2022
+COM,"Comoros, Union of the",FA18,Automated teller machines (ATMs),2025
+COM,"Comoros, Union of the",FA21,Borrowers,2025
+COM,"Comoros, Union of the",FA22,Branches excluding headquarters,2025
+COM,"Comoros, Union of the",FA23,Branches,2024
+COM,"Comoros, Union of the",FA5,Active mobile money agent outlets,2025
+COM,"Comoros, Union of the",FA57,Registered mobile money agent outlets,2025
+COM,"Comoros, Union of the",FA63,Active mobile money accounts,2025
+COM,"Comoros, Union of the",FA67,Registered mobile money accounts,2025
+COM,"Comoros, Union of the",LOANACC,Loan accounts,2025
+COM,"Comoros, Union of the",OUTL,Outstanding loans,2025
+CPV,Cabo Verde,FA18,Automated teller machines (ATMs),2025
+CPV,Cabo Verde,FA22,Branches excluding headquarters,2025
+CPV,Cabo Verde,FA38,Non-branch retail agent outlets,2025
+CPV,Cabo Verde,FA63,Active mobile money accounts,2025
+DJI,Djibouti,FA18,Automated teller machines (ATMs),2025
+DJI,Djibouti,FA22,Branches excluding headquarters,2025
+DZA,Algeria,FA18,Automated teller machines (ATMs),2025
+DZA,Algeria,FA22,Branches excluding headquarters,2025
+DZA,Algeria,FA23,Branches,2025
+EGY,"Egypt, Arab Republic of",FA18,Automated teller machines (ATMs),2025
+EGY,"Egypt, Arab Republic of",FA22,Branches excluding headquarters,2025
+EGY,"Egypt, Arab Republic of",FA57,Registered mobile money agent outlets,2025
+EGY,"Egypt, Arab Republic of",FA63,Active mobile money accounts,2025
+EGY,"Egypt, Arab Republic of",FA67,Registered mobile money accounts,2025
+ETH,"Ethiopia, The Federal Democratic Republic of",FA18,Automated teller machines (ATMs),2023
+ETH,"Ethiopia, The Federal Democratic Republic of",FA22,Branches excluding headquarters,2023
+ETH,"Ethiopia, The Federal Democratic Republic of",FA57,Registered mobile money agent outlets,2022
+ETH,"Ethiopia, The Federal Democratic Republic of",FA67,Registered mobile money accounts,2024
+GAB,Gabon,FA18,Automated teller machines (ATMs),2013
+GAB,Gabon,FA21,Borrowers,2013
+GAB,Gabon,FA22,Branches excluding headquarters,2013
+GAB,Gabon,FA5,Active mobile money agent outlets,2013
+GAB,Gabon,FA57,Registered mobile money agent outlets,2013
+GAB,Gabon,FA63,Active mobile money accounts,2013
+GAB,Gabon,FA67,Registered mobile money accounts,2013
+GAB,Gabon,LOANACC,Loan accounts,2013
+GHA,Ghana,FA18,Automated teller machines (ATMs),2025
+GHA,Ghana,FA22,Branches excluding headquarters,2025
+GHA,Ghana,FA23,Branches,2011
+GHA,Ghana,FA5,Active mobile money agent outlets,2025
+GHA,Ghana,FA57,Registered mobile money agent outlets,2025
+GHA,Ghana,FA63,Active mobile money accounts,2025
+GHA,Ghana,FA67,Registered mobile money accounts,2025
+GIN,Guinea,FA18,Automated teller machines (ATMs),2025
+GIN,Guinea,FA21,Borrowers,2025
+GIN,Guinea,FA22,Branches excluding headquarters,2025
+GIN,Guinea,FA38,Non-branch retail agent outlets,2025
+GIN,Guinea,FA5,Active mobile money agent outlets,2025
+GIN,Guinea,FA57,Registered mobile money agent outlets,2025
+GIN,Guinea,FA63,Active mobile money accounts,2025
+GIN,Guinea,FA67,Registered mobile money accounts,2025
+GIN,Guinea,LOANACC,Loan accounts,2025
+GIN,Guinea,OUTL,Outstanding loans,2025
+GMB,"Gambia, The",FA18,Automated teller machines (ATMs),2024
+GMB,"Gambia, The",FA22,Branches excluding headquarters,2024
+GMB,"Gambia, The",FA23,Branches,2024
+GMB,"Gambia, The",FA38,Non-branch retail agent outlets,2022
+GMB,"Gambia, The",FA5,Active mobile money agent outlets,2024
+GMB,"Gambia, The",FA57,Registered mobile money agent outlets,2024
+GMB,"Gambia, The",FA63,Active mobile money accounts,2024
+GMB,"Gambia, The",FA67,Registered mobile money accounts,2024
+GNB,Guinea-Bissau,FA18,Automated teller machines (ATMs),2025
+GNB,Guinea-Bissau,FA22,Branches excluding headquarters,2025
+GNB,Guinea-Bissau,FA5,Active mobile money agent outlets,2025
+GNB,Guinea-Bissau,FA57,Registered mobile money agent outlets,2025
+GNB,Guinea-Bissau,FA63,Active mobile money accounts,2025
+GNB,Guinea-Bissau,FA67,Registered mobile money accounts,2025
+GNQ,"Equatorial Guinea, Republic of",FA18,Automated teller machines (ATMs),2022
+GNQ,"Equatorial Guinea, Republic of",FA21,Borrowers,2022
+GNQ,"Equatorial Guinea, Republic of",FA22,Branches excluding headquarters,2022
+GNQ,"Equatorial Guinea, Republic of",LOANACC,Loan accounts,2022
+GNQ,"Equatorial Guinea, Republic of",OUTL,Outstanding loans,2022
+KEN,Kenya,FA18,Automated teller machines (ATMs),2025
+KEN,Kenya,FA22,Branches excluding headquarters,2025
+KEN,Kenya,FA38,Non-branch retail agent outlets,2025
+KEN,Kenya,FA5,Active mobile money agent outlets,2025
+KEN,Kenya,FA57,Registered mobile money agent outlets,2025
+KEN,Kenya,FA67,Registered mobile money accounts,2025
+KEN,Kenya,LOANACC,Loan accounts,2011
+KEN,Kenya,OUTL,Outstanding loans,2011
+LBR,Liberia,FA18,Automated teller machines (ATMs),2025
+LBR,Liberia,FA21,Borrowers,2025
+LBR,Liberia,FA22,Branches excluding headquarters,2025
+LBR,Liberia,FA23,Branches,2025
+LBR,Liberia,FA38,Non-branch retail agent outlets,2025
+LBR,Liberia,FA5,Active mobile money agent outlets,2025
+LBR,Liberia,FA63,Active mobile money accounts,2025
+LBR,Liberia,FA67,Registered mobile money accounts,2025
+LBR,Liberia,LOANACC,Loan accounts,2025
+LBR,Liberia,OUTL,Outstanding loans,2025
+LBY,Libya,FA18,Automated teller machines (ATMs),2022
+LBY,Libya,FA21,Borrowers,2011
+LBY,Libya,FA22,Branches excluding headquarters,2022
+LBY,Libya,FA5,Active mobile money agent outlets,2022
+LBY,Libya,FA57,Registered mobile money agent outlets,2022
+LBY,Libya,FA63,Active mobile money accounts,2022
+LBY,Libya,FA67,Registered mobile money accounts,2022
+LBY,Libya,LOANACC,Loan accounts,2011
+LSO,"Lesotho, Kingdom of",FA18,Automated teller machines (ATMs),2025
+LSO,"Lesotho, Kingdom of",FA21,Borrowers,2025
+LSO,"Lesotho, Kingdom of",FA22,Branches excluding headquarters,2025
+LSO,"Lesotho, Kingdom of",FA23,Branches,2009
+LSO,"Lesotho, Kingdom of",FA38,Non-branch retail agent outlets,2025
+LSO,"Lesotho, Kingdom of",FA5,Active mobile money agent outlets,2025
+LSO,"Lesotho, Kingdom of",FA57,Registered mobile money agent outlets,2025
+LSO,"Lesotho, Kingdom of",FA63,Active mobile money accounts,2025
+LSO,"Lesotho, Kingdom of",FA67,Registered mobile money accounts,2025
+LSO,"Lesotho, Kingdom of",LOANACC,Loan accounts,2025
+MAR,Morocco,FA18,Automated teller machines (ATMs),2025
+MAR,Morocco,FA22,Branches excluding headquarters,2025
+MAR,Morocco,FA23,Branches,2008
+MAR,Morocco,FA67,Registered mobile money accounts,2025
+MAR,Morocco,LOANACC,Loan accounts,2024
+MAR,Morocco,OUTL,Outstanding loans,2025
+MDG,"Madagascar, Republic of",FA18,Automated teller machines (ATMs),2025
+MDG,"Madagascar, Republic of",FA21,Borrowers,2025
+MDG,"Madagascar, Republic of",FA22,Branches excluding headquarters,2025
+MDG,"Madagascar, Republic of",FA23,Branches,2025
+MDG,"Madagascar, Republic of",FA38,Non-branch retail agent outlets,2025
+MDG,"Madagascar, Republic of",FA5,Active mobile money agent outlets,2025
+MDG,"Madagascar, Republic of",FA57,Registered mobile money agent outlets,2025
+MDG,"Madagascar, Republic of",FA63,Active mobile money accounts,2025
+MDG,"Madagascar, Republic of",FA67,Registered mobile money accounts,2025
+MDG,"Madagascar, Republic of",LOANACC,Loan accounts,2025
+MDG,"Madagascar, Republic of",OUTL,Outstanding loans,2025
+MLI,Mali,FA18,Automated teller machines (ATMs),2025
+MLI,Mali,FA22,Branches excluding headquarters,2025
+MLI,Mali,FA5,Active mobile money agent outlets,2025
+MLI,Mali,FA57,Registered mobile money agent outlets,2025
+MLI,Mali,FA63,Active mobile money accounts,2025
+MLI,Mali,FA67,Registered mobile money accounts,2025
+MOZ,"Mozambique, Republic of",FA18,Automated teller machines (ATMs),2025
+MOZ,"Mozambique, Republic of",FA22,Branches excluding headquarters,2025
+MOZ,"Mozambique, Republic of",FA23,Branches,2025
+MOZ,"Mozambique, Republic of",FA38,Non-branch retail agent outlets,2025
+MOZ,"Mozambique, Republic of",FA57,Registered mobile money agent outlets,2025
+MOZ,"Mozambique, Republic of",FA67,Registered mobile money accounts,2025
+MRT,"Mauritania, Islamic Republic of",FA18,Automated teller machines (ATMs),2025
+MRT,"Mauritania, Islamic Republic of",FA22,Branches excluding headquarters,2025
+MRT,"Mauritania, Islamic Republic of",FA5,Active mobile money agent outlets,2021
+MRT,"Mauritania, Islamic Republic of",FA57,Registered mobile money agent outlets,2021
+MRT,"Mauritania, Islamic Republic of",FA63,Active mobile money accounts,2021
+MRT,"Mauritania, Islamic Republic of",FA67,Registered mobile money accounts,2021
+MUS,Mauritius,FA18,Automated teller machines (ATMs),2025
+MUS,Mauritius,FA21,Borrowers,2025
+MUS,Mauritius,FA22,Branches excluding headquarters,2025
+MUS,Mauritius,FA23,Branches,2025
+MUS,Mauritius,FA38,Non-branch retail agent outlets,2025
+MUS,Mauritius,FA5,Active mobile money agent outlets,2025
+MUS,Mauritius,FA57,Registered mobile money agent outlets,2025
+MUS,Mauritius,FA63,Active mobile money accounts,2025
+MUS,Mauritius,FA67,Registered mobile money accounts,2025
+MUS,Mauritius,LOANACC,Loan accounts,2025
+MUS,Mauritius,OUTL,Outstanding loans,2025
+MWI,Malawi,FA18,Automated teller machines (ATMs),2025
+MWI,Malawi,FA21,Borrowers,2025
+MWI,Malawi,FA22,Branches excluding headquarters,2025
+MWI,Malawi,FA38,Non-branch retail agent outlets,2025
+MWI,Malawi,FA5,Active mobile money agent outlets,2025
+MWI,Malawi,FA57,Registered mobile money agent outlets,2025
+MWI,Malawi,FA63,Active mobile money accounts,2025
+MWI,Malawi,FA67,Registered mobile money accounts,2025
+MWI,Malawi,LOANACC,Loan accounts,2025
+MWI,Malawi,OUTL,Outstanding loans,2025
+NAM,Namibia,FA18,Automated teller machines (ATMs),2025
+NAM,Namibia,FA21,Borrowers,2025
+NAM,Namibia,FA22,Branches excluding headquarters,2025
+NAM,Namibia,FA23,Branches,2009
+NAM,Namibia,FA38,Non-branch retail agent outlets,2025
+NAM,Namibia,FA5,Active mobile money agent outlets,2025
+NAM,Namibia,FA57,Registered mobile money agent outlets,2025
+NAM,Namibia,FA63,Active mobile money accounts,2025
+NAM,Namibia,FA67,Registered mobile money accounts,2025
+NAM,Namibia,LOANACC,Loan accounts,2025
+NAM,Namibia,OUTL,Outstanding loans,2025
+NER,Niger,FA18,Automated teller machines (ATMs),2025
+NER,Niger,FA22,Branches excluding headquarters,2025
+NER,Niger,FA5,Active mobile money agent outlets,2025
+NER,Niger,FA57,Registered mobile money agent outlets,2025
+NER,Niger,FA63,Active mobile money accounts,2025
+NER,Niger,FA67,Registered mobile money accounts,2025
+NGA,Nigeria,FA18,Automated teller machines (ATMs),2025
+NGA,Nigeria,FA22,Branches excluding headquarters,2025
+NGA,Nigeria,FA23,Branches,2025
+NGA,Nigeria,FA5,Active mobile money agent outlets,2023
+NGA,Nigeria,FA57,Registered mobile money agent outlets,2022
+NGA,Nigeria,FA63,Active mobile money accounts,2023
+NGA,Nigeria,FA67,Registered mobile money accounts,2025
+NGA,Nigeria,OUTL,Outstanding loans,2025
+RWA,Rwanda,FA18,Automated teller machines (ATMs),2025
+RWA,Rwanda,FA21,Borrowers,2025
+RWA,Rwanda,FA22,Branches excluding headquarters,2025
+RWA,Rwanda,FA23,Branches,2025
+RWA,Rwanda,FA38,Non-branch retail agent outlets,2025
+RWA,Rwanda,FA5,Active mobile money agent outlets,2025
+RWA,Rwanda,FA57,Registered mobile money agent outlets,2025
+RWA,Rwanda,FA63,Active mobile money accounts,2025
+RWA,Rwanda,FA67,Registered mobile money accounts,2025
+RWA,Rwanda,LOANACC,Loan accounts,2022
+RWA,Rwanda,OUTL,Outstanding loans,2025
+SDN,Sudan,FA18,Automated teller machines (ATMs),2018
+SDN,Sudan,FA22,Branches excluding headquarters,2018
+SDN,Sudan,FA23,Branches,2014
+SDN,Sudan,FA38,Non-branch retail agent outlets,2018
+SDN,Sudan,FA5,Active mobile money agent outlets,2018
+SDN,Sudan,FA57,Registered mobile money agent outlets,2018
+SDN,Sudan,FA63,Active mobile money accounts,2018
+SDN,Sudan,FA67,Registered mobile money accounts,2018
+SDN,Sudan,OUTL,Outstanding loans,2013
+SEN,Senegal,FA18,Automated teller machines (ATMs),2025
+SEN,Senegal,FA22,Branches excluding headquarters,2025
+SEN,Senegal,FA5,Active mobile money agent outlets,2025
+SEN,Senegal,FA57,Registered mobile money agent outlets,2025
+SEN,Senegal,FA63,Active mobile money accounts,2025
+SEN,Senegal,FA67,Registered mobile money accounts,2025
+SEN,Senegal,OUTL,Outstanding loans,2025
+SLE,Sierra Leone,FA18,Automated teller machines (ATMs),2025
+SLE,Sierra Leone,FA22,Branches excluding headquarters,2025
+SLE,Sierra Leone,FA23,Branches,2019
+SLE,Sierra Leone,FA38,Non-branch retail agent outlets,2025
+SLE,Sierra Leone,FA5,Active mobile money agent outlets,2025
+SLE,Sierra Leone,FA63,Active mobile money accounts,2025
+SLE,Sierra Leone,FA67,Registered mobile money accounts,2025
+SSD,"South Sudan, Republic of",FA18,Automated teller machines (ATMs),2025
+SSD,"South Sudan, Republic of",FA21,Borrowers,2025
+SSD,"South Sudan, Republic of",FA22,Branches excluding headquarters,2025
+SSD,"South Sudan, Republic of",FA5,Active mobile money agent outlets,2025
+SSD,"South Sudan, Republic of",FA57,Registered mobile money agent outlets,2025
+SSD,"South Sudan, Republic of",FA63,Active mobile money accounts,2025
+SSD,"South Sudan, Republic of",FA67,Registered mobile money accounts,2025
+SSD,"South Sudan, Republic of",LOANACC,Loan accounts,2025
+SSD,"South Sudan, Republic of",OUTL,Outstanding loans,2025
+STP,"São Tomé and Príncipe, Democratic Republic of",FA18,Automated teller machines (ATMs),2025
+STP,"São Tomé and Príncipe, Democratic Republic of",FA21,Borrowers,2025
+STP,"São Tomé and Príncipe, Democratic Republic of",FA22,Branches excluding headquarters,2025
+STP,"São Tomé and Príncipe, Democratic Republic of",LOANACC,Loan accounts,2025
+SWZ,"Eswatini, Kingdom of",FA18,Automated teller machines (ATMs),2025
+SWZ,"Eswatini, Kingdom of",FA22,Branches excluding headquarters,2025
+SWZ,"Eswatini, Kingdom of",FA23,Branches,2023
+SWZ,"Eswatini, Kingdom of",FA38,Non-branch retail agent outlets,2025
+SWZ,"Eswatini, Kingdom of",FA5,Active mobile money agent outlets,2025
+SWZ,"Eswatini, Kingdom of",FA57,Registered mobile money agent outlets,2025
+SWZ,"Eswatini, Kingdom of",FA63,Active mobile money accounts,2025
+SWZ,"Eswatini, Kingdom of",FA67,Registered mobile money accounts,2025
+SYC,Seychelles,FA18,Automated teller machines (ATMs),2025
+SYC,Seychelles,FA21,Borrowers,2025
+SYC,Seychelles,FA22,Branches excluding headquarters,2025
+SYC,Seychelles,FA5,Active mobile money agent outlets,2025
+SYC,Seychelles,FA57,Registered mobile money agent outlets,2025
+SYC,Seychelles,FA63,Active mobile money accounts,2025
+SYC,Seychelles,FA67,Registered mobile money accounts,2025
+SYC,Seychelles,LOANACC,Loan accounts,2025
+SYC,Seychelles,OUTL,Outstanding loans,2025
+TCD,Chad,FA18,Automated teller machines (ATMs),2022
+TCD,Chad,FA21,Borrowers,2022
+TCD,Chad,FA22,Branches excluding headquarters,2022
+TCD,Chad,FA38,Non-branch retail agent outlets,2020
+TCD,Chad,FA5,Active mobile money agent outlets,2021
+TCD,Chad,FA57,Registered mobile money agent outlets,2021
+TCD,Chad,FA63,Active mobile money accounts,2022
+TCD,Chad,FA67,Registered mobile money accounts,2021
+TCD,Chad,LOANACC,Loan accounts,2022
+TCD,Chad,OUTL,Outstanding loans,2022
+TGO,Togo,FA18,Automated teller machines (ATMs),2025
+TGO,Togo,FA21,Borrowers,2025
+TGO,Togo,FA22,Branches excluding headquarters,2025
+TGO,Togo,FA5,Active mobile money agent outlets,2025
+TGO,Togo,FA57,Registered mobile money agent outlets,2025
+TGO,Togo,FA63,Active mobile money accounts,2025
+TGO,Togo,FA67,Registered mobile money accounts,2025
+TGO,Togo,LOANACC,Loan accounts,2025
+TGO,Togo,OUTL,Outstanding loans,2025
+TUN,Tunisia,FA18,Automated teller machines (ATMs),2025
+TUN,Tunisia,FA21,Borrowers,2025
+TUN,Tunisia,FA22,Branches excluding headquarters,2025
+TUN,Tunisia,FA23,Branches,2011
+TUN,Tunisia,FA57,Registered mobile money agent outlets,2023
+TUN,Tunisia,FA67,Registered mobile money accounts,2025
+TUN,Tunisia,OUTL,Outstanding loans,2025
+TZA,"Tanzania, United Republic of",FA18,Automated teller machines (ATMs),2025
+TZA,"Tanzania, United Republic of",FA21,Borrowers,2024
+TZA,"Tanzania, United Republic of",FA22,Branches excluding headquarters,2025
+TZA,"Tanzania, United Republic of",FA23,Branches,2025
+TZA,"Tanzania, United Republic of",FA38,Non-branch retail agent outlets,2025
+TZA,"Tanzania, United Republic of",FA57,Registered mobile money agent outlets,2025
+TZA,"Tanzania, United Republic of",FA63,Active mobile money accounts,2025
+TZA,"Tanzania, United Republic of",FA67,Registered mobile money accounts,2025
+TZA,"Tanzania, United Republic of",LOANACC,Loan accounts,2024
+UGA,Uganda,FA18,Automated teller machines (ATMs),2025
+UGA,Uganda,FA21,Borrowers,2025
+UGA,Uganda,FA22,Branches excluding headquarters,2025
+UGA,Uganda,FA23,Branches,2025
+UGA,Uganda,FA38,Non-branch retail agent outlets,2025
+UGA,Uganda,FA5,Active mobile money agent outlets,2025
+UGA,Uganda,FA57,Registered mobile money agent outlets,2025
+UGA,Uganda,FA63,Active mobile money accounts,2025
+UGA,Uganda,FA67,Registered mobile money accounts,2025
+UGA,Uganda,LOANACC,Loan accounts,2025
+ZAF,South Africa,FA18,Automated teller machines (ATMs),2025
+ZAF,South Africa,FA22,Branches excluding headquarters,2025
+ZAF,South Africa,FA23,Branches,2025
+ZAF,South Africa,FA38,Non-branch retail agent outlets,2025
+ZAF,South Africa,FA5,Active mobile money agent outlets,2025
+ZAF,South Africa,FA57,Registered mobile money agent outlets,2025
+ZAF,South Africa,FA63,Active mobile money accounts,2025
+ZAF,South Africa,FA67,Registered mobile money accounts,2025
+ZMB,Zambia,FA18,Automated teller machines (ATMs),2025
+ZMB,Zambia,FA21,Borrowers,2025
+ZMB,Zambia,FA22,Branches excluding headquarters,2025
+ZMB,Zambia,FA23,Branches,2025
+ZMB,Zambia,FA38,Non-branch retail agent outlets,2025
+ZMB,Zambia,FA5,Active mobile money agent outlets,2025
+ZMB,Zambia,FA57,Registered mobile money agent outlets,2025
+ZMB,Zambia,FA63,Active mobile money accounts,2025
+ZMB,Zambia,FA67,Registered mobile money accounts,2025
+ZMB,Zambia,LOANACC,Loan accounts,2025
+ZMB,Zambia,OUTL,Outstanding loans,2025
+ZWE,Zimbabwe,FA18,Automated teller machines (ATMs),2025
+ZWE,Zimbabwe,FA21,Borrowers,2025
+ZWE,Zimbabwe,FA22,Branches excluding headquarters,2025
+ZWE,Zimbabwe,FA23,Branches,2025
+ZWE,Zimbabwe,FA38,Non-branch retail agent outlets,2025
+ZWE,Zimbabwe,FA5,Active mobile money agent outlets,2023
+ZWE,Zimbabwe,FA57,Registered mobile money agent outlets,2022
+ZWE,Zimbabwe,FA63,Active mobile money accounts,2025
+ZWE,Zimbabwe,FA67,Registered mobile money accounts,2023
+ZWE,Zimbabwe,LOANACC,Loan accounts,2025
