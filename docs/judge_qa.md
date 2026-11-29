@@ -7,7 +7,7 @@ A product manager at a fintech or lender choosing a market and a first pilot. We
 The parts are not new. The link is: from who is excluded and why, to a cost per *active* account, to an equipment-finance check that passes only when cautiously stressed savings cover repayment and maintenance. That guards against green loans that leave a small business worse off.
 
 **3. Does the prototype work?**
-Yes, offline in any browser, on a phone. 42 automated tests cover every case in our brief, invalid input, the committed data figures and a cross-check with the World Bank's published report. A browser check loads all 40 countries on every tab at 360 px, 390 px and desktop widths, in light and dark mode, with no errors.
+Yes, offline in any browser, on a phone. 48 automated tests cover every case in our brief, the illustrative scenario, invalid input, the committed data figures and a cross-check with the World Bank's published report. A browser check loads all 40 countries on every tab at 360 px, 390 px and desktop widths, in light and dark mode, with no errors.
 
 **4. Why a 50% savings cut?**
 It is a cautious team assumption, not a research finding, and it is editable. In a Mexican appliance programme, savings were about a quarter of predictions. In an off-grid refrigerator study, 48% of users called the repayments a burden. 50% may still be too optimistic.

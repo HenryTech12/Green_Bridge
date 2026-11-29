@@ -4,12 +4,12 @@
 
 **Tagline:** Get included. Use finance well. Save energy. Grow.
 
-**One-line problem:** Fintechs need to know who is excluded and why, and when efficient-equipment finance is affordable for a small business.
+**One-line problem:** Green equipment can trap small businesses in debt. Green Bridge only finances upgrades that pay for themselves.
 
 **Description:** A mobile-first decision-support page for fintech and lender product managers, covering 40 African countries in four steps:
 - **Include:** account and borrowing gaps, reported barriers and a proposal to test.
 - **Use:** an account pilot judged by cost per account still active at 90 days.
-- **Upgrade:** a country energy and credit screen, then an affordability check that passes equipment only when savings cut by 50% still cover repayment and maintenance.
+- **Upgrade:** a country energy and credit screen, then the **Half-Savings Test**: we stress-test savings at half their expected value, and equipment passes only if repayment and maintenance are still covered. An illustrative scenario (500 shops replacing a drinks cooler, UN Environment U4E figures) estimates 182,500–730,000 kWh saved a year before any pilot.
 - **Verify:** how to calculate impact from pilot measurements.
 
 An Explore tab ranks, plots and compares all 40 countries on 14 measures. A Trust tab shows model fairness, sources and limits.

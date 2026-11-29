@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const page = fs.readFileSync("index.html", "utf8");
 
 test("index.html inlines the current src/js files (run `npm run build` if this fails)", () => {
-  for (const f of ["affordability.js", "calculators.js"])
+  for (const f of ["affordability.js", "calculators.js", "scenario.js"])
     assert.ok(page.includes(fs.readFileSync(`src/js/${f}`, "utf8").trim()), f + " is stale in index.html");
 });
 test("new name throughout; old name and old energy-lending calculator removed", () => {

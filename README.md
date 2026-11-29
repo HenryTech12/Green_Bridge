@@ -6,7 +6,7 @@
 
 **Team PHANTOM:** Fakorode Odunayo Henry (software engineer) · Oluwadamilare Isaiah (project manager)
 
-**Live page:** `index.html`, a single self-contained file. The GitHub Pages link will go here once the team publishes it.
+**Live page: https://henrytech12.github.io/Green_Bridge/** (a single self-contained file, `index.html`; works offline on a phone)
 
 ![Desktop dashboard: Step 1, Include](docs/screenshots/desktop-include.png)
 
@@ -23,23 +23,26 @@
 | [Data dictionary](docs/data_dictionary.md) | Every field in `outputs/` and `data/` |
 | [Architecture](docs/architecture.md) | Pipeline diagram, scripts, how the page is built, design choices |
 | [Validation](docs/validation.md) | Re-run from fresh official downloads; cross-check with the published Findex 2025 report |
-| [Testing](docs/testing.md) | What the 42 tests and the browser check cover |
+| [Testing](docs/testing.md) | What the 48 tests and the browser check cover |
 | [Deployment](docs/deployment.md) | GitHub Pages step by step, local use, updating, troubleshooting |
 | [Data folder](data/README.md) | What's in `data/`, what is deliberately absent, licences |
 | [IMF data](data/IMF_README.md) · [Findex report table](data/FINDEX_REPORT_README.md) | Source details for each dataset |
+| [User test script](docs/user_test_script.md) · [Pitch deck outline](docs/pitch_deck_outline.md) | Running a 15-minute user test; the 12-slide deck plan |
 | [Judge Q&A](docs/judge_qa.md) · [Demo script](docs/demo_script.md) · [Submission text](docs/submission.md) · [Final report](docs/final_report.md) | Pitch and submission materials |
 
 ## Problem
 
 > How can financial technology providers expand access to financial services and support business growth while encouraging responsible consumption, resource-efficient production and environmentally sustainable investment? (Organisers' Finance track problem statement)
 
-In the 40 African countries we analysed, about **219 million adults have a mobile phone but no financial account**. A fintech that wants to reach them has to decide where to act and which barrier to test. Green finance carries its own risk. A business that buys efficient equipment on credit can end up worse off when the repayment costs more each month than the energy it saves.
+**Green equipment can trap small businesses in debt. Green Bridge only finances upgrades that pay for themselves.**
+
+The route in is inclusion. In the 40 African countries we analysed, about **219 million adults have a mobile phone but no financial account**. A fintech that wants to reach them has to decide where to act and which barrier to test. Green finance carries its own risk. A business that buys efficient equipment on credit can end up worse off when the repayment costs more each month than the energy it saves.
 
 Green Bridge is a decision-support tool for a **fintech or lender product manager**, often working on a phone. In four steps it shows:
 
 1. **Include:** who is excluded in a country, the gaps by gender and income, and which reported barrier to test.
 2. **Use:** whether an account pilot is worth testing, measured as cost per account still active after 90 days rather than per sign-up.
-3. **Upgrade:** whether a piece of efficient equipment is affordable. It is only worth considering when a cautious estimate of the savings covers the repayment and maintenance.
+3. **Upgrade:** whether a piece of efficient equipment is affordable, using the **Half-Savings Test**: we stress-test savings at half their expected value before any loan, and an upgrade passes only if the repayment and maintenance are still covered. An illustrative pilot scenario shows the possible impact before any pilot runs.
 4. **Verify:** how to calculate energy, emissions and repayment results from real pilot measurements.
 
 An **Explore** tab supports open-ended analysis across all 40 countries:
@@ -64,8 +67,8 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 
 | Status | Items |
 |---|---|
-| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); validation against fresh official downloads and the published Findex report; 42 automated tests plus browser checks |
-| **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier |
+| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability (Half-Savings Test) and impact calculators; the illustrative pilot scenario; the Explore tab (ranking, relationship explorer, comparison); validation against fresh official downloads and the published Findex report; 48 automated tests plus browser checks |
+| **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier; the illustrative scenario (published efficiency limits, not measured coolers) |
 | **Untested** | No interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured |
 
 ## Data
@@ -112,6 +115,20 @@ On 29 Nov 2026 we re-downloaded all three datasets from their official sources a
 | Tanzania: "lacks documents" as a mobile money barrier | 50.0% of 288 adults without an account who were asked; 19 points above the median of 32 comparable countries |
 | Tanzania formal firms: energy measures / bank credit (2023) | 57.2% / 16.7% (45-country medians 23.1% / 21.9%) |
 
+## Illustrative impact (an estimate before any pilot, not a measured result)
+
+500 small shops each replace an old drinks cooler. The old one is at the UN Environment U4E guidelines' low-efficiency limit (6.7 kWh a day for a 1 m² display) and the new one at the high-efficiency limit (2.7 kWh a day). That is **1,460 kWh a year per shop** if the full saving appears.
+
+| Case | Share of the saving realised | Why this share | kWh saved per year, 500 shops |
+|---|---|---|---|
+| Low | 25% | Refrigerator replacement in Mexico saved about a quarter of what was predicted | **182,500** |
+| Base | 50% | The Half-Savings Test assumption | **365,000** |
+| High | 100% | The full engineering estimate | **730,000** |
+
+**The debt-trap check:** with a local electricity price and the monthly repayment, the page shows whether each case covers the cost. For example, at US$0.20 per kWh the base case saves about US$12 a month per shop. A loan costing US$20 a month only works if the full saving appears, so it fails the Half-Savings Test: that is the debt trap the test prevents. The price and repayment are example inputs, not sourced figures.
+
+Sources: UNEP United for Efficiency (2021), *Energy-Efficient and Climate-Friendly Commercial Refrigeration Equipment: Supporting Information*, Table 22, https://united4efficiency.org/wp-content/uploads/2021/11/U4E_CommercialRefrig_Supporting-Info_20211109.pdf; Davis, Fuchs and Gertler (2014), "Cash for Coolers: Evaluating a Large-Scale Appliance Replacement Program in Mexico", *American Economic Journal: Economic Policy* 6(4): 207–38, doi:10.1257/pol.6.4.207. The guideline limits are maximum allowed use per efficiency tier, not measurements of coolers in African shops. No emissions are shown because no emission factor is assumed.
+
 **Fairness:** at the top-10% cut, the borrowing model misses 99% of actual borrowers in the poorest fifth, against 68% in the richest fifth. **Scores must never approve, reject or exclude anyone.**
 
 ## Setup
@@ -155,6 +172,7 @@ Local use, other hosts, updating and troubleshooting: [`docs/deployment.md`](doc
 | `index.html` | The built page (generated by `npm run build`; do not edit by hand) |
 | `src/template.html` | Page layout, styles and interface code |
 | `src/js/affordability.js` | Affordability rule and input parsing, shared by the page and the tests |
+| `src/js/scenario.js` | Illustrative pilot scenario and debt-trap reading (Step 3), with its sources |
 | `src/js/calculators.js` | Pilot (Step 2) and impact (Step 4) calculators, correlation helper for Explore, HTML escaping |
 | `src/render.py` | Inlines the data, JS and font into the template |
 | `src/fonts/` | Inter variable font (Latin) and its licence, `OFL-Inter.txt` (SIL Open Font License 1.1) |
@@ -182,6 +200,10 @@ Local use, other hosts, updating and troubleshooting: [`docs/deployment.md`](doc
 - Savings may fall well short of estimates. A 50% stress cut may still be optimistic.
 - Account and lending actions need legal review, licensed partners and informed consent. Green Bridge does not open accounts, move money, check IDs or collect personal data.
 - The page stores nothing that you enter and makes no network calls.
+
+## Licence
+
+The code in this repository is released under the [MIT Licence](LICENSE). The data keeps its own terms (see [`data/README.md`](data/README.md)), and the Inter font is under the SIL Open Font License 1.1.
 
 ## AI assistance
 

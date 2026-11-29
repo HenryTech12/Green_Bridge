@@ -77,7 +77,10 @@ h3{font-size:0.75rem;margin:18px 0 10px;text-transform:uppercase;letter-spacing:
 .hero .eyebrow{color:#ffb185}
 .hero h1{font-size:clamp(1.5rem,3.6vw,2.35rem);line-height:1.12;letter-spacing:-.03em;margin:10px 0 10px;max-width:780px;font-weight:800}
 .hero h1 .big{color:#ff9a5c;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hero p{margin:0;color:#c9c9d3;max-width:680px}
+.hero p{margin:0;color:#c9c9d3;max-width:720px}
+.hero .hl{color:#ff9a5c}
+#scOut{margin-top:16px}
+.hero p .big{color:#ff9a5c;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hero .tag{color:#fff;font-weight:700;margin-top:14px}
 .hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .hstats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px}
@@ -290,9 +293,9 @@ footer{padding:14px}
 <div role="tabpanel" id="p-include" class="panel" aria-labelledby="tab-include" tabindex="0">
 <div class="grid">
 <section class="hero c12">
-<div class="eyebrow">PHANTOM Green Bridge · 40 African countries · Global Findex 2025</div>
-<h1>About <span class="big" id="heroBig">219 million adults</span> have a mobile phone but no financial account.</h1>
-<p>Who should a fintech include first, and when can efficient equipment pay for itself? Pick a country and follow the four steps.</p>
+<div class="eyebrow">PHANTOM Green Bridge · SDG 12.2 resource efficiency · 40 African countries</div>
+<h1>Green equipment can trap small businesses in debt. Green Bridge only finances upgrades that <span class="hl">pay for themselves</span>.</h1>
+<p>The route in is inclusion: about <span class="big" id="heroBig">219 million adults</span> in these countries have a mobile phone but no financial account. Pick a country, see who to include first, then screen any equipment loan with the <b class="hl">Half-Savings Test</b>: an upgrade passes only if half its expected savings still cover the repayment.</p>
 <p class="tag">Get included. Use finance well. Save energy. Grow.</p>
 <div class="hstats" id="hstats"></div>
 </section>
@@ -344,8 +347,8 @@ footer{padding:14px}
 <div id="chart"></div>
 <div class="legend"><span><i style="background:var(--s1);border-radius:3px;opacity:.25"></i>Shaded: more energy action, less bank credit than the median</span></div>
 <p class="mute small">Each dot is a country (latest survey from 2018). Dashed lines are medians. Hover or tap a dot for figures.</p></section>
-<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Affordability check</div><h2>Can the savings carry the cost?</h2></div></div>
-<p class="mute">Business owners who already have an account can start here.</p>
+<section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Affordability check · the Half-Savings Test</div><h2>Can the savings carry the cost?</h2></div></div>
+<p class="mute"><b>The Half-Savings Test:</b> we stress-test savings at half their expected value before any loan. An upgrade passes only if the repayment and maintenance are still covered. Business owners who already have an account can start here.</p>
 <form class="form" id="upForm" novalidate onsubmit="return false">
 <label>Equipment price (US$)<input inputmode="decimal" id="uPrice"></label>
 <label>Deposit (US$)<input inputmode="decimal" id="uDeposit"></label>
@@ -359,6 +362,15 @@ footer{padding:14px}
 <div class="btns"><button class="btn primary" id="upExample" type="button">Fill illustrative example</button><button class="btn" id="upClear" type="button">Clear</button></div></section>
 <section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Result</div><h2>Screening result</h2></div><span class="chip">Not a credit decision</span></div>
 <div id="upOut" aria-live="polite"></div></section>
+<section class="card c12" id="scenarioCard"><div class="ch"><div class="t"><div class="eyebrow">Illustrative impact, before any pilot</div><h2>500 small shops replace an old drinks cooler</h2></div><span class="chip">Illustrative estimate</span></div>
+<p class="mute">Each shop swaps a cooler at the UN Environment guidelines' <b>low-efficiency limit (6.7 kWh a day)</b> for one at the <b>high-efficiency limit (2.7 kWh a day)</b>, for a 1&nbsp;m² display. That is 1,460 kWh a year per shop if the full saving appears. We show three cases: <b>low</b> (a quarter of the saving, as found when refrigerators were replaced in Mexico), <b>base</b> (half, the Half-Savings Test) and <b>high</b> (the full engineering estimate).</p>
+<form class="form" id="scForm" novalidate onsubmit="return false">
+<label>Number of shops<input inputmode="numeric" id="sShops" value="500"></label>
+<label>Electricity price (US$ per kWh)<span class="hint">optional; no default: enter your local tariff</span><input inputmode="decimal" id="sPrice"></label>
+<label>Monthly repayment + maintenance per shop (US$)<span class="hint">optional; shows the debt-trap check</span><input inputmode="decimal" id="sCost"></label>
+</form>
+<div id="scOut" aria-live="polite"></div>
+<p class="mute small">Sources: UNEP United for Efficiency (2021), <i>Energy-Efficient and Climate-Friendly Commercial Refrigeration Equipment: Supporting Information</i>, Table 22 (drinks cabinet, 1&nbsp;m² display area). Davis, Fuchs and Gertler (2014), "Cash for Coolers", <i>American Economic Journal: Economic Policy</i> 6(4), doi:10.1257/pol.6.4.207: refrigerator replacement cut electricity use by about a quarter of what was predicted. The guideline limits are maximum allowed use per tier, not measurements of coolers in African shops. No emissions are shown because no emission factor is assumed.</p></section>
 <section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Before a real pilot</div><h2>Pre-pilot checklist</h2></div></div>
 <p class="mute"><b>This is not a credit decision.</b> Ticking these boxes never turns a result into an approval.</p>
 <div class="grid">
@@ -452,7 +464,7 @@ footer{padding:14px}
 <section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Status</div><h2>What is built, assumed and untested</h2></div></div>
 <div class="status3">
 <div><b style="color:var(--good)">Built</b>Country analysis, two models tested on unseen countries, barrier view, IMF access points, firm energy and credit screen, and three calculators.</div>
-<div><b style="color:var(--mid)">Assumed</b>Pilot placeholders, the 50% savings stress cut, and the proposed actions.</div>
+<div><b style="color:var(--mid)">Assumed</b>Pilot placeholders, the 50% savings stress cut (the Half-Savings Test), the proposed actions, and the illustrative cooler scenario (published efficiency limits, not measured coolers).</div>
 <div><b style="color:var(--bad)">Untested</b>No interviews, user tests, partners or pilots yet. No savings or environmental impact measured.</div>
 </div></section>
 <section class="card c12"><div class="ch"><div class="t"><div class="eyebrow">Method</div><h2>Sources and limits</h2></div></div>
@@ -669,6 +681,24 @@ const checks=["c1","c2","c3","c4"];
 function countChecks(){const n=checks.filter(id=>$(id).checked).length;$("checkCount").textContent=`${n} of 4 checks recorded. The result is unchanged: checks never turn it into an approval.`}
 checks.forEach(id=>$(id).addEventListener("change",countChecks));
 
+/* ---------- step 3: illustrative pilot scenario ---------- */
+function calcScenario(){
+  const opt=id=>String($(id).value).trim()===""?null:toNumber($(id).value);
+  const shops=toNumber($("sShops").value),price=opt("sPrice"),cost=opt("sCost");
+  if([shops,price,cost].some(v=>Number.isNaN(v))){$("scOut").innerHTML=resultBox("bad","No result","Enter numbers only.");return}
+  const r=scenario({shops,price,monthlyCost:cost});
+  if(r.error){$("scOut").innerHTML=resultBox("bad","No result","Use a whole number of shops (at least 1) and no negative values.");return}
+  const mx=r.cases[2].kwhYearPilot;
+  const msg=trapMessage(r);
+  $("scOut").innerHTML=`<span class="pill">Illustrative estimate, not a measured result</span>`+
+   `<div class="minis">${r.cases.map(c=>`<div class="mini"><b>${num(Math.round(c.kwhYearPilot))} kWh</b><span>${c.label} case: saved per year (${Math.round(c.share*100)}% of estimate)</span></div>`).join("")}</div>`+
+   `<div class="bars2" aria-hidden="true">${r.cases.map(c=>bar(c.label+" case",num(Math.round(c.kwhYearPilot))+" kWh",c.kwhYearPilot/mx*100,c.key==="base"?"var(--s1)":"var(--s2)")).join("")}</div>`+
+   (price==null?`<p class="mute small">Enter a local electricity price to see money saved per shop.</p>`:
+    `<div class="minis">${r.cases.map(c=>`<div class="mini"><b>${usd(c.moneyMonthShop)}</b><span>${c.label}: saved per shop per month</span></div>`).join("")}</div>`)+
+   (msg?resultBox(r.cases[1].covers?(r.cases[0].covers?"good":"mid"):"bad",r.cases[1].covers?"Passes the Half-Savings Test":"Fails the Half-Savings Test",escapeHtml(msg)):"");
+}
+$("scForm").addEventListener("input",calcScenario);
+
 /* ---------- step 4: verify ---------- */
 const VF={vBase:"baseline",vNew:"newIntensity",vOut:"output",vUnit:"unit",vFactor:"factor",vSource:"factorSource",vMoney:"moneySaved",vDue:"loansDue",vOnTime:"loansOnTime"};
 let vExample=false;
@@ -772,6 +802,6 @@ $("exX").addEventListener("change",drawExplore);$("exY").addEventListener("chang
 $("exSort").onclick=()=>{exDesc=!exDesc;renderExplore()};
 
 $("country").addEventListener("change",()=>{renderCountry();renderExplore()});
-renderCountry();renderExplore();calcPilot();calcUp();calcV();countChecks();
+renderCountry();renderExplore();calcPilot();calcUp();calcScenario();calcV();countChecks();
 </script>
 </body></html>

@@ -32,7 +32,14 @@ What is in `data/`, where it came from, and what is deliberately **not** here.
 | World Bank Global Findex 2025 **microdata** | Microdata Library terms: no redistribution, statistical use, aggregate reporting only, no attempt to identify respondents, cite the source | Only country-level aggregates and fitted models are published. Citation: World Bank, Global Findex Database 2025, doi:10.48529/bk9n-8r43 |
 | World Bank *The Global Findex Database 2025* **report** | CC BY 3.0 IGO | Attribution and adaptation notice in `FINDEX_REPORT_README.md` |
 | IMF Financial Access Survey | IMF Copyright and Usage, "Special Terms for Statistical Data": reuse with attribution; state any material transformation | Citation and transformation statement in `IMF_README.md`; terms snapshot in `docs/` |
-| World Bank Enterprise Surveys indicators | Public indicators on enterprisesurveys.org; cite the World Bank Enterprise Surveys | Only a derived country table is committed, with the source cited in the README and on the page. **Team: confirm the current Enterprise Surveys terms before publishing** |
+| World Bank Enterprise Surveys indicators | Public indicators on enterprisesurveys.org; cite the World Bank Enterprise Surveys | Checked on 29 Nov 2026 (see below). Only a derived country table of aggregate indicators is committed, with the source cited in the README and on the page. The downloaded export (`wbes_query.xlsx`) is not committed |
+
+### Enterprise Surveys terms (checked 29 November 2026)
+
+- **Citation required:** "Source: World Bank Enterprise Surveys, www.enterprisesurveys.org", with the dataset version and date where possible ([Citing the data](https://www.enterprisesurveys.org/en/citing-the-data)).
+- **Downloaded files must not be passed on:** "Authors are not permitted to transfer data sets downloaded from this site to third parties (including journals) … Instead, they should refer them to the Data Portal." So we do **not** commit the downloaded export. `src/fetch_wbes.py` lets anyone download it themselves.
+- **Firm-level data stays confidential,** but aggregates are allowed: the [Data Access Protocol](https://www.enterprisesurveys.org/en/data-access-protocol) forbids publishing "any firm-specific information except aggregate data that does not identify specific firms (as a rule, statistics with fewer than five (5) firms may not be reported)". Our committed table holds country-level aggregates only. We use no microdata.
+- **Our reading:** publishing country-level aggregate indicators, with the citation and without the downloaded file, fits these terms. This is our interpretation, not legal advice. If in doubt, ask enterprisesurveys@worldbank.org.
 
 ## Kaggle
 
