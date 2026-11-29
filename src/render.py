@@ -5,7 +5,7 @@ import sys, os
 t, d, o = sys.argv[1:]
 here = os.path.dirname(os.path.abspath(__file__))
 js = "\n".join(open(os.path.join(here, "js", n), encoding="utf-8").read()
-               for n in ("affordability.js", "calculators.js", "scenario.js"))
+               for n in ("affordability.js", "calculators.js"))
 data = open(d, encoding="utf-8").read().replace("NaN", "null").replace("</", "<\\/")
 page = open(t, encoding="utf-8").read()
 assert page.count("__DATA__") == 1 and page.count("__JS__") == 1, "template placeholders missing"

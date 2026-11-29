@@ -176,7 +176,7 @@ cost per active  = cost ÷ active
 
 The default placeholders (5,000 reached, 10% sign-up, 50% active, $2 per person, $3 per sign-up) give 500 sign-ups, 250 active users, $11,500 in total and $46 per active user. They are labelled as placeholders.
 
-### Step 3: affordability, the Half-Savings Test (`assess()` in `affordability.js`)
+### Step 3: affordability (`assess()` in `affordability.js`)
 
 ```
 R (monthly repayment) = (P − D) × r / (1 − (1 + r)^−n)     or (P − D) / n when r = 0
@@ -201,25 +201,9 @@ Comparisons use a tolerance of 10⁻⁹, so a stressed margin of exactly zero co
 - a deposit above the price
 - a cut above 100%
 
-**Why a 50% cut.** Real savings often fall far short of predictions. In a Mexican household appliance programme, refrigerator replacement saved about a quarter of what was predicted (Davis, Fuchs and Gertler (2014), "Cash for Coolers: Evaluating a Large-Scale Appliance Replacement Program in Mexico", *American Economic Journal: Economic Policy* 6(4): 207–38, doi:10.1257/pol.6.4.207). In an off-grid refrigerator study, 48% of users called the repayments a burden. The cut is editable, and 50% may still be optimistic.
+**Why a 50% cut.** Real savings often fall far short of predictions. In a Mexican household appliance programme, savings were about a quarter of what was predicted. In an off-grid refrigerator study, 48% of users called the repayments a burden. The cut is editable, and 50% may still be optimistic.
 
 The pre-pilot checklist never changes the result, and the page states that the result is not a credit decision.
-
-### Step 3: illustrative pilot scenario (`scenario()` in `scenario.js`)
-
-An estimate before any pilot, labelled "Illustrative estimate, not a measured result" on the page.
-
-```
-saving per shop at full realisation = (6.7 − 2.7) kWh/day × 365 = 1,460 kWh/year
-kWh saved per year, pilot           = shops × 1,460 × share         share = 0.25 (low), 0.5 (base), 1.0 (high)
-money saved per shop per month      = 1,460 × share ÷ 12 × price     (only when a price is entered)
-covers the cost                     = money saved ≥ repayment + maintenance   (only when both are entered)
-```
-
-- **Energy figures:** the maximum daily consumption of a drinks cabinet (beverage cooler) with 1 m² total display area at the low-efficiency (6.7 kWh/d) and high-efficiency (2.7 kWh/d) tiers. Source: UNEP United for Efficiency (2021), *Energy-Efficient and Climate-Friendly Commercial Refrigeration Equipment: Supporting Information*, Table 22, https://united4efficiency.org/wp-content/uploads/2021/11/U4E_CommercialRefrig_Supporting-Info_20211109.pdf. These are guideline limits, not measurements of coolers in use in African shops. Older coolers in use may consume more; we assume nothing beyond the published limit.
-- **Shares:** low = about a quarter, from Davis, Fuchs and Gertler (2014), "Cash for Coolers: Evaluating a Large-Scale Appliance Replacement Program in Mexico", *American Economic Journal: Economic Policy* 6(4): 207–38, doi:10.1257/pol.6.4.207; base = the Half-Savings Test assumption (50%); high = the full estimate.
-- **No defaults** for the electricity price or the monthly cost, and no emission factor.
-- **Reading:** passes the Half-Savings Test when the base case covers the cost. "A debt trap" when only the full saving covers it. "Should not be offered" when even the full saving does not.
 
 ### Step 4: impact (`impact()` in `calculators.js`)
 
