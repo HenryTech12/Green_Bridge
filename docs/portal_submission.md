@@ -50,11 +50,19 @@ Making the numbers trustworthy. Findex microdata cannot be republished, so we bu
 ```
 
 ## What inspired this problem choice?
-*455 characters of 500 max* · **write in your own words**
+*497 characters of 500 max*
+
+Structure: real cases → the problems they show → why we built Green Bridge → what it is → close.
 
 ```text
-[Draft - replace with your own story] We kept seeing the same pattern: millions of adults with a phone but no account, and small businesses offered 'green' loans for equipment whose savings may never appear. Research shows promised appliance savings often fall far short. We wanted a tool that helps fintechs include people first, then finance efficient equipment only when it truly pays for itself, so going green never pushes a small business into debt.
+Damy Idowu, a Lagos hairdresser, and Ogunrinde, a printer, closed their shops as diesel costs soared. After a fire, Rukayat Kolawole-Bello's mother was refused a $100 loan. In Uganda, Harima's solar lights were cut off after one missed payment. The problems: crushing energy costs, no credit, and green loans that trap. So we built Green Bridge: it helps fintechs reach the excluded and fund efficient equipment only when savings cover repayment. Get included. Use finance well. Save energy. Grow.
 ```
+
+Sources (open each before submitting; checked through search results only):
+- Damy Idowu: AFP via African Insider, https://www.africaninsider.com/business/power-blackouts-soaring-fuel-prices-shut-nigerian-businesses/
+- Ogunrinde: Campus Reporter, https://campusreporter.africa/nigerias-fuel-subsidy-removal-may-kill-small-businesses/
+- Rukayat Kolawole-Bello's mother: Africa Growth Fund, https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/ (TechCabal reports ₦100,000 rather than $100)
+- Harima: CGAP, https://www.cgap.org/blog/remote-lockouts-dark-side-of-pay-you-go-solar
 
 ## Team Bio
 *220 characters of 250 max*
@@ -80,7 +88,8 @@ LinkedIn links are optional. Add your real profile URLs, or leave them blank.
 ## Before you press Submit
 
 - [ ] Hackathon track: **Finance Track** (it can't be changed after you submit)
-- [ ] Rewrite the two "own words" answers
+- [ ] Rewrite "What winning means to the team?" in your own words
+- [ ] Open the four sources under "What inspired this problem choice?" and confirm the details
 - [ ] Video: 2 minutes or less, 10 MB or less, uploaded
 - [ ] Slides: PDF, 12 slides or fewer, under 5 MB, team name and both members on slide 1
 - [ ] Demo and GitHub links open in a private browser window
