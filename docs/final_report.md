@@ -13,10 +13,13 @@
   - A comparison of up to 4 countries against the median.
   - Clicking a country makes it active everywhere.
 - **Trust:** model results, the fairness table, the never-approve warning, a built / assumed / untested list, sources with dates, limits, and AI disclosure.
-- **Tests:** `npm test` runs 37 `node --test` tests: every brief case, plus negative, empty and non-numeric input, both other calculators, the data regression checks, and checks that the page uses the current JS with no old names and no network code, and the correlation helper. All pass.
+- **Tests:** `npm test` runs 42 `node --test` tests: every brief case, plus negative, empty and non-numeric input, both other calculators, the data regression checks, and checks that the page uses the current JS with no old names and no network code, and the correlation helper. All pass.
 - **Browser checks (Playwright, Chromium):**
   - All 40 countries × 6 tabs at 360 px, 390 px and 1280 px, in light and dark mode: 0 console errors, 0 network requests, no page-level sideways scrolling, and no NaN, undefined or null shown.
   - `tests/ui/check_ui.js` drives the acceptance cases through the real forms: escaping of user text, keyboard tabs, the IMF and phone notes, and every Explore control (ranking, search, sort, axes, click-to-activate, compare). All pass.
+
+## Validation against published figures
+- Account and phone ownership match the World Bank's published *Global Findex 2025* Table B.1 for all 40 countries. The Sub-Saharan account rate is 58.2%, against the published 58%. Borrowing differs only by the credit-card definition. See `docs/validation.md`; the checks run in `npm test`.
 
 ## What was not done or not tested
 - **The pipeline was not re-run.** The Findex CSV and WBES xlsx are not in this environment, and World Bank hosts are blocked here. The page is built from the committed `outputs/dashboard_data.json`. The data regression checks pass against that file.
