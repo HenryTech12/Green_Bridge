@@ -23,7 +23,7 @@
 | [Data dictionary](docs/data_dictionary.md) | Every field in `outputs/` and `data/` |
 | [Architecture](docs/architecture.md) | Pipeline diagram, scripts, how the page is built, design choices |
 | [Validation](docs/validation.md) | Re-run from fresh official downloads; cross-check with the published Findex 2025 report |
-| [Testing](docs/testing.md) | What the 42 tests and the browser check cover |
+| [Testing](docs/testing.md) | What the 45 tests and the browser check cover |
 | [Deployment](docs/deployment.md) | GitHub Pages step by step, local use, updating, troubleshooting |
 | [Data folder](data/README.md) | What's in `data/`, what is deliberately absent, licences |
 | [IMF data](data/IMF_README.md) · [Findex report table](data/FINDEX_REPORT_README.md) | Source details for each dataset |
@@ -38,8 +38,8 @@ In the 40 African countries we analysed, about **219 million adults have a mobil
 Green Bridge is a decision-support tool for a **fintech or lender product manager**, often working on a phone. In four steps it shows:
 
 1. **Include:** who is excluded in a country, the gaps by gender and income, and which reported barrier to test.
-2. **Use:** whether an account pilot is worth testing, measured as cost per account still active after 90 days rather than per sign-up.
-3. **Upgrade:** whether a piece of efficient equipment is affordable. It is only worth considering when a cautious estimate of the savings covers the repayment and maintenance.
+2. **Use:** whether an account pilot is worth testing, measured as cost per account still active after 90 days rather than per sign-up, and what it could mean if it worked at national scale (an illustrative projection).
+3. **Upgrade:** whether a piece of efficient equipment is affordable, in US dollars or naira. It is only worth considering when a cautious estimate of the savings covers the repayment and maintenance.
 4. **Verify:** how to calculate energy, emissions and repayment results from real pilot measurements.
 
 An **Explore** tab supports open-ended analysis across all 40 countries:
@@ -64,7 +64,7 @@ A **Trust** tab shows the model results, a fairness table, sources, limits and A
 
 | Status | Items |
 |---|---|
-| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); validation against fresh official downloads and the published Findex report; 42 automated tests plus browser checks |
+| **Built and tested** | Country analysis of Global Findex 2025; two models evaluated on countries they were not trained on; barrier view; IMF access points; Enterprise Surveys energy and credit screen; the account pilot, affordability and impact calculators; the Explore tab (ranking, relationship explorer, comparison); validation against fresh official downloads and the published Findex report; 45 automated tests plus browser checks |
 | **Assumed** | Pilot placeholder values; the 50% savings stress cut (a cautious team assumption, not a research finding); the proposed actions for each barrier |
 | **Untested** | No interviews, user tests, partners or pilots have taken place. No savings or environmental impact have been measured |
 

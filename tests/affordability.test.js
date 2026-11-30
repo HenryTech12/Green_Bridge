@@ -97,3 +97,11 @@ test("form: empty, non-numeric and negative fields give an error and no result",
   assert.ok(assessForm({...form, deposit: "500"}).error);
   assert.ok(assessForm({...form, cutPct: "101"}).error);
 });
+
+test("naira: same rule, amounts explained with the naira sign and thousands separators", () => {
+  const r = assessForm({price: "480000", deposit: "0", ratePct: "0", months: "12", currentCost: "100000", newCost: "40000", maintenance: "10000", cutPct: "50", currency: "NGN"});
+  assert.equal(r.result, "Revise or test further");
+  assert.equal(r.sym, "₦");
+  assert.match(r.why, /₦20,000\.00 a month short/);
+  assert.equal(assessForm({...form, currency: "XYZ"}).sym, "$");
+});

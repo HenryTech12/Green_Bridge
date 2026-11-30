@@ -89,3 +89,20 @@ test("describeR gives words, not just a number", () => {
   assert.equal(describeR(-0.6), "Moderate negative association");
   assert.equal(describeR(0.8), "Strong positive association");
 });
+
+const {scaleUp} = require("../src/js/calculators.js");
+
+test("scaleUp: pilot rates applied to 1% of 30.67 m adults with a phone but no account", () => {
+  const r = scaleUp({phoneNoAccM: 30.67, reachPct: "1", signupPct: "10", activePct: "50", costPerPerson: "2", costPerSignup: "3"});
+  near(r.reached, 306700); near(r.signups, 30670); near(r.active, 15335);
+  near(r.cost, 306700 * 2 + 30670 * 3); near(r.perActive, 46);
+});
+
+test("scaleUp: invalid and edge inputs", () => {
+  const ok = {phoneNoAccM: 8.24, reachPct: "1", signupPct: "10", activePct: "50", costPerPerson: "2", costPerSignup: "3"};
+  assert.ok(scaleUp({...ok, reachPct: ""}).error);
+  assert.ok(scaleUp({...ok, reachPct: "101"}).error);
+  assert.ok(scaleUp({...ok, costPerPerson: "-1"}).error);
+  assert.ok(scaleUp({...ok, phoneNoAccM: NaN}).error);
+  assert.equal(scaleUp({...ok, activePct: "0"}).perActive, null);
+});

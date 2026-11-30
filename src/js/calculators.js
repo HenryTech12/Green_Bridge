@@ -60,6 +60,26 @@ function impact(raw) {
     emissionsNote: emissions === null ? (factor === null ? "Enter an emission factor and its source to estimate emissions." : "Enter the source of the emission factor to estimate emissions.") : null};
 }
 
+// Step 2, "If this works at scale": applies the pilot's own rates and costs to a share of the country's
+// adults who have a phone but no account. Illustrative: every input is the user's assumption.
+function scaleUp(raw) {
+  const num = typeof toNumber === "function" ? toNumber : require("./affordability.js").toNumber;
+  const pool = Number(raw.phoneNoAccM) * 1e6;
+  if (!Number.isFinite(pool) || pool < 0) return {error: "No population figure for this country"};
+  const v = {};
+  for (const k of ["reachPct", "signupPct", "activePct", "costPerPerson", "costPerSignup"]) {
+    v[k] = num(raw[k]);
+    if (Number.isNaN(v[k])) return {error: "Fill in every field with a number"};
+    if (v[k] < 0) return {error: "Values cannot be negative"};
+  }
+  if (v.reachPct > 100 || v.signupPct > 100 || v.activePct > 100) return {error: "Percentages cannot be above 100"};
+  const reached = pool * v.reachPct / 100;
+  const signups = reached * v.signupPct / 100;
+  const active = signups * v.activePct / 100;
+  const cost = reached * v.costPerPerson + signups * v.costPerSignup;
+  return {pool, reached, signups, active, cost, perActive: active > 0 ? cost / active : null};
+}
+
 // Explore tab: Pearson correlation over pairs where both values are finite numbers.
 // Returns r = null when fewer than 3 pairs or no variation.
 function pearson(xs, ys) {
@@ -82,4 +102,4 @@ function describeR(r) {
   return (a < 0.5 ? "Weak " : a < 0.7 ? "Moderate " : "Strong ") + dir + " association";
 }
 
-if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR};
+if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR, scaleUp};

@@ -176,6 +176,18 @@ cost per active  = cost ÷ active
 
 The default placeholders (5,000 reached, 10% sign-up, 50% active, $2 per person, $3 per sign-up) give 500 sign-ups, 250 active users, $11,500 in total and $46 per active user. They are labelled as placeholders.
 
+### Step 2: if this works at scale (`scaleUp()` in `calculators.js`)
+
+```
+reached          = adults with a phone but no account in the country (Findex 2025) × reach %
+sign-ups         = reached × the pilot's sign-up %
+active           = sign-ups × the pilot's active-at-90-days %
+cost             = reached × cost per person + sign-ups × cost per sign-up
+cost per active  = cost ÷ active
+```
+
+The reach share (default 1%) is the user's assumption. The rates and costs are the pilot's placeholders. Labelled illustrative: it assumes pilot rates hold at scale and ignores who is reachable.
+
 ### Step 3: affordability (`assess()` in `affordability.js`)
 
 ```
@@ -192,6 +204,8 @@ P is the price, D the deposit, r the monthly interest rate, n the term in months
 | Do not finance | margin < 0 |
 | Revise or test further | margin ≥ 0 but stressed margin < 0 |
 | Eligible for pilot review | stressed margin ≥ 0 |
+
+**Currency:** amounts can be entered in US dollars or Nigerian naira. The rule has no units, so no exchange rate is applied: every amount must be in the chosen currency.
 
 Comparisons use a tolerance of 10⁻⁹, so a stressed margin of exactly zero counts as eligible.
 

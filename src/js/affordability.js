@@ -38,22 +38,26 @@ function assessForm(raw) {
   const r = assess({price: v.price, deposit: v.deposit, rate: v.ratePct / 100, months: v.months,
     currentCost: v.currentCost, newCost: v.newCost, maintenance: v.maintenance, cut: v.cutPct / 100});
   if (r.error) return {error: "Check the inputs: no negative values, a whole number of months of at least 1, a deposit no larger than the price, and a stress cut of 100% or less"};
-  return {...r, cutPct: v.cutPct, maintenance: v.maintenance, why: explain(r, v.cutPct, v.maintenance)};
+  const sym = CURRENCY[raw.currency] || "$";
+  return {...r, cutPct: v.cutPct, maintenance: v.maintenance, sym, why: explain(r, v.cutPct, v.maintenance, sym)};
 }
 
-function money(x) {
+// The calculation is unit-free: amounts are entered and shown in one currency, with no exchange rate.
+const CURRENCY = {USD: "$", NGN: "₦"};
+
+function money(x, sym = "$") {
   const sign = x < -1e-9 ? "-" : "";
-  return sign + "$" + Math.abs(x).toFixed(2);
+  return sign + sym + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 }
 
 // One plain sentence explaining the result.
-function explain(r, cutPct, maintenance) {
+function explain(r, cutPct, maintenance, sym = "$") {
   const costs = r.repayment + maintenance;
   if (r.result === "Do not finance")
-    return `The expected monthly saving (${money(r.saving)}) does not cover the repayment plus maintenance (${money(costs)}).`;
+    return `The expected monthly saving (${money(r.saving, sym)}) does not cover the repayment plus maintenance (${money(costs, sym)}).`;
   if (r.result === "Revise or test further")
-    return `The saving covers the costs only if it is fully achieved. After a ${cutPct}% cut it falls ${money(-r.stressed)} a month short, so change the terms or measure real savings first.`;
-  return `Even after a ${cutPct}% cut to the expected saving, it still covers the repayment and maintenance (${money(r.stressed)} a month to spare).`;
+    return `The saving covers the costs only if it is fully achieved. After a ${cutPct}% cut it falls ${money(-r.stressed, sym)} a month short, so change the terms or measure real savings first.`;
+  return `Even after a ${cutPct}% cut to the expected saving, it still covers the repayment and maintenance (${money(r.stressed, sym)} a month to spare).`;
 }
 
-if (typeof module === "object" && module.exports) module.exports = {assess, assessForm, toNumber, explain};
+if (typeof module === "object" && module.exports) module.exports = {assess, assessForm, toNumber, explain, money, CURRENCY};

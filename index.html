@@ -156,6 +156,7 @@ h3{font-size:0.75rem;margin:18px 0 10px;text-transform:uppercase;letter-spacing:
 .form .hint{display:block;font-weight:500;color:var(--mute);font-size:0.79rem}
 .form input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;min-height:48px;transition:border-color .15s,box-shadow .15s,background .15s}
 .form input:focus{outline:none;border-color:var(--s1);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--s1) 18%,transparent)}
+.form select{display:block;width:100%;margin-top:6px;font:inherit;font-size:1rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;min-height:48px}
 .form input::placeholder{color:var(--mute);font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn{font:inherit;font-weight:700;font-size:0.92rem;min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,transform .1s}
@@ -330,6 +331,10 @@ footer{padding:14px}
 <section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Output</div><h2>Pilot funnel</h2></div></div>
 <div id="pilotOut" aria-live="polite"></div>
 <div class="note"><span data-icon="info"></span><div>Before scaling, compare with a similar group that gets no new offer, and measure 90-day active use by gender and income. Stop if complaints, fraud or cost per active user pass limits agreed before launch. This calculator only says whether a pilot is worth testing.</div></div></section>
+<section class="card c12" id="scaleCard"><div class="ch"><div class="t"><div class="eyebrow">If this works at scale</div><h2><span class="cname"></span>: what the pilot could mean nationally</h2></div><span class="chip">Illustrative</span></div>
+<p class="mute">Applies the pilot's own sign-up rate, 90-day active rate and costs (above) to a share of the <b id="scPool"></b> adults in <span class="cname"></span> who have a phone but no account (Global Findex 2025). It is a planning estimate, not a forecast.</p>
+<form class="form" id="scaleForm" novalidate onsubmit="return false" style="max-width:420px"><label>Share of those adults the programme reaches (%)<span class="hint">your assumption</span><input inputmode="decimal" id="sReach" value="1"></label></form>
+<div id="scaleOut" aria-live="polite"></div></section>
 </div>
 <div class="foot"><button class="btn next" data-go="upgrade">Next: check an equipment upgrade →</button></div>
 </div>
@@ -347,13 +352,14 @@ footer{padding:14px}
 <section class="card c6"><div class="ch"><div class="t"><div class="eyebrow">Affordability check</div><h2>Can the savings carry the cost?</h2></div></div>
 <p class="mute">Business owners who already have an account can start here.</p>
 <form class="form" id="upForm" novalidate onsubmit="return false">
-<label>Equipment price (US$)<input inputmode="decimal" id="uPrice"></label>
-<label>Deposit (US$)<input inputmode="decimal" id="uDeposit"></label>
+<label style="grid-column:1/-1">Currency<span class="hint">enter every amount in this currency; no exchange rate is applied</span><select id="uCur"><option value="USD">US dollar ($)</option><option value="NGN">Nigerian naira (₦)</option></select></label>
+<label>Equipment price (<span class="cur">US$</span>)<input inputmode="decimal" id="uPrice"></label>
+<label>Deposit (<span class="cur">US$</span>)<input inputmode="decimal" id="uDeposit"></label>
 <label>Monthly interest (%)<span class="hint">0 for no interest</span><input inputmode="decimal" id="uRate"></label>
 <label>Term (months)<input inputmode="numeric" id="uMonths"></label>
-<label>Current monthly energy or fuel cost (US$)<input inputmode="decimal" id="uCurrent"></label>
-<label>Expected new monthly cost (US$)<input inputmode="decimal" id="uNew"></label>
-<label>Added monthly maintenance (US$)<input inputmode="decimal" id="uMaint"></label>
+<label>Current monthly energy or fuel cost (<span class="cur">US$</span>)<input inputmode="decimal" id="uCurrent"></label>
+<label>Expected new monthly cost (<span class="cur">US$</span>)<input inputmode="decimal" id="uNew"></label>
+<label>Added monthly maintenance (<span class="cur">US$</span>)<input inputmode="decimal" id="uMaint"></label>
 <label>Savings stress cut (%)<span class="hint">team assumption, not a research finding</span><input inputmode="decimal" id="uCut" value="50"></label>
 </form>
 <div class="btns"><button class="btn primary" id="upExample" type="button">Fill illustrative example</button><button class="btn" id="upClear" type="button">Clear</button></div></section>
@@ -512,25 +518,29 @@ function assessForm(raw) {
   const r = assess({price: v.price, deposit: v.deposit, rate: v.ratePct / 100, months: v.months,
     currentCost: v.currentCost, newCost: v.newCost, maintenance: v.maintenance, cut: v.cutPct / 100});
   if (r.error) return {error: "Check the inputs: no negative values, a whole number of months of at least 1, a deposit no larger than the price, and a stress cut of 100% or less"};
-  return {...r, cutPct: v.cutPct, maintenance: v.maintenance, why: explain(r, v.cutPct, v.maintenance)};
+  const sym = CURRENCY[raw.currency] || "$";
+  return {...r, cutPct: v.cutPct, maintenance: v.maintenance, sym, why: explain(r, v.cutPct, v.maintenance, sym)};
 }
 
-function money(x) {
+// The calculation is unit-free: amounts are entered and shown in one currency, with no exchange rate.
+const CURRENCY = {USD: "$", NGN: "₦"};
+
+function money(x, sym = "$") {
   const sign = x < -1e-9 ? "-" : "";
-  return sign + "$" + Math.abs(x).toFixed(2);
+  return sign + sym + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 }
 
 // One plain sentence explaining the result.
-function explain(r, cutPct, maintenance) {
+function explain(r, cutPct, maintenance, sym = "$") {
   const costs = r.repayment + maintenance;
   if (r.result === "Do not finance")
-    return `The expected monthly saving (${money(r.saving)}) does not cover the repayment plus maintenance (${money(costs)}).`;
+    return `The expected monthly saving (${money(r.saving, sym)}) does not cover the repayment plus maintenance (${money(costs, sym)}).`;
   if (r.result === "Revise or test further")
-    return `The saving covers the costs only if it is fully achieved. After a ${cutPct}% cut it falls ${money(-r.stressed)} a month short, so change the terms or measure real savings first.`;
-  return `Even after a ${cutPct}% cut to the expected saving, it still covers the repayment and maintenance (${money(r.stressed)} a month to spare).`;
+    return `The saving covers the costs only if it is fully achieved. After a ${cutPct}% cut it falls ${money(-r.stressed, sym)} a month short, so change the terms or measure real savings first.`;
+  return `Even after a ${cutPct}% cut to the expected saving, it still covers the repayment and maintenance (${money(r.stressed, sym)} a month to spare).`;
 }
 
-if (typeof module === "object" && module.exports) module.exports = {assess, assessForm, toNumber, explain};
+if (typeof module === "object" && module.exports) module.exports = {assess, assessForm, toNumber, explain, money, CURRENCY};
 
 // PHANTOM Green Bridge: Step 2 (Use) account pilot and Step 4 (Verify) impact calculators.
 // Inlined into index.html by render.py; tested with node --test. Uses toNumber() from affordability.js.
@@ -594,6 +604,26 @@ function impact(raw) {
     emissionsNote: emissions === null ? (factor === null ? "Enter an emission factor and its source to estimate emissions." : "Enter the source of the emission factor to estimate emissions.") : null};
 }
 
+// Step 2, "If this works at scale": applies the pilot's own rates and costs to a share of the country's
+// adults who have a phone but no account. Illustrative: every input is the user's assumption.
+function scaleUp(raw) {
+  const num = typeof toNumber === "function" ? toNumber : require("./affordability.js").toNumber;
+  const pool = Number(raw.phoneNoAccM) * 1e6;
+  if (!Number.isFinite(pool) || pool < 0) return {error: "No population figure for this country"};
+  const v = {};
+  for (const k of ["reachPct", "signupPct", "activePct", "costPerPerson", "costPerSignup"]) {
+    v[k] = num(raw[k]);
+    if (Number.isNaN(v[k])) return {error: "Fill in every field with a number"};
+    if (v[k] < 0) return {error: "Values cannot be negative"};
+  }
+  if (v.reachPct > 100 || v.signupPct > 100 || v.activePct > 100) return {error: "Percentages cannot be above 100"};
+  const reached = pool * v.reachPct / 100;
+  const signups = reached * v.signupPct / 100;
+  const active = signups * v.activePct / 100;
+  const cost = reached * v.costPerPerson + signups * v.costPerSignup;
+  return {pool, reached, signups, active, cost, perActive: active > 0 ? cost / active : null};
+}
+
 // Explore tab: Pearson correlation over pairs where both values are finite numbers.
 // Returns r = null when fewer than 3 pairs or no variation.
 function pearson(xs, ys) {
@@ -616,7 +646,7 @@ function describeR(r) {
   return (a < 0.5 ? "Weak " : a < 0.7 ? "Moderate " : "Strong ") + dir + " association";
 }
 
-if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR};
+if (typeof module === "object" && module.exports) module.exports = {pilot, impact, escapeHtml, pearson, describeR, scaleUp};
 
 </script>
 <script>
@@ -790,7 +820,15 @@ function calcPilot(){
     `<div class="minis"><div class="mini"><b>${r.perActive==null?"n/a":usd(r.perActive)}</b><span>cost per active user</span></div><div class="mini"><b>${usd(r.cost,0)}</b><span>total cost</span></div></div>`+
     `<div class="bars2">${bar("People reached",num(reached),100)}${bar(`${num(r.signups,1)} sign-ups`,f(w(r.signups))+"%",w(r.signups))}${bar(`${num(r.active,1)} active at 90 days`,f(w(r.active))+"%",w(r.active))}</div>`;
 }
-$("pilotForm").addEventListener("input",calcPilot);
+$("pilotForm").addEventListener("input",()=>{calcPilot();calcScale()});
+function calcScale(){
+  const c=D.countries.find(x=>x.name===$("country").value);
+  $("scPool").textContent=num(c.phone_no_acc_m,2)+" million";
+  const r=scaleUp({phoneNoAccM:c.phone_no_acc_m,reachPct:$("sReach").value,signupPct:$("pSignup").value,activePct:$("pActive").value,costPerPerson:$("pCostPerson").value,costPerSignup:$("pCostSignup").value});
+  if(r.error){$("scaleOut").innerHTML=resultBox("bad","No result",escapeHtml(r.error)+".");return}
+  $("scaleOut").innerHTML=`<div class="minis" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><div class="mini"><b>${num(Math.round(r.reached))}</b><span>adults reached</span></div><div class="mini"><b>${num(Math.round(r.active))}</b><span>new accounts still active at 90 days</span></div><div class="mini"><b>${usd(r.cost,0)}</b><span>total cost (US$)</span></div><div class="mini"><b>${r.perActive==null?"n/a":usd(r.perActive)}</b><span>cost per active account</span></div></div><p class="mute small">Illustrative: uses your placeholder rates and costs, assumes they hold at scale, and ignores who is reachable. Test in a pilot before planning on these numbers.</p>`;
+}
+$("scaleForm").addEventListener("input",calcScale);
 
 /* ---------- step 3: affordability ---------- */
 const UP={uPrice:"price",uDeposit:"deposit",uRate:"ratePct",uMonths:"months",uCurrent:"currentCost",uNew:"newCost",uMaint:"maintenance",uCut:"cutPct"};
@@ -798,8 +836,10 @@ let upExample=false;
 function calcUp(){
   const raw={};for(const[id,k]of Object.entries(UP))raw[k]=$(id).value;
   if(Object.entries(raw).every(([k,v])=>k==="cutPct"||String(v).trim()==="")){$("upOut").innerHTML=resultBox("none","Enter the equipment figures","Fill in every field, or use the illustrative example.");return}
+  raw.currency=$("uCur").value;
   const r=assessForm(raw);
   if(r.error){$("upOut").innerHTML=resultBox("bad","No result",escapeHtml(r.error)+".");return}
+  const usd=x=>money(x,r.sym);
   const cls=r.result==="Eligible for pilot review"?"good":r.result==="Revise or test further"?"mid":"bad";
   const costs=r.repayment+r.maintenance,ss=r.saving*(1-r.cutPct/100),mx=Math.max(costs,ss,r.saving,1e-9),w=v=>Math.max(0,v)/mx*100;
   $("upOut").innerHTML=(upExample?`<span class="pill">Illustrative example, not real data</span>`:"")+resultBox(cls,r.result,escapeHtml(r.why))+
@@ -808,7 +848,8 @@ function calcUp(){
   `<p class="mute small">Calculated from the values entered. This is not a credit decision.</p>`;
 }
 $("upForm").addEventListener("input",()=>{upExample=false;calcUp()});
-$("upExample").onclick=()=>{const ex={uPrice:480,uDeposit:0,uRate:0,uMonths:12,uCurrent:100,uNew:40,uMaint:10,uCut:50};for(const[k,v]of Object.entries(ex))$(k).value=v;upExample=true;calcUp()};
+$("uCur").addEventListener("change",()=>{document.querySelectorAll("#upForm .cur").forEach(e=>e.textContent=$("uCur").value==="NGN"?"₦":"US$");upExample=false;calcUp()});
+$("upExample").onclick=()=>{const k=$("uCur").value==="NGN"?1000:1,ex={uPrice:480*k,uDeposit:0,uRate:0,uMonths:12,uCurrent:100*k,uNew:40*k,uMaint:10*k,uCut:50};for(const[k,v]of Object.entries(ex))$(k).value=v;upExample=true;calcUp()};
 $("upClear").onclick=()=>{for(const k of Object.keys(UP))$(k).value=k==="uCut"?50:"";upExample=false;calcUp();$("uPrice").focus()};
 const checks=["c1","c2","c3","c4"];
 function countChecks(){const n=checks.filter(id=>$(id).checked).length;$("checkCount").textContent=`${n} of 4 checks recorded. The result is unchanged: checks never turn it into an approval.`}
@@ -860,7 +901,7 @@ let exDesc=true,compare=[];
 for(const id of ["exMetric","exX","exY"])METRICS.forEach(m=>$(id).add(new Option(m.l,m.k)));
 $("exMetric").value="account";$("exX").value="account";$("exY").value="loan";
 D.countries.forEach(c=>$("exAdd").add(new Option(c.name,c.name)));
-function setCountry(name){$("country").value=name;renderCountry();renderExplore()}
+function setCountry(name){$("country").value=name;renderCountry();renderExplore();calcScale()}
 function renderExplore(){
   const m=MK[$("exMetric").value],act=$("country").value,qs=$("exSearch").value.trim().toLowerCase();
   const rows=D.countries.map(c=>({c,v:m.g(c)})),have=rows.filter(r=>r.v!=null),miss=rows.filter(r=>r.v==null);
@@ -916,7 +957,7 @@ $("exMetric").addEventListener("change",renderExplore);$("exSearch").addEventLis
 $("exX").addEventListener("change",drawExplore);$("exY").addEventListener("change",drawExplore);
 $("exSort").onclick=()=>{exDesc=!exDesc;renderExplore()};
 
-$("country").addEventListener("change",()=>{renderCountry();renderExplore()});
-renderCountry();renderExplore();calcPilot();calcUp();calcV();countChecks();
+$("country").addEventListener("change",()=>{renderCountry();renderExplore();calcScale()});
+renderCountry();renderExplore();calcPilot();calcScale();calcUp();calcV();countChecks();
 </script>
 </body></html>

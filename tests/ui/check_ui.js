@@ -30,6 +30,13 @@ const url = "file://" + path.resolve(__dirname, "../../index.html");
   await fill({pActive: 0}); assert.equal(await verdict("pilotOut"), "Cannot assess");
   await fill({pActive: ""}); assert.match(await verdict("pilotOut"), /Fill in every field/);
 
+  // Step 2 at scale: Tanzania default, 1% of 8.24 m, pilot defaults (limit currently 40 with active 0 above, so reset)
+  await fill({pActive: 50});
+  const sc = await page.innerText("#scaleOut");
+  assert.match(sc, /82,400\s+adults reached/); assert.match(sc, /4,120\s+new accounts/); assert.match(sc, /\$46\.00/);
+  await page.fill("#sReach", "150"); assert.match(await page.innerText("#scaleOut"), /cannot be above 100/);
+  await page.fill("#sReach", "1");
+
   // Step 3 cases from the brief
   await page.click("#tab-upgrade");
   const base = {uDeposit: 0, uRate: 0, uMonths: 12, uNew: 40};
@@ -51,6 +58,14 @@ const url = "file://" + path.resolve(__dirname, "../../index.html");
     if (want) assert.equal(await verdict("upOut"), want, JSON.stringify(vals));
     if (re) assert.match(await page.innerText("#upOut"), re, JSON.stringify(vals));
   }
+  // Naira: same rule, naira formatting, labels switch
+  await page.selectOption("#uCur", "NGN");
+  assert.match(await page.innerText("#upForm"), /Equipment price \(₦\)/);
+  await page.click("#upExample");
+  assert.equal(await verdict("upOut"), "Revise or test further");
+  assert.match(await page.innerText("#upOut"), /₦20,000\.00 a month short/);
+  await page.selectOption("#uCur", "USD");
+
   // Ticking every check never changes the result
   await fill({...base, uPrice: 480, uCurrent: 85, uMaint: 10, uCut: 50});
   for (const c of ["c1", "c2", "c3", "c4"]) await page.check("#" + c);
