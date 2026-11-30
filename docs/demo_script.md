@@ -37,3 +37,23 @@ If you're running long, cut the Verify step (1:30–1:40).
 
 ## Source for the opening story
 Africa Growth Fund, "How One Woman's Loss Became a Lifeline for 23,000 Women": https://africagrowthfund.org/stories/how-one-womans-loss-became-a-lifeline-for-23000-women/ (also reported by TechCabal, 22 Nov 2025: https://techcabal.com/2025/11/22/regxta-day-1-1000/). The $100 figure is Africa Growth Fund's; TechCabal reports ₦100,000.
+
+---
+
+# Voice-over for the recorded video (`docs/Green_Bridge_demo_silent.mp4`)
+
+A silent screen recording of the page (1:53, 1280×720, 4.6 MB). Read this over it; each line is timed to fit its scene at about 2.5 words per second.
+
+| Time | On screen | Voice-over |
+|---|---|---|
+| 0:00–0:14 | Story card | "We were inspired by the story of Rukayat Kolawole-Bello's mother, reported by TechCabal. A fire destroyed her Lagos shop. She needed one hundred thousand naira to restart, but lenders turned her away." |
+| 0:14–0:24 | Include: headline, 219 million | "She was financially excluded, and she's not alone: 219 million adults in 40 African countries have a phone but no account. This is Green Bridge." |
+| 0:24–0:36 | Tanzania tiles, ranking, gaps | "Pick a country. In Tanzania, 60 percent of adults have an account. Women trail men by 10 points, and the poorest trail the richest by 30." |
+| 0:36–0:49 | What stands in the way | "Green Bridge shows why. Half of the adults asked lack the documents to open an account, 19 points above similar countries. So it suggests what to test: tiered ID checks." |
+| 0:49–1:02 | Use: limit 50, Worth testing | "Next, plan a pilot. We count accounts still active after 90 days, not sign-ups. 250 active users at 46 dollars each, under a 50-dollar limit: worth testing." |
+| 1:02–1:28 | Upgrade: screen, scatter, example, Revise | "Now the green step. Many Tanzanian firms invest in saving energy, but few get bank credit. A green loan can help, or trap a business in debt. This 480-dollar machine promises 60 dollars a month in savings against 50 in costs. Real savings often fall short, so we test them at half. At half, it's 20 dollars short every month. Green Bridge says: revise." |
+| 1:28–1:37 | Verify: 600 kWh | "In a real pilot, lenders record actual energy saved and repayments, so impact is measured, not assumed." |
+| 1:37–1:47 | Trust: 99% | "Our models would miss 99 percent of the poorest borrowers, so scores never approve or reject anyone." |
+| 1:47–1:53 | Closing card | "Green Bridge. Get included. Use finance well. Save energy. Grow." |
+
+To add the voice: open the MP4 in CapCut or InShot, record the voice-over track, and export as MP4 at 720p. Check the final file is 2:00 or less and 10 MB or less.
