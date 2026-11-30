@@ -18,6 +18,9 @@
 
 | Document | What it covers |
 |---|---|
+| [Project proposal](docs/project_proposal.md) | Problem statement, objectives, proposed solution, success measures and risks |
+| [Impact assessment](docs/impact_assessment.md) | Estimates of inclusion, financial harm avoided and energy saved, each labelled data, sourced or illustrative; how a pilot would measure real impact |
+| [Analysis notebook](notebooks/green_bridge_analysis.ipynb) | Jupyter walkthrough with charts: EDA, barriers, access points, firm screen, models, fairness, the affordability rule, and validation against the published report |
 | [User guide](docs/user_guide.md) | How a product manager uses each tab, and how to read every result |
 | [Methodology](docs/methodology.md) | Population, weights, definitions, barrier rules, models, fairness, IMF and firm screens, calculator formulas |
 | [Data dictionary](docs/data_dictionary.md) | Every field in `outputs/` and `data/` |
@@ -130,6 +133,11 @@ Optional browser check (needs Playwright and Chromium):
 
     node tests/ui/check_ui.js
 
+**Open the notebook** (Jupyter; it runs on the committed outputs and re-runs headline figures from the raw microdata if you have it):
+
+    pip install jupyter matplotlib pandas
+    jupyter notebook notebooks/green_bridge_analysis.ipynb
+
 **Rebuild the page** after editing `src/template.html` or `src/js/*.js`:
 
     npm run build        # = python3 src/render.py src/template.html outputs/dashboard_data.json index.html
@@ -170,6 +178,7 @@ Local use, other hosts, updating and troubleshooting: [`docs/deployment.md`](doc
 | `outputs/` | Country-level results, dashboard data and chart |
 | `models/` | Trained gradient boosting models (joblib) |
 | `data/` | IMF raw responses, logs, build script and tidy table; Findex report table; see `data/README.md` |
+| `notebooks/` | Analysis walkthrough notebook (executed, with outputs) |
 | `tests/` | `node --test` suites; `tests/ui/check_ui.js` browser check |
 | `docs/` | Documentation, pitch materials and screenshots |
 | `package.json` | `npm test` and `npm run build` |
