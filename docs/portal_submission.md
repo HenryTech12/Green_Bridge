@@ -19,10 +19,10 @@ Fintechs can't see who is excluded from finance, or when a green equipment loan 
 ```
 
 ## Project Description
-*915 characters of 1000 max*
+*868 characters of 1000 max*
 
 ```text
-Green Bridge is a free, mobile-first decision tool for fintech and lender product managers in Africa. In four steps it shows: who is excluded from finance in each of 40 countries and which barrier to test (Include); whether an account pilot is worth running, judged by accounts still active after 90 days (Use); whether an efficient-equipment loan is affordable, passing it only if half the expected energy savings still cover repayment and maintenance (Upgrade); and how to measure real energy and repayment results in a pilot (Verify). An Explore tab compares all 40 countries on 14 measures. It is built on World Bank Global Findex 2025 (40,115 adults), IMF Financial Access Survey and World Bank Enterprise Surveys data. About 219 million adults in these countries have a phone but no account. Green Bridge helps providers reach them and finance only green upgrades that pay for themselves (SDG 12.2, SDG 8.10).
+A fire destroyed the Lagos shop of Rukayat Kolawole-Bello's mother. She needed ₦100,000 to restart; lenders refused her (TechCabal). 219 million adults in 40 African countries have a phone but no account, and green equipment loans can trap those who do get credit. Green Bridge is a free, mobile-first tool for fintech product managers. Include: who is excluded and which barrier to test. Use: pilots judged by accounts active at 90 days. Upgrade: a loan passes only if half the expected energy savings still cover repayment, so a machine promising $60 a month against $50 in costs is flagged as $20 short each month. Verify: measure real savings. Impact: more people included, and no green loan that leaves a business worse off. Every figure is reproduced from World Bank and IMF data and matches the published Findex 2025 report for all 40 countries. SDG 12.2, 8.10.
 ```
 
 ## Methodology / Project Brief
