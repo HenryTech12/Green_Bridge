@@ -43,10 +43,10 @@ Making the numbers trustworthy. Findex microdata cannot be republished, so we bu
 ```
 
 ## What winning means to the team?
-*409 characters of 500 max* · **write in your own words**
+*468 characters of 500 max · the team's own words, trimmed to fit*
 
 ```text
-[Draft - replace with your own words] Winning would let us take Green Bridge from a prototype to a real pilot with a licensed lender: 500 small businesses, measured energy savings and accounts still active after 90 days. It would show that a two-person team can build careful, honest tools for financial inclusion in Africa, and give us the support and network to test it with the people it is meant to serve.
+Winning is not just lifting a trophy. It is building something real: something a small business owner can actually use, not just something that looks good on a slide. It is working as one team that argues, fixes, rebuilds and finishes together, learning under pressure and leaving with skills we did not have before. And it is telling the truth with data: making you feel the problem, showing a solution that makes sense, and building something that lives after today.
 ```
 
 ## What inspired this problem choice?
@@ -86,7 +86,6 @@ LinkedIn links are optional. Add your real profile URLs, or leave them blank.
 ## Before you press Submit
 
 - [ ] Hackathon track: **Finance Track** (it can't be changed after you submit)
-- [ ] Rewrite "What winning means to the team?" in your own words
 - [ ] Open the TechCabal source under "What inspired this problem choice?" and confirm the ₦100,000 figure and the Lagos location
 - [ ] Video: 2 minutes or less, 10 MB or less, uploaded
 - [ ] Slides: PDF, 12 slides or fewer, under 5 MB, team name and both members on slide 1
