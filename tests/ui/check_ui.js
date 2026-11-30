@@ -117,6 +117,15 @@ const url = "file://" + path.resolve(__dirname, "../../index.html");
   assert.ok(!/Ghana/i.test(await page.innerText("#exTable thead")));
   assert.match(await page.innerText("#exTable"), /n\/a/); // Kenya and Nigeria lack some IMF values
 
+  // Country brief: print is stubbed; the brief must hold the active country's figures
+  await page.click("#tab-include"); await page.selectOption("#country", "Tanzania");
+  await page.evaluate(() => { window.print = () => { window.__printed = true; }; });
+  await page.click("#briefBtn");
+  assert.equal(await page.evaluate(() => window.__printed), true);
+  const brief = await page.evaluate(() => document.getElementById("brief").textContent);
+  assert.match(brief, /Tanzania: financial inclusion brief/); assert.match(brief, /59\.8% \(±3\.7\)/);
+  assert.match(brief, /Proposal to test/); assert.match(brief, /must never approve, reject or exclude/);
+
   assert.deepEqual(errors, []);
   console.log("UI checks passed");
   await browser.close();

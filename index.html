@@ -230,6 +230,25 @@ footer{font-size:0.83rem;color:var(--mute);padding:14px 28px 30px;max-width:1180
 .scatter .pt{cursor:pointer}
 .scatter .pt.cmp{fill:var(--s2)}
 
+/* ---------- country brief (print) ---------- */
+#brief{display:none}
+.hero .briefbtn{margin-top:18px;background:#fff;color:#111114;border:0}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  body>*:not(#brief){display:none!important}
+  #brief{display:block!important;color:#111;font-size:10pt;line-height:1.4}
+  #brief h1{font-size:20pt;margin:0 0 2pt;letter-spacing:-.01em}
+  #brief h2{font-size:10.5pt;margin:9pt 0 3pt;text-transform:uppercase;letter-spacing:.06em;color:#c2410c}
+  #brief .sub{color:#555;font-size:9.5pt}
+  #brief table{width:100%;min-width:0;border-collapse:collapse;font-size:10pt}
+  #brief td,#brief th{border-bottom:1px solid #ddd;padding:2.5pt 6pt;text-align:left}
+  #brief td.n{text-align:right;font-variant-numeric:tabular-nums}
+  #brief .box{border:1px solid #f0c9a8;background:#fff6ee;padding:6pt 8pt;border-radius:6pt;margin-top:6pt}
+  #brief .warn{border:1px solid #ddd;background:#f6f6f6;padding:6pt 8pt;border-radius:6pt;margin-top:6pt}
+  #brief .foot{margin-top:12pt;font-size:8.5pt;color:#666}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:1040px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 @media(max-width:860px){
@@ -296,6 +315,7 @@ footer{padding:14px}
 <p>Who should a fintech include first, and when can efficient equipment pay for itself? Pick a country and follow the four steps.</p>
 <p class="tag">Get included. Use finance well. Save energy. Grow.</p>
 <div class="hstats" id="hstats"></div>
+<button class="btn briefbtn" id="briefBtn" type="button">⤓ Download country brief (PDF)</button>
 </section>
 <div class="c12" id="phoneNote"></div>
 <div class="c3 card kpi" id="k1"></div><div class="c3 card kpi" id="k2"></div><div class="c3 card kpi" id="k3"></div><div class="c3 card kpi" id="k4"></div>
@@ -476,6 +496,7 @@ footer{padding:14px}
 <footer>PHANTOM Green Bridge · Team PHANTOM · Figures are from public data; calculator results are calculated from entered values and are not verified.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
+<div id="brief" aria-hidden="true"></div>
 
 <script>
 // PHANTOM Green Bridge: equipment affordability rule (Step 3, Upgrade).
@@ -956,6 +977,24 @@ $("exChart").addEventListener("click",e=>{const b=e.target.closest("[data-countr
 $("exMetric").addEventListener("change",renderExplore);$("exSearch").addEventListener("input",renderExplore);
 $("exX").addEventListener("change",drawExplore);$("exY").addEventListener("change",drawExplore);
 $("exSort").onclick=()=>{exDesc=!exDesc;renderExplore()};
+
+/* ---------- one-page country brief ---------- */
+function renderBrief(){
+  const c=D.countries.find(x=>x.name===$("country").value),b=D.business.find(x=>x.name===c.name),e=escapeHtml;
+  const row=(l,v)=>`<tr><td>${l}</td><td class="n">${v}</td></tr>`;
+  let h=`<h1>${e(c.name)}: financial inclusion brief</h1><div class="sub">PHANTOM Green Bridge · generated ${new Date().toISOString().slice(0,10)} · henrytech12.github.io/Green_Bridge</div>`;
+  h+=`<h2>Who is left out</h2><table>${row("Adults with an account",f(c.account)+"% (±"+f(c.account_moe)+")")}${row("Borrowed from a bank or mobile money",f(c.loan)+"% (±"+f(c.loan_moe)+")")}${row("Adults with a phone but no account",num(c.phone_no_acc_m,2)+" million ("+f(c.phone_no_acc_pct)+"% of adults)")}${row("Women / men with an account",f(c.women)+"% / "+f(c.men)+"%")}${row("Poorest / richest fifth with an account",f(c.poor)+"% / "+f(c.rich)+"%")}${row("Adults surveyed",c.n.toLocaleString("en-US"))}</table>`;
+  if(c.phone_survey)h+=`<div class="warn">Phone survey: a shorter interview was used, so phone-related figures may not compare well.</div>`;
+  if(c.barriers.length){const top=c.barriers[0];
+    h+=`<h2>What stands in the way</h2><div class="sub">Among ${c.basis.n} adults without an account who were asked about ${c.basis.type} accounts (several answers allowed)</div><div style="margin-top:3pt">${c.barriers.map(x=>`<b>${e(x.name)}</b> ${f(x.pct)}%`).join(" · ")}</div><div class="box"><b>Proposal to test (${e(top.name.toLowerCase())}):</b> ${e(ACT[top.name])}</div>`;}
+  else h+=`<h2>What stands in the way</h2><div class="warn">Not enough barrier responses. Interview people locally before choosing an action.</div>`;
+  h+=`<h2>Access points (IMF)</h2><table>${Object.entries(D.imf_labels).map(([k,l])=>row(e(l),c.imf[k]?num(c.imf[k].v,2)+" ("+c.imf[k].year+")":"Not available")).join("")}</table>`;
+  if(b)h+=`<h2>Firms: energy action and credit</h2><table>${row("Formal firms adopting energy management measures",f(b.energy_measures_pct)+"% (survey "+b.year+")")}${row("Formal firms with a bank loan or credit line",f(b.bank_loan_pct)+"%")}</table><div class="sub">Formal firms only, country level: a reason to research demand, not proof that the same firms need loans.</div>`;
+  h+=`<h2>Before acting</h2><div class="warn">Model scores must never approve, reject or exclude anyone (held-out AUC here: account ${c.auc_account==null?"n/a":c.auc_account.toFixed(2)}, borrowing ${c.auc_loan==null?"n/a":c.auc_loan.toFixed(2)}). Proposals are untested. Any account or lending action needs legal review, a licensed partner and informed consent. Equipment loans should pass the half-savings test: savings cut by 50% must still cover repayment and maintenance.</div>`;
+  h+=`<div class="foot">Sources: World Bank Global Findex 2025 (surveyed 2024); IMF Financial Access Survey; World Bank Enterprise Surveys. ± is an approximate 95% margin of error. Built with AI assistance by Team PHANTOM.</div>`;
+  $("brief").innerHTML=h;
+}
+$("briefBtn").onclick=()=>{renderBrief();window.print()};
 
 $("country").addEventListener("change",()=>{renderCountry();renderExplore();calcScale()});
 renderCountry();renderExplore();calcPilot();calcScale();calcUp();calcV();countChecks();

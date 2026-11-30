@@ -49,6 +49,8 @@ An **Explore** tab supports open-ended analysis across all 40 countries:
 
 Clicking a country there makes it the active country in every step.
 
+A **Download country brief** button prints a one-page summary of any country (key figures, barriers, proposal, access points, firm screen and caveats), which can be saved as a PDF.
+
 A **Trust** tab shows the model results, a fairness table, sources, limits and AI disclosure.
 
 ![Explore: ranking, relationship explorer and comparison](docs/screenshots/desktop-explore.png)
