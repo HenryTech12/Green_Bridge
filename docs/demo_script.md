@@ -40,9 +40,9 @@ Africa Growth Fund, "How One Woman's Loss Became a Lifeline for 23,000 Women": h
 
 ---
 
-# Voice-over for the recorded video (`docs/Green_Bridge_demo_silent.mp4`)
+# Voice-over for the recorded video
 
-A silent screen recording of the page (1:53, 1280×720, 4.6 MB). Read this over it; each line is timed to fit its scene at about 2.5 words per second.
+The final video with the team's voice-over is `docs/Green_Bridge_demo.mp4` (1:53, 1280×720, MP4 with AAC audio, 6.6 MB). Each scene was timed to its voice clip (g01–g09). The script below is what the clips were recorded from.
 
 | Time | On screen | Voice-over |
 |---|---|---|
